@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年11月29日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年11月29日 · 星期日</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-11-27 至 2026-11-29 检索（关键词限定标题/摘要字段），命中 42 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103494/" target="_blank">Linezolid Use, Platelet Dynamics, and Bleeding Risk in Critically Ill Patients with Advanced Chronic Liver Disease.</a>
+                </div>
+                <div class="card-byline">Patrick H, Max O, Marian S, Petrus A, Marlene RW</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Journal of thrombosis and haemostasis : JTH</span>
+                  
+                  <span class="badge-if">IF 4.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  晚期慢性肝病危重患者用利奈唑胺后血小板最低值更低（36 vs 55.5 G/L），但倾向评分匹配后出血与死亡风险无差异
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103494/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列研究（2013-2023 年，维也纳医科大学 ICU），纳入 246 例次晚期慢性肝病（ACLD）ICU 住院（223 例患者），其中 59 例接受利奈唑胺。利奈唑胺组血小板最低值更低（36 vs 55.5 G/L，p=0.004），入院至最低值的下降幅度更大（57 vs 38.5 G/L，p=0.019），血小板输注比例更高（40.7% vs 16%，p&lt;0.001），ICU 出院时重度血小板减少更常见（50.8% vs 33.2%，p=0.015）；但经倾向评分匹配后上述差异均不再显著。利奈唑胺与出院时血小板减少（OR 2.08，95% CI 0.91-4.88，p=0.086）及出血事件（OR 1.24，95% CI 0.69-2.25，p=0.5）均无独立关联，两组生存相当。作者结论为肝病本身与危重症而非利奈唑胺是血小板减少的主要驱动因素。局限为单中心回顾性设计、队列规模有限、置信区间较宽，不能排除临床相关效应。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103218/" target="_blank">Assessment and treatment of pain and sedation in mainland Chinese ICUs: a nationwide web-based survey.</a>
+                </div>
+                <div class="card-byline">Lou R, Wang M, Liu Y, Li S, Su L</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Journal of clinical anesthesia</span>
+                  
+                  <span class="badge-if">IF 4.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  中国 ICU 全国调查 4521 份回复：仅 15.51% 常规实施镇痛镇静，43.37% 仅凭临床状态评估意识与谵妄
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103218/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>由 CASER 组开展的全国性网络横断面调查，共回收 4521 份有效问卷（2999 份来自综合 ICU，2926 份来自医师）。88.72% 认为疼痛评估重要、89.89% 认为镇静重要、85.84% 认为意识/谵妄评估重要，但自报指南熟悉度与客观测试表现存在差距。镇痛镇静实施方式：15.51% 为常规给予、70.34% 为按需给予；治疗决策以医师为主导。评估频率差异大，43.37% 仅根据临床状态进行意识与谵妄评估。阿片类为主要镇痛药（87.69%），镇静药以咪达唑仑（44.57%）和丙泊酚（31.01%）为主；调查当日仅 48.28% 的 ICU 患者接受镇痛镇静联合治疗。作者结论为中国 ICU 疼痛、镇静、意识与谵妄管理异质性大、标准化不足，亟需落实指南。局限为自报问卷、可能存在社会期望偏倚，未做床旁核实。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103641/" target="_blank">Effects of Sitting-Lying Liuzijue Exercise on Diaphragmatic Function in Postextubation AECOPD Patients With Invasive Mechanical Ventilation: A Randomized Trial.</a>
+                </div>
+                <div class="card-byline">Liao S, Deng J, Hu F, Xu X, Xiao Y</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Respiratory medicine</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  AECOPD 拔管后坐卧式六字诀训练使膈肌增厚分数等指标优于常规康复，ICU 住院时间缩短，7 天再插管率 2.9% vs 11.8%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103641/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>随机对照试验，纳入 AECOPD 且有创机械通气拔管后患者，1:1 随机分为常规康复组与常规康复加坐卧式六字诀训练组（每日两次、共 7 天），每组 34 例。主要终点为膈肌增厚分数（DTF），在基线、48 小时、72 小时及 7 天评估。干预 7 天后，试验组在吸气末膈肌厚度、DTF 及膈肌移动度上均优于对照组（P&lt;0.05），呼气末膈肌厚度组间无差异（P&gt;0.05）；DTF 与吸气末厚度的组×时间交互作用显著（均 P&lt;0.001）。7 天累积再插管率对照组 11.8%（4/34）、试验组 2.9%（1/34），差异无统计学意义（P&gt;0.05）；试验组 ICU 住院时间显著短于对照组（P&lt;0.05），两组均无严重不良事件。作者结论为六字诀可作为辅助呼吸康复改善拔管后膈肌功能。局限为单中心、样本量小（各 34 例），再插管率比较把握度不足。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">prone positioning</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43102777/" target="_blank">Digital twin-based simulation of physiological responses to prone positioning in mechanically ventilated ICU patients.</a>
+                </div>
+                <div class="card-byline">Hilders PA, Lijović L, Reuland MC, Otten M, Jagesar A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Intensive care medicine experimental</span>
+                  
+                  <span class="badge-if">IF 3.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气患者俯卧位使 PaO2/FiO2 平均升高 51.2 mmHg，但机械功率增加 12.6 J/min、动态顺应性下降
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43102777/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/11790099?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计为回顾性队列，基于 AmsterdamUMCdb 数据库，纳入 4935 例机械通气患者（469 例接受首次俯卧位，4466 例对照），采用数字孪生框架构建患者个体化反事实对照。主要结局为俯卧位对五项生理信号的短期效应：俯卧位使 PaO2/FiO2 比值平均总体升高 51.2 mmHg（95% CI 41.6-60.9，p&lt;0.001），在 PF&lt;100 及 100≤PF&lt;200 亚组效应最大，PF≥200 时无显著效应；同时机械功率增加 12.6 J/min（95% CI 11.2-14.1，p&lt;0.001），动态顺应性下降 26.4 mL/cmH2O（95% CI -28.9 至 -23.8，p&lt;0.001），通气比值轻度升高 0.11（95% CI 0.04-0.18，p=0.002），估算心输出量无显著变化。作者结论为数字孪生模拟可产生临床可信的多结局生理效应估计，氧合结果与既往 RCT 证据一致。局限为回顾性观察设计、依赖数据库记录质量，混杂控制依赖建模假设。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103691/" target="_blank">Severe leptospirosis in Mayotte (2009-2017): epidemiological, clinical and microbiological characteristics of intensive care unit patients and comparison with other French tropical territories.</a>
+                </div>
+                <div class="card-byline">Tantet C, Henry S, Desmoulin A, Turnier PL, Kallel H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases</span>
+                  
+                  <span class="badge-if">IF 3.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  马约特 ICU 重症钩端螺旋体病 55 例中 56% 需血管活性药、56% 需肾脏替代、27% 需机械通气，ICU 死亡率仅 7.3%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103691/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性研究，纳入 2009-2017 年马约特医院 ICU 收治的 55 例经 PCR（16S rRNA 或 lipL32 基因）确诊的成人重症钩端螺旋体病，占同期住院钩端螺旋体病病例的 18%。45 例（82%）为男性，中位年龄 44 岁（IQR 33-55）。器官支持需求：血管活性药物 56%、肾脏替代治疗 56%、机械通气 27%。ICU 死亡率为 7.3%，作者指出尽管器官支持需求频繁，该死亡率仍低于其他法国热带海外领地及法国本土报告的水平。21 株分离株分型以 Leptospira borgpetersenii 血清群 Mini 为主（n=14），其次为 L. interrogans 血清群 Pyrogenes（n=4），未检出 Icterohaemorrhagiae 血清群。局限为单中心回顾性设计、样本量小（55 例）、分型仅覆盖 21 株。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43101915/" target="_blank">Associations of Naples Prognostic Score with Acute Kidney Injury and the Risk of All-Cause Death in Critically Ill Patients with Sepsis: A Retrospective Cohort Study Utilizing MIMIC.</a>
+                </div>
+                <div class="card-byline">Zhang X, Wang Q, Chen S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Journal of intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 3.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症危重患者 NPS 每升高 1 分，AKI 风险 OR 1.194、30 天死亡 HR 1.168，高 NPS 组 30 天生存率更低
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43101915/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列研究，数据取自 MIMIC-IV 数据库，纳入 5680 例脓毒症危重患者，中位年龄 66.48 岁（IQR 56.47-76.95），男性 3302 例（58.13%）。暴露为 Naples 预后评分（NPS，整合炎症与营养指标），主要结局为 AKI，次要结局为重度 AKI 及 30/90/365 天全因死亡。多因素 logistic 回归显示，NPS 每升高 1 分与 AKI 风险升高相关（OR 1.194，95% CI 1.120-1.274，P&lt;0.001），与重度 AKI 亦相关（OR 1.245，95% CI 1.181-1.313，P&lt;0.001）；Cox 模型显示 NPS 每升高 1 分，30 天死亡风险升高（HR 1.168，95% CI 1.089-1.252，P&lt;0.001）。高 NPS 组 AKI 比例更高、全因死亡风险更高、30 天生存率更低。作者结论为 NPS 与脓毒症患者 AKI 及死亡风险相关，可作为风险分层工具。局限为回顾性观察设计、单一数据库来源，无法推断因果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103523/" target="_blank">Early Blood Urea Nitrogen to Albumin Ratio Predicts Acute Kidney Injury in Patients with Traumatic Brain Injury: A Neurocritical Care Cohort Study.</a>
+                </div>
+                <div class="card-byline">Zhu L, Wan L, Jiang Q, Jiang Y, Wu Q</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">World neurosurgery</span>
+                  
+                  <span class="badge-if">IF 2.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  创伤性脑损伤患者入院 BUN/白蛋白比值最高四分位者 AKI 风险为最低组的 1.87 倍，AKI 总体发生率 69%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103523/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列研究，数据来自 MIMIC-IV 数据库，纳入 1354 例有入院 BUN 与白蛋白数据的成人创伤性脑损伤（TBI）患者，主要结局为院内 AKI，总体 AKI 发生率为 69%。多因素分析显示，与最低四分位组相比，第 2、3、4 四分位组的 AKI 调整 OR 分别为 1.61（95% CI 1.15-2.27）、1.82（95% CI 1.28-2.60）、1.87（95% CI 1.27-2.76）；限制性立方样条显示 BAR 与 AKI 呈非线性关联（非线性 P&lt;0.001），在低至中等 BAR 区间风险上升后趋于平台。含 BAR 的列线图区分度可接受（C-index=0.716），Kaplan-Meier 曲线显示高 BAR 组长期生存更差。作者结论为早期 BUN/ALB 比值是 TBI 患者 AKI 的独立预测因子，有助于神经重症早期风险分层。局限为回顾性设计、单数据库、未报告外部验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103488/" target="_blank">GLIM-defined malnutrition is associated with ICU readmission and 90-day mortality in patients transferred from the intensive care unit to the internal medicine ward: a single-centre cohort study.</a>
+                </div>
+                <div class="card-byline">Koseoglu H, Erman H, Boyuk B</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Clinical nutrition ESPEN</span>
+                  
+                  <span class="badge-if">IF 0.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 转普通病房时重度营养不良者再入 ICU 的 OR 达 13.43，90 天死亡率 37.4%，重度营养不良死亡 HR 7.03
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103488/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心队列研究，纳入 2025 年 8 月至 2026 年 1 月由 ICU 转入内科病房、NRS-2002≥3 分的 255 例成人患者，采用 GLIM 标准（体重下降与 BMI，未测肌肉量）诊断营养不良。营养不良 134 例（52.5%），其中中度 80 例、重度 54 例。主要结局为 ICU 再入，53 例（20.8%）再入 ICU，中位时间为入病房后 6 天；重度营养不良者再入率为 57.4%，无营养不良者仅 8.3%。主要模型中重度营养不良与 ICU 再入相关（OR 13.43，95% CI 5.52-32.71），经惩罚回归、bootstrap、竞争风险及病情严重度校正后仍成立，但校正营养途径后不再显著（与重度营养不良高度重叠）。90 天死亡率为 37.4%，中度与重度营养不良的死亡 HR 分别为 2.31 和 7.03。作者结论为 GLIM 营养不良与 ICU 再入及 90 天死亡相关，属预后关联而非因果。局限为单中心、样本量有限、未测肌肉量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
