@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年11月30日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年11月30日 · 星期一</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-11-28 至 2026-11-30 检索（关键词限定标题/摘要字段），命中 42 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-08-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43107194/" target="_blank">Comparison of the predictive performance of 6-hour urine collection creatinine clearance, eGFR, and SOFA-2-kidney components for mortality: A post hoc exploratory analysis.</a>
+                </div>
+                <div class="card-byline">Statlender L, Shochat T, Rozilyo L, Robinson E, Itzhaki MH</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Journal of intensive medicine</span>
+                  
+                  <span class="badge-if">IF 6.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  基于6小时尿肌酐清除率的SOFA肾分量预测90天死亡AUROC达0.70-0.76，优于SOFA-2肾分量（0.51-0.65）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43107194/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13815476?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：单中心前瞻性观察研究的post hoc分析，纳入混合ICU患者200例，入住前5晚每日行6小时尿肌酐清除率（CrCl6hr）检测。暴露与结局：比较CrCl6hr、eGFR与SOFA-2肾分量对ICU死亡和90天死亡的预测效能。90天死亡率29.5%，ICU死亡率12.0%。CrCl6hr肾分量预测90天死亡的AUROC在第1-5天分别为0.70、0.74、0.75、0.76、0.73，均高于SOFA-2肾分量（第1天0.70 vs 0.55，P&lt;0.001；第5天0.73 vs 0.51，P&lt;0.001）。ICU死亡预测第1天0.75 vs 0.63（P=0.017），第5天0.75 vs 0.64（P=0.022）。结论与局限：基于6小时尿收集的SOFA肾分量优于SOFA-2肾分量；单中心、样本量200、探索性分析。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-21</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43106892/" target="_blank">Multimodal deep learning for risk stratification of imaging subtypes in pneumonia-associated sepsis.</a>
+                </div>
+                <div class="card-byline">Xiong Y, Wang H, Li L, Chen J, Zhang Y</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">iScience</span>
+                  
+                  <span class="badge-if">IF 5.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  肺炎相关脓毒症的多模态Transformer模型外部验证AUC数值上高于传统模型，但病原谱差异经FDR校正后无统计学意义
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43106892/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13815169?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：多中心回顾性队列，纳入1088例肺炎相关脓毒症患者，另设94例NGS亚组。方法：ComBat校正后经PCA和K-means聚类得出4种影像亚型，并迁移至验证队列和NGS亚组；构建整合临床实验室、影像组学和身体成分特征的多模态Transformer模型。主要结局：各亚型临床结局模式不同，身体成分和炎症指标存在选择性关联；NGS病原谱差异经FDR校正后无一存活。多模态Transformer在外部验证中AUC数值上高于所选传统模型。结论与局限：提供跨尺度可解释风险分层框架，但亚型与病原关联属探索性，摘要未报告具体AUC数值和置信区间。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-10-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43107339/" target="_blank">Stacking ensemble of deep learning and conventional machine learning models for early detection of meningitis in the ICU.</a>
+                </div>
+                <div class="card-byline">Ouyang H, Singhal A, Hamilton J, Amal S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Infectious medicine</span>
+                  
+                  <span class="badge-if">IF 5.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  随机森林+LightGBM+深度神经网络堆叠集成模型在内部平衡测试集检出ICU脑膜炎AUC 0.9424，外部eICU队列降至0.6855
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43107339/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13815683?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：基于MIMIC-III v1.4的回顾性机器学习建模研究，214例脑膜炎患者与46303例非脑膜炎患者（阳性:阴性=1:216）。干预/方法：随机森林、LightGBM和深度神经网络为基分类器，logistic回归为元学习器，采用代价敏感类别加权。主要结局：平衡内部测试集（n=68）AUC 0.9424（95%CI 0.8840-0.9870），灵敏度0.8514；不平衡内部测试集（n=7382）AUC 0.9305，阴性预测值0.9993；DeLong检验优于LightGBM（P=0.0002）和DNN（P=0.0010）。外部eICU队列（n=27156）AUC 0.6855，灵敏度0.8455。结论与局限：内部表现良好但外部验证明显下降，需前瞻性多中心验证后方可作为急诊/ICU排除性筛查工具。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-21</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43106918/" target="_blank">Sting burden and time to presentation as independent determinants of organ injury after multiple Vespa stings: A 19-year retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Huang Z, Pan W, Zhu J, Fang Z, Yang X</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">The World Allergy Organization journal</span>
+                  
+                  <span class="badge-if">IF 5.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  胡蜂蜇伤每蜇数翻倍死亡aOR 4.05，≥12小时就诊者AKI风险aOR 7.36，蜇伤数≥31为死亡最佳阈值（AUC 0.893）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43106918/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13815282?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：19年单中心回顾性队列，纳入799例因胡蜂蜇伤住院的成人。暴露为蜇伤数和就诊时间（≤6h、6-12h、≥12h），结局包括MODS、ARDS、AKI、休克和院内死亡。中位蜇伤数15（IQR 6-32），MODS发生率36.9%，院内死亡率11.0%；死亡率从1-5蜇的0%升至&gt;50蜇的52.2%。每蜇数翻倍，死亡aOR 4.05（95%CI 2.92-5.60）、ARDS 2.73、AKI 2.37、MODS 2.29。校正蜇伤数后，≥12h就诊仍与AKI（aOR 7.36，95%CI 4.46-12.17）和死亡（aOR 4.77，2.42-9.40）相关。蜇伤数预测院内死亡的AUC 0.893，最佳阈值≥31蜇。头颈部蜇伤与器官损伤的粗关联在校正后及99对倾向匹配后消失。过敏性休克37例（4.6%），与蜇伤数无关（aOR 0.86）。结论与局限：毒液剂量和就诊延迟为独立决定因素，蜇伤部位无关；单中心回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103641/" target="_blank">Effects of Sitting-Lying Liuzijue Exercise on Diaphragmatic Function in Postextubation AECOPD Patients With Invasive Mechanical Ventilation: A Randomized Trial.</a>
+                </div>
+                <div class="card-byline">Liao S, Deng J, Hu F, Xu X, Xiao Y</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Respiratory medicine</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  坐卧式六字诀训练使AECOPD拔管后患者第7天膈肌增厚分数和移动度改善，ICU住院时间缩短，7天再插管率2.9% vs 11.8%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103641/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：随机对照试验，纳入AECOPD有创机械通气拔管后患者68例，1:1分为常规康复组和常规康复+坐卧式六字诀组（每日2次，共7天）。主要终点为膈肌增厚分数（DTF），于基线、48h、72h、7天评估。结果：第7天实验组DT ei、DTF和膈肌移动度（DE）改善均优于对照组（P&lt;0.05），DTee无组间差异（P&gt;0.05）；DTF和DTei组×时间交互显著（均P&lt;0.001）。7天累积再插管率对照组11.8%（4/34）vs 实验组2.9%（1/34），P&gt;0.05；实验组ICU住院时间显著缩短（P&lt;0.05）。无严重不良事件。结论与局限：六字诀可作为早期肺康复辅助手段；单中心、样本量小、再插管率差异未达统计学意义。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103691/" target="_blank">Severe leptospirosis in Mayotte (2009-2017): epidemiological, clinical and microbiological characteristics of intensive care unit patients and comparison with other French tropical territories.</a>
+                </div>
+                <div class="card-byline">Tantet C, Henry S, Desmoulin A, Turnier PL, Kallel H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases</span>
+                  
+                  <span class="badge-if">IF 3.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  马约特ICU重症钩端螺旋体病患者中56%需血管活性药和肾脏替代、27%需机械通气，ICU死亡率仅7.3%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103691/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：2009-2017年马约特医院ICU成人重症钩端螺旋体病回顾性研究，纳入55例（占全部住院钩端螺旋体病的18%），PCR（16S rRNA rrs或lipL32基因）确诊。人群：男性45例（82%），中位年龄44岁（IQR 33-55）。器官支持与结局：血管活性药、肾脏替代治疗和机械通气分别用于56%、56%和27%的患者；ICU死亡率7.3%。21株分离株中主要为L. borgpetersenii serogroup Mini（n=14），其次L. interrogans serogroup Pyrogenes（n=4），未检出Icterohaemorrhagiae血清群。结论与局限：尽管器官支持需求频繁，ICU死亡率低于其他法国热带领地和本土；单中心、样本量小、血清群分布特殊。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43105392/" target="_blank">Glutamate infusion and the incidence of acute kidney injury after coronary artery bypass grafting in relation to preoperative risk and baseline kidney function.</a>
+                </div>
+                <div class="card-byline">Svedjeholm R, Holm J, Vanky F</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">BJA open</span>
+                  
+                  <span class="badge-if">IF 2.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  非糖尿病CABG患者中谷氨酸输注使高危EuroSCORE II四分位组AKI风险降低53%（RR 0.47），肌酐清除率≥50者RR 0.28
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43105392/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13812701?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：两项随机双盲安慰剂对照GLUTAMICS试验的post hoc汇总分析，纳入非糖尿病行CABG（可合并瓣膜手术）患者791例，391例接受静脉0.125 M L-谷氨酸，400例安慰剂。AKI定义为术后血浆肌酐较基线升高≥50%（RIFLE风险期及以上）。结果：合并两个最高EuroSCORE II四分位组中，谷氨酸组AKI 8.0% vs 安慰剂16.8%（RR 0.47，95%CI 0.27-0.84，P=0.011）；估计肌酐清除率≥50 ml/min者AKI 2.7% vs 9.6%（RR 0.28，95%CI 0.14-0.58，P&lt;0.001）。严重术前肾功能不全（肌酐清除率&lt;50 ml/min）者无获益。谷氨酸分配与术前风险（P=0.025）及严重肾功能不全（P=0.027）存在交互。结论与局限：高危且无严重肾功能不全的非糖尿病患者可能获益，属探索性发现，需前瞻性验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-27</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43103640/" target="_blank">Digital Auscultation for Intensive Care Unit Mortality Prediction: Prognostic Performance and Model Robustness.</a>
+                </div>
+                <div class="card-byline">Dietrich N, Lott J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Respiratory medicine</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气COVID-19 ARDS患者中纯肺音模型预测ICU死亡AUROC仅0.697，对抗样本攻击后骤降至0.049，鲁棒性不足
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43103640/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计：前瞻性/观察性队列建模研究，纳入168例机械通气COVID-19相关ARDS患者。方法：构建纯肺音模型、临床特征模型和融合模型预测ICU死亡，并考察声学特征组、录音时机、医师标注以及噪声与对抗扰动的稳健性。主要结局：纯肺音模型AUROC 0.697，临床特征模型0.776，融合模型0.750，组间无显著差异。整段频谱特征优于附加音事件描述符（0.675 vs 0.566，未校正P=0.039）；仅用首次记录时HGB判别力降至0.546。随机特征空间噪声影响小，但对抗攻击使logistic和HGB的AUROC分别降至0.049和0.083。结论与局限：肺音携带中等预后信息，较临床预测因子无明确优势且对抗脆弱性显著，临床使用前需进一步验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
