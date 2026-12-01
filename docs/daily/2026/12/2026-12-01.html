@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月01日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月01日 · 星期二</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-11-29 至 2026-12-01 检索（关键词限定标题/摘要字段），命中 43 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-08-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43107194/" target="_blank">Comparison of the predictive performance of 6-hour urine collection creatinine clearance, eGFR, and SOFA-2-kidney components for mortality: A post hoc exploratory analysis.</a>
+                </div>
+                <div class="card-byline">Statlender L, Shochat T, Rozilyo L, Robinson E, Itzhaki MH</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Journal of intensive medicine</span>
+                  
+                  <span class="badge-if">IF 6.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  6小时尿肌酐清除率肾脏评分预测90天死亡的AUROC各天均高于SOFA-2肾脏组分（第1天0.70 vs 0.55，P&lt;0.001）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43107194/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13815476?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心前瞻性观察研究的post hoc分析，纳入混合ICU患者200例，入住前5个夜间每日行6小时尿收集计算肌酐清除率（CrCl6hr），同时计算eGFR，并按KDIGO分级赋分，与SOFA-2肾脏组分比较预测ICU死亡与90天死亡的能力。90天死亡率29.5%，ICU死亡率12.0%。CrCl6hr组分预测90天死亡的AUROC在第1至5天均显著高于SOFA-2肾脏组分（第1天0.70 vs 0.55，P&lt;0.001；第4天0.76 vs 0.62，P=0.001），第2、4天亦优于eGFR组分（0.74 vs 0.68，P=0.015；0.76 vs 0.68，P=0.008）。ICU死亡预测亦以CrCl6hr更优（第1天0.75 vs 0.63，P=0.017）。局限为单中心、样本量小、探索性分析。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-21</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43106892/" target="_blank">Multimodal deep learning for risk stratification of imaging subtypes in pneumonia-associated sepsis.</a>
+                </div>
+                <div class="card-byline">Xiong Y, Wang H, Li L, Chen J, Zhang Y</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">iScience</span>
+                  
+                  <span class="badge-if">IF 5.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  肺炎相关脓毒症可分4种影像亚型且结局各异，融合临床-影像组学-体成分的多模态Transformer外部验证AUC数值上高于常规模型，但病原学差异未通过FDR校正
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43106892/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13815169?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性多中心队列，纳入1088例肺炎相关脓毒症患者，另设94例二代测序（NGS）亚组；经ComBat校正后以主成分分析和K-means聚类在内部训练队列中得出4种影像亚型，再迁移至验证队列与NGS亚组。各亚型临床结局模式不同，并与体成分及炎症指标存在部分校正后关联；NGS来源的病原谱差异仅为探索性，未通过FDR校正。整合临床实验室、影像组学与体成分特征的多模态Transformer在外部验证中AUC数值上高于所选常规模型。作者认为该跨尺度框架有助于肺炎相关脓毒症的临床可解释风险分层。局限为回顾性设计、外部验证未报告具体AUC数值与置信区间、病原学分析为探索性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-21</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43106918/" target="_blank">Sting burden and time to presentation as independent determinants of organ injury after multiple Vespa stings: A 19-year retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Huang Z, Pan W, Zhu J, Fang Z, Yang X</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">The World Allergy Organization journal</span>
+                  
+                  <span class="badge-if">IF 5.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  胡蜂蜇伤每倍增蜇刺数死亡校正OR 4.05、ARDS 2.73、AKI 2.37；就诊延迟≥12小时死亡OR 4.77，蜇伤部位与中毒性器官损伤无关
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43106918/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13815282?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，2006年1月至2024年11月中国中部高发山区799例连续成人胡蜂蜇伤住院患者。中位蜇刺数15（IQR 6-32），MODS发生率36.9%，院内死亡率11.0%，死亡率随蜇刺数从0%（1-5刺）单调升至52.2%（&gt;50刺）。每倍增蜇刺数校正OR：死亡4.05（95%CI 2.92-5.60）、ARDS 2.73、AKI 2.37、MODS 2.29；控制蜇刺数后，就诊≥12小时与AKI（aOR 7.36，95%CI 4.46-12.17）和死亡（aOR 4.77，95%CI 2.42-9.40）独立相关。蜇刺数单独判别死亡AUC 0.893，最佳阈值≥31刺。头颈部蜇伤与器官损伤的粗关联在校正后及99对倾向匹配后消失。过敏性休克37例（4.6%），与蜇刺数无关（aOR 0.86）。局限为单中心回顾性、剂量依赖机制未完全阐明。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43107877/" target="_blank">Cefepime Pharmacodynamic Target Attainment and Neurotoxicity Thresholds in Critical Illness.</a>
+                </div>
+                <div class="card-byline">Johnson EG, Riker RR, Mahmoud M, Lachapelle J, Marshall VM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Pharmacotherapy</span>
+                  
+                  <span class="badge-if">IF 3.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU按说明书经验性给药时仅4%分离菌游离头孢吡肟浓度低于1×MIC，但51%患者总浓度&gt;20 μg/mL、处于神经毒性高风险
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43107877/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，2020年4月至2025年1月ICU成人中接受推荐经验性头孢吡肟剂量并测血药浓度者，筛查348例纳入72例（21%），其中33例报告51株细菌MIC。中位总浓度为20 μg/mL（IQR 12-46）。按MIC分层，游离浓度&lt;1×MIC者仅2/51（4%），1-4×MIC者15/51（29%），&gt;4×MIC者34/51（67%）。总浓度16-20 μg/mL（中度神经毒性风险）者12/72（17%），&gt;20 μg/mL（高风险）者37/72（51%）。作者结论为经验剂量下疗效暴露充足但神经毒性暴露普遍，需兼顾疗效与毒性的ICU给药研究。局限为单中心、样本量小、部分患者无MIC。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43109531/" target="_blank">The Impact of Continuous Renal Replacement Therapy on the Development of Thrombocytopenia During Extracorporeal Membrane Oxygenation.</a>
+                </div>
+                <div class="card-byline">Woo JU, Bae Y, Yoon S, Jang WS, Kim YS</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Yonsei medical journal</span>
+                  
+                  <span class="badge-if">IF 3.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ECMO联合CRRT者重度血小板减少发生率显著更高（p&lt;0.001），但大出血并未增加，出血差异主要来自置管部位
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43109531/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，2010年4月至2025年3月共578例成人ECMO患者，排除ECMO&lt;5天、肝素诱导血小板减少、术后、创伤、脓毒症休克及血液肿瘤者，1:1倾向评分匹配后纳入160例（每组80例）。暴露为ECMO期间联合CRRT，主要观察重度血小板减少及出血并发症。匹配后CRRT组重度血小板减少发生率显著更高（p&lt;0.001），血小板下降更陡（p=0.002），血红蛋白变化无差异（p=0.269）；CRRT为重度血小板减少的独立危险因素（p&lt;0.001）。CRRT组总体出血更多（p=0.034），但主要为置管部位出血，消化道出血、血胸、脑出血等大出血无显著增加。局限为单中心回顾性设计、存在残余混杂。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43112372/" target="_blank">Differences in Tissue Oxygenation Across Pancreatitis Severity Groups. A Pilot Study Exploring Triaging Patients With Acute Pancreatitis.</a>
+                </div>
+                <div class="card-byline">Barreto SG, Wikslund LK, Vissapragada R, Kow L, Toouli J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Microcirculation (New York, N.Y. : 1994)</span>
+                  
+                  <span class="badge-if">IF 1.9</span>
+                  
+                  <span class="badge-evidence">临床试验</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  入院时皮肤微血管氧饱和度在重症急性胰腺炎组更低（38%±12% vs 57%±19%，p&lt;0.05），或可用于早期分诊
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43112372/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性先导研究，采用便携微血管实验室设备（漫反射光谱DRS）测量皮肤表皮下毛细血管氧饱和度（SmvO2），纳入28例急性胰腺炎患者，其中20例轻型、8例重症（需ICU治疗）。入院时轻型组SmvO2为57%±19%，重症组为38%±12%，差异有统计学意义（p&lt;0.05），提示重症患者入院时已存在更明显的微血管调节障碍与组织缺氧。作者认为皮肤DRS有望成为急性胰腺炎早期预警、分诊及疗效评估的无创工具。局限为样本量极小（仅8例重症）、单中心、仅有生理指标替代终点，尚无硬结局验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43114028/" target="_blank">Sex-Based Differences in In-Hospital Complications Among Diffuse Large B-Cell Lymphoma Patients Undergoing Chimeric Antigen Receptor T-Cell Therapy: Insights From the 2018-2021 National Inpatient Sample Database.</a>
+                </div>
+                <div class="card-byline">Singh A, Chennapragada SS, Gadhiya D, Kesireddy M, ZeidalKilani JMJ</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Cancer medicine</span>
+                  
+                  <span class="badge-if">IF 4.0</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  DLBCL接受CAR-T住院患者中女性脓毒症风险更高（aOR 1.87），而AKI（aOR 0.53）与房颤风险更低，死亡率无差异
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43114028/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>基于2018-2021年美国全国住院患者样本（NIS）的回顾性分析，纳入4265例接受CAR-T治疗的DLBCL成人（男性59.4%），采用逆概率加权（37个协变量，含Elixhauser合并症）联合多因素回归的双稳健框架。女性校正后房颤风险更低（aOR 0.38，95%CI 0.18-0.83）、急性肾损伤更低（aOR 0.53，95%CI 0.32-0.88）、消化道出血更低（aOR 0.21，95%CI 0.05-0.97），但脓毒症风险更高（aOR 1.87，95%CI 1.06-3.29）。死亡率、全血细胞减少、机械通气及输血需求无性别差异。局限为行政数据库、缺乏CAR-T特异性毒性分级、无法校正实验室指标。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43114826/" target="_blank">Effect of esophageal pressure-guided individualized positive end-expiratory pressure on postoperative pulmonary complications in patients with acute brain injury: a randomized controlled trial.</a>
+                </div>
+                <div class="card-byline">Wang M, Sun D, Fu Q, Han M, Kang F</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Korean journal of anesthesiology</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  食管压导向个体化PEEP使急性脑损伤开颅术后肺部并发症从70.0%降至49.0%（P=0.032），住院时间缩短约1.9天
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43114826/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心RCT，纳入101例急诊开颅的急性脑损伤患者，随机分入食管压导向个体化PEEP组（n=51）或常规固定PEEP 5 cmH2O组（n=50），术后继续相应设置并每日重新滴定。主要终点为术后7天内肺部并发症发生率，组E 49.0% vs 组C 70.0%（P=0.032）；肺不张仅见于对照组（0% vs 14.0%，P=0.006）；组E重症（≥3级）比例更低（64.7% vs 84.0%，P=0.027），住院时间更短（12.7±1.1 vs 14.6±1.2天，P&lt;0.001），术后72小时氧合持续更优。机械通气时间、ICU住院时间和再插管率无差异。作者结论为个体化PEEP可减少肺部并发症，局限为单中心、样本量小，神经安全性有待多中心验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
