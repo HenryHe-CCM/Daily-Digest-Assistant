@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月02日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月02日 · 星期三</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-11-30 至 2026-12-02 检索（关键词限定标题/摘要字段），命中 39 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43118080/" target="_blank">Survival advantage in biological females with laboratory-confirmed COVID-19 infection: A retrospective cohort study using the Centers for Disease Control and Prevention Respiratory Virus Laboratory Emergency Department Network Surveillance database.</a>
+                </div>
+                <div class="card-byline">Pagenhardt J, Kabrhel C, Choo E, Kline JA</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">PloS one</span>
+                  
+                  <span class="badge-if">IF 4.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  急诊ARI患者中女性COVID-19的30天死亡（aOR 0.77）与ICU入住（aOR 0.79）风险低于男性，流感无此差异
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43118080/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：基于美国CDC RESP-LENS监测网络（91家医院）的回顾性队列研究，纳入2021年8月至2024年3月急诊就诊的急性呼吸道感染（ARI）患者，共下载1,489,891例符合ARI ICD-10编码的患者数据，随访30天。干预或暴露与主要结局：暴露为生物学性别，主要终点为30天ICU入住需求与30天死亡率，采用广义估计方程（GEE）分析。与流感A/B相比，COVID-19死亡率更高。COVID-19阳性患者中女性死亡率较男性低（差值0.6%，95%CI 0.4-0.7），流感A/B无此性别差异。含21个自变量的GEE显示女性与30天死亡（校正OR 0.77，95%CI 0.69-0.87）及ICU需求（OR 0.79，95%CI 0.71-0.87）降低相关。结论与局限：急诊ARI患者中女性性别与COVID-19的ICU需求和30天死亡降低相关；局限为回顾性监测数据、依赖ICD编码识别ARI、未纳入全部重症救治细节。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43116468/" target="_blank">Timing of ICU Admission and Mortality in Patients With Severe Pneumonia: A Retrospective Cohort Study.</a>
+                </div>
+                <div class="card-byline">Lee HJ, Hyung K, Park H, Lee JK, Park TY</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Journal of intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 3.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  重症肺炎入院48小时后转入ICU者院内死亡率更高（aOR 2.12），延迟超过7天aOR达2.31
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43116468/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：韩国首尔某教学医院回顾性队列研究，纳入2016-2021年因重症肺炎入住内科ICU的816例成人患者。干预或暴露与主要结局：暴露为从入院到转入ICU的时间（第0天、第1-2天、第3-7天、&gt;7天），主要终点为院内死亡率，采用多变量logistic回归校正年龄、性别、APACHE II评分、血管活性药使用、机械通气、肾脏替代治疗、合并症负担、乳酸及PaO2/FiO2。总体院内死亡率为43.1%，各组分别为38.8%（第0天）、36.7%（第1-2天）、51.4%（第3-7天）、58.6%（&gt;7天），趋势P&lt;0.001。充分校正后，第3-7天（aOR 1.87，95%CI 1.12-3.12）和&gt;7天（aOR 2.31，95%CI 1.44-3.73）转入ICU与死亡率升高相关，第1-2天无差异；延迟（&gt;2天）与早期（0-2天）相比aOR 2.12（95%CI 1.50-3.01），敏感性分析一致。结论与局限：重症肺炎入院超过48小时转入ICU与院内死亡升高独立相关；局限为单中心回顾性设计，需前瞻性验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-21</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43115867/" target="_blank">Renal replacement therapy and long-term survival after admission to intensive care with sepsis: A binational registry study.</a>
+                </div>
+                <div class="card-byline">Hole B, Secombe PJ, Bailey MJ, Plummer MP, Udy AA</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Critical care and resuscitation : journal of the Australasian Academy of Critical Care Medicine</span>
+                  
+                  <span class="badge-if">IF 2.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症ICU患者中7.0%接受RRT，1年死亡率49.7% vs 24.7%，超额死亡集中在入住ICU前3个月
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43115867/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13817776?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：基于澳新两国ICU登记库的回顾性队列研究，纳入2018年1月至2023年6月因脓毒症入住ICU的成人患者80,170例，其中5,588例（7.0%）接受肾脏替代治疗（RRT）。干预或暴露与主要结局：暴露为脓毒症入住ICU后接受RRT，主要终点为1年死亡率。RRT组1年死亡率为49.7%，未接受RRT组为24.7%（p&lt;0.001）；随访至5年死亡率分别为62.9%（95%CI 61.5%-64.4%）与43.9%（95%CI 43.5%-44.3%），p&lt;0.001。超额死亡集中在入住ICU后前3个月。在69,069例存活出院患者中，两组1年死亡率（15.8% vs 14.6%，p=0.055）及5年死亡率（38.0% vs 36.3%，p=0.054）相近，校正后RRT与5年死亡风险增加无关。结论与局限：脓毒症ICU患者接受RRT与早期死亡率升高相关，但出院存活者长期预后相似；局限为登记库回顾性设计、缺乏RRT指征与时机等细节。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43116631/" target="_blank">Association Between Midodrine Dose and Vasopressor Liberation in Critically Ill Adults: A Propensity Score-Matched Cohort Study.</a>
+                </div>
+                <div class="card-byline">Shouse B, Barchet A, Carroll Z, Steuber T, Shouse K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">The Annals of pharmacotherapy</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  高剂量米多君未加快ICU患者停用血管活性药（校正HR 1.011），低剂量组院内死亡率反而更高（33% vs 23%）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43116631/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心回顾性队列研究，纳入ICU中接受静脉血管活性药至少24小时、启动米多君并连续服用至少3次既定方案的成人患者，经倾向性评分匹配后共412例（每组206例）。干预或暴露与主要结局：暴露为初始米多君日总剂量低剂量（&lt;30 mg/d）或高剂量（≥30 mg/d），主要终点为成功停用血管活性药的时间。两组停药时间无差异（log-rank P=0.596）；校正残余基线血管活性药负荷并按匹配对分层后，高剂量与成功停药无关（校正HR 1.011，95%CI 0.732-1.397，P=0.946）。24小时和72小时存活且停用血管活性药的比例两组相近；ICU住院时长与心动过缓无差异；但低剂量组院内死亡率更高（33% vs 23%，P=0.029）。结论与局限：较高初始米多君剂量未加快血管活性药撤离；局限为单中心回顾性设计、可能存在残余混杂，需前瞻性研究确定最佳剂量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43117898/" target="_blank">Prognostic Performance of the Composite Acidosis Score in Septic Shock: A Multicenter Retrospective Validation from a Low- and Middle-Income Country.</a>
+                </div>
+                <div class="card-byline">Nguyen TN, Kieu HT, Trieu NHK, Tran HQ, Pham TTN</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Shock (Augusta, Ga.)</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症休克中复合酸中毒评分CAS≥3独立预测7天死亡（aOR 2.34），AUC 0.697
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43117898/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：越南胡志明市两中心回顾性队列研究，纳入2022年11月至2024年2月ICU收治的236例成人脓毒症休克患者。干预或暴露与主要结局：暴露为入院动脉血气计算的复合酸中毒评分（CAS，基于pH、碱剩余、阴离子间隙），主要终点为7天死亡率。7天死亡率为28.4%，院内死亡率为39.0%。CAS对7天死亡的区分度为AUC 0.697（95%CI 0.616-0.779）；CAS≥3为7天死亡的独立预测因子（校正OR 2.34，95%CI 1.12-4.87，p=0.023）。多变量模型bootstrap校正AUC为0.781，校准良好（Hosmer-Lemeshow p=0.378）。在乳酸基础上加入CAS≥3可小幅但统计学显著改善模型拟合（似然比检验P=0.005；IDI 0.030，P=0.016），但AUC提升无统计学意义（0.754升至0.777，P=0.196）。结论与局限：CAS≥3在乳酸之外对脓毒症休克7天死亡有有限增量价值；局限为回顾性两中心设计、样本量小、无乳酸场景下的效用未验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43116466/" target="_blank">Therapeutic Plasma Exchange in Septic Shock: Biologic Rationale, Clinical Signals, and a Precision-use Framework.</a>
+                </div>
+                <div class="card-byline">Tang S, Song C, Gao Y, Mo Y, Wang Q</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Journal of intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 3.1</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  综述认为脓毒症休克中治疗性血浆置换早期血流动力学与生物标志物信号存在，但死亡获益仍不确定
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43116466/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：叙述性综述，总结治疗性血浆置换（TPE）用于脓毒症休克的生物学依据、患者异质性、技术相关变量及成人与儿科证据。干预或暴露与主要结局：讨论TPE清除异常循环成分并以血浆补充保护性因子的作用，评估其对患者重要结局的影响。现有研究提示部分患者可出现早期血流动力学和生物标志物改善，但死亡率获益仍不确定；主要未解决问题为患者选择、治疗时机、方案标准化与终点选择。作者提出持续依赖血管活性药、高乳酸血症或明显凝血-内皮异常且充分初始复苏后的患者可能是未来表型富集试验的更合适目标人群。结论与局限：目前TPE最合理的角色是作为表型富集的辅助治疗而非所有脓毒症休克患者的一线常规治疗；局限为叙述性综述、缺乏定量合并，摘要未报告效应量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43117936/" target="_blank">Propofol-Based Sedation During Extracorporeal Membrane Oxygenation: A Multicenter Retrospective Cohort Study of Circuit Performance.</a>
+                </div>
+                <div class="card-byline">Bao J, Shi N, Zhang Y, Li F, Xu Q</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">ASAIO journal (American Society for Artificial Internal Organs : 1992)</span>
+                  
+                  <span class="badge-if">IF 0.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ECMO患者丙泊酚镇静未缩短管路寿命，VA-ECMO亚组中与多巴胺/多巴酚丁胺需求减少及乳酸清除改善相关
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43117936/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：三中心回顾性队列研究，纳入2017年1月至2023年1月三家三级医院中接受ECMO支持≥24小时的成人患者449例。干预或暴露与主要结局：暴露为丙泊酚为基础镇静 vs 非丙泊酚方案，主要关注ECMO管路性能（首套管路寿命、氧合器功能、血栓或大出血事件）。丙泊酚镇静与首套管路寿命缩短无关，氧合器功能、血栓/大出血事件及镇静特征两组均无差异。多变量校正后，丙泊酚使用与多巴胺和多巴酚丁胺需求减少及乳酸清除改善相关，尤其在VA-ECMO患者中；未发现丙泊酚损害管路耐久性或气体交换性能的信号。结论与局限：从管路功能角度看丙泊酚镇静似乎安全；局限为回顾性设计、ECMO模式与治疗选择差异及非标准化镇静实践可能带来残余混杂，血管活性药与乳酸相关发现属假说生成性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43118187/" target="_blank">Reducing Antibiotic Administration Delays for Hospitalized Patients: Experience of a Sepsis Response Team.</a>
+                </div>
+                <div class="card-byline">Dettmer M, Rhodes K, Kopan K, Rubis D, Tallman A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Critical care nurse</span>
+                  
+                  <span class="badge-if">IF 1.9</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症快速反应团队干预后抗生素医嘱至给药&lt;1小时比例由61.6%升至88.4%（P&lt;0.001）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43118187/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心质量改进项目，对象为大型学术医学中心950张普通病房床位中由脓毒症快速反应团队（重症进阶执业护士与护士）识别的高危院内起病脓毒症患者。干预或暴露与主要结局：团队分析抗生素医嘱至给药时间延长的原因并采取干预（标准化床旁临床医生角色、增加护士与采血人员、对新开抗生素启用电子提醒），比较干预前（2022年7-12月）、干预期（2023年1-12月）和干预后（2024年1-6月）医嘱至给药&lt;1小时的患者比例。干预前245例中151例（61.6%）达标；干预期延迟最常见原因为团队间沟通（22%）、未按立即给药开具抗生素（21%）、采集血培养耗时（15%）。干预后241例中213例（88.4%）达标（P&lt;0.001）。结论与局限：病房脓毒症快速反应团队针对延迟原因整改可提高及时给药比例；局限为质量改进设计、无对照、未报告患者结局关联。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
