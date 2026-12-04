@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月04日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月04日 · 星期五</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-02 至 2026-12-04 检索（关键词限定标题/摘要字段），命中 44 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-02</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43126779/" target="_blank">Association of preoperative sodium-glucose cotransporter 2 inhibitor use with postoperative cardiorenal outcomes: retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Choi UE, Zorrilla-Vaca A, Nicholson RC, Mendez E, Sweitzer B</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">British journal of anaesthesia</span>
+                  
+                  <span class="badge-if">IF 5.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  术前使用 SGLT2i 与 2 型糖尿病患者术后 AKI（RR 0.48）、卒中（RR 0.62）及 ICU 入住（RR 0.54）风险降低相关，MACE 无显著差异
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43126779/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究为基于 TriNetX 数据库的回顾性队列，纳入 2013 年 4 月至 2020 年 1 月接受手术的 2 型糖尿病患者（无心衰 2,148,498 例、合并心衰 224,944 例），按年龄、性别、术式、合并症及社会经济状态进行倾向评分匹配。暴露为术前 SGLT2i 使用，对照为其他降糖药；主要终点为 30 天主要不良心血管事件（MACE），次要终点包括卒中、AKI 与 ICU 入住。无心衰匹配队列 11,416 例中，SGLT2i 与 MACE 无显著关联（OR 0.69，95% CI 0.47-1.03，P=0.16），但与 AKI（RR 0.48，0.37-0.62）、卒中（RR 0.62，0.45-0.85）及 ICU 入住（RR 0.54，0.40-0.73）风险降低相关；合并心衰者 MACE（RR 0.41，0.20-0.82）与 AKI（RR 0.63，0.47-0.85）更低。局限为回顾性数据库研究、残余混杂可能。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-02</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43127653/" target="_blank">Detected delirium after starting a proton pump inhibitor versus famotidine in critically ill adults: a multi-database target trial emulation.</a>
+                </div>
+                <div class="card-byline">Wang Z, Xu L, Hu Y, Li M, He Z</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Journal of intensive care</span>
+                  
+                  <span class="badge-if">IF 9.5</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 中启用 PPI 较法莫替丁检出谵妄风险更低（MIMIC-IV RR 0.86），但 eICU-CRD 无差异且阴性对照提示混杂
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43127653/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/4454920?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究为多数据库目标试验模拟，使用 MIMIC-IV（单中心，2011-2022）与 eICU-CRD（22 家医院，2014-2015），纳入首次 ICU 住院并首次启用抑酸药、首剂前谵妄筛查阴性且无消化道出血/溃疡/PPI 输注的成人，共 11,885 例与 8,035 例。暴露为启用 PPI 而非法莫替丁，主要终点为 7 天内首次谵妄筛查阳性（竞争风险为出 ICU 与死亡），采用重叠权重。结果：MIMIC-IV 7 天风险 23.7% vs 27.7%（RR 0.86，95% CI 0.80-0.91；OR 0.81，0.74-0.88）；eICU-CRD 12.5% vs 12.9%（RR 0.97，0.91-1.12）。I² 为 83%，阴性对照（血糖&lt;70 mg/dL）在 MIMIC-IV 提示残余混杂，两库分别有 15%-19% 与 34%-37% 患者从未筛查。清醒或浅镇静患者中 PPI 与更少检出谵妄相关（合并 RR 0.74，0.67-0.81）。作者结论为证据不一致，该探索性发现需随机试验验证；局限包括观察性设计、筛查差异与混杂。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-03</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43130667/" target="_blank">Respiratory effort from airway signals: agreement with esophageal manometry.</a>
+                </div>
+                <div class="card-byline">Türkan H, Peker TT, Gutierrez G</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Intensive care medicine experimental</span>
+                  
+                  <span class="badge-if">IF 3.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气患者中，由气道压与流量信号无创估算的 PmusPTP 与食管测压一致性良好（偏倚 -0.046 cmH₂O·s），但单次呼吸层面不足以互换
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43130667/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/6212364?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究为前瞻性观察性验证研究，纳入 11 例刚插管、接受容量控制机械通气的成人，同步记录气道压、流量与食管压信号，共分析 3,865 次主动呼吸。暴露/干预为基于经典单腔室呼吸系统模型、由呼吸机获取的气道压与流量信号推算吸气期 PmusPTP，对照为食管测压法（Pes(t)-Pcw(t)）积分所得 PmusPTP。主要结果为二者在患者内强相关（重复测量相关 rrm=0.780，共同斜率 0.920），平均偏倚 -0.046 cmH₂O·s，95% 一致性界限 -1.34 至 +1.24 cmH₂O·s；按每分钟表达时相关更强（rrm=0.961，偏倚 -0.74 cmH₂O·s·min⁻¹）。结论为无创 PmusPTP 偏倚小、可追踪患者内变化，但单次呼吸一致性不足以替代食管测压。局限为样本量小（11 例）、单中心、仅容量控制通气模式。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-02</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43126407/" target="_blank">A Multicenter Real-World Assessment of Ceftazidime/Avibactam, Polymyxin B and their Combination in Patients with Hematologic Malignancies Complicated by Sepsis.</a>
+                </div>
+                <div class="card-byline">Zheng B, Jiang H, Zhang M, Xin C, Li S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases</span>
+                  
+                  <span class="badge-if">IF 3.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  血液恶性肿瘤合并脓毒症患者中，CAZ/AVI 方案较多黏菌素 B 方案 28 天死亡率更低（PHolm=0.001）、14 天临床反应率更高，联合治疗无额外获益
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43126407/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究为多中心回顾性队列，纳入 395 例血液恶性肿瘤合并脓毒症、接受目标治疗≥3 天的患者，分为多黏菌素 B 组（n=152）、CAZ/AVI 组（n=169）及联合组（n=74），采用倾向评分逆概率治疗加权（IPTW），并以重叠加权作敏感性分析。主要终点为 28 天全因死亡与 14 天临床反应。与多黏菌素 B 方案相比，CAZ/AVI 方案 7 天病原清除率更高、感染控制更好、14 天临床反应率更高（PHolm=0.040）、28 天全因死亡率更低（PHolm=0.001）、不良反应更少；严重 AKI 发生率与疗程无差异。联合治疗较大程度改善 72 小时 CRP/PCT 反应与 7 天病原清除，但疗程更长，28 天死亡率无显著下降（PHolm=0.131）。局限为回顾性设计，亚组结果需前瞻性随机试验验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-03</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43131402/" target="_blank">The Impact of Continuous Renal Replacement Therapy Filters with Cytokine Adsorption Properties on Survival Outcomes: A Study Using Diagnosis Procedure Combination Data.</a>
+                </div>
+                <div class="card-byline">Hyodo M, Yogai T, Kawai R, Takahashi K, Yoshida H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Blood purification</span>
+                  
+                  <span class="badge-if">IF 2.4</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 行 CRRT 患者中，AN69ST 膜组 30 天死亡率低于常规滤器（HR 0.825），脓毒症亚组降幅更大（HR 0.781）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43131402/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计为回顾性数据库分析（日本 DPC 数据库），纳入 ICU 内行 CRRT 的 9,147 例患者，其中 AN69ST 组 1,419 例、非 AN69ST 组 7,728 例，中位年龄 72 岁。暴露为以具细胞因子吸附性能的 AN69ST 膜启动 CRRT，对照为其他膜材；主要终点为 CRRT 启动后 30 天死亡率。结果显示 AN69ST 组 30 天死亡率显著更低（HR 0.825，95% CI 0.744-0.916），脓毒症亚组降幅更明显（HR 0.781，95% CI 0.690-0.884），且考虑滤器更换后结果一致。结论为 AN69ST 膜使用与更低 30 天死亡率相关。局限为观察性设计，可能存在适应证偏倚，摘要未报告其他混杂控制细节。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43126583/" target="_blank">Discontinuation of Kidney-Protective Medication After Acute Kidney Injury Among Intensive Care Unit Patients in Denmark.</a>
+                </div>
+                <div class="card-byline">Christiansen SH, Gammelager H, Celi LA, Nørgaard M, Christiansen CF</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Acta anaesthesiologica Scandinavica</span>
+                  
+                  <span class="badge-if">IF 2.0</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  丹麦 ICU 存活者中，合并 AKI 者出院 1 年内停用肾脏保护药物更常见：RASi 21.1% vs 15.1%，SGLT2i 29.5% vs 20.0%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43126583/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究为基于丹麦全国健康登记处的描述性队列研究，纳入 2018-2025 年出院后存活 1 年的成年 ICU 患者 73,844 例，其中 21,127 例（28.6%）有实验室确认的 AKI，并以无 AKI 者作参照。暴露为 ICU 住院期间及出院后的 AKI；主要观察指标为入院前已在用 RASi、SGLT2i 或他汀者，自出院至出院后 1 年无相应药物处方取药记录即定义为停药，采用二项回归比较。结果：AKI 组 RASi 停药 21.1%（95% CI 20.3-21.9）vs 无 AKI 组 15.1%（14.6-15.7）；SGLT2i 29.5%（27.1-31.9）vs 20.0%（18.1-21.7）；他汀 10.2%（9.5-10.8）vs 7.1%（6.7-7.5）。作者结论为危重症后应重新评估肾脏保护药物。局限为观察性设计，停药原因不可得，且正文措辞与数据方向存在不一致。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">high-flow nasal cannula</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-02</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43127826/" target="_blank">Quality improvement initiative to reduce high-flow nasal cannula use in pediatric asthma exacerbations.</a>
+                </div>
+                <div class="card-byline">Espaillat A, Sundy K, Card A, Jaswaney R, Loughlin CE</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Journal of hospital medicine</span>
+                  
+                  <span class="badge-if">IF 1.5</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  将 HFNC 限制于 PICU 并嵌入 PAS 评分路径后，儿童哮喘住院时长由 63.42 小时降至 40.71 小时，HFNC 使用率由 53% 降至 18%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43127826/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究为质量改进项目，纳入 131 例儿童哮喘急性发作患者（基线 61 例、干预 70 例），干预措施为将高流量鼻导管（HFNC）使用限制在 PICU，并在电子病历中嵌入基于儿童哮喘严重度（PAS）评分的哮喘临床路径。主要观察指标为住院时长与 HFNC 使用率，同时监测 PICU 入住、PAS 评分与返院就诊。结果：平均住院时长由 63.42 小时降至 40.71 小时，HFNC 使用率由 53% 降至 18%，PICU 入住率、PAS 评分及返院就诊未见增加。作者结论为该干预可在不增加不良结局的前提下减少 HFNC 过度使用。局限为单中心、前后对照设计、样本量小，未报告效应量的置信区间。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-03</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43130514/" target="_blank">Angiotensin II Successfully Utilized in a Case of Dihydropyridine Calcium-Channel Blocker Overdose.</a>
+                </div>
+                <div class="card-byline">Leonard C, Feldman A, Lupi K, Medar N, Cardona M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">JACC. Case reports</span>
+                  
+                  <span class="badge-if">IF 0.8</span>
+                  
+                  <span class="badge-evidence">病例报告</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  二氢吡啶类钙通道阻滞剂过量致难治性休克患者中，加用血管紧张素 II 后传统升压药与高胰岛素-正血糖治疗得以减量
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43130514/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究为个案报道，患者为 61 岁男性，服用 10-15 片 5 mg 氨氯地平后出现严重血管麻痹性休克，入院前长期用药包括氨氯地平、恩格列净、沙库巴曲/缬沙坦、左甲状腺素、美托洛尔与瑞舒伐他汀。干预为在启动大剂量升压药与高胰岛素-正血糖治疗基础上加用血管紧张素 II，结果为传统升压药及高胰岛素-正血糖治疗随后得以逐步减量。作者指出目前钙通道阻滞剂过量尚无最佳管理指南，血管紧张素 II 可能快速改善中毒性休克的血流动力学并减少更具侵入性的治疗需求，但仅为个案证据，摘要未报告具体血流动力学数值与升压药剂量变化。局限为单例报道，无法推断因果与普适性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
