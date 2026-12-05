@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月05日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月05日 · 星期六</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-03 至 2026-12-05 检索（关键词限定标题/摘要字段），命中 44 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43134137/" target="_blank">VR-Based Art-Making Intervention for Delirium Symptoms and Psychological Recovery in Coronary Intensive Care Patients: A Randomized Controlled Trial.</a>
+                </div>
+                <div class="card-byline">Çevik S, Özden G, Ceviz A, Ceviz R, Müezzinoğlu Kırteke K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Nursing in critical care</span>
+                  
+                  <span class="badge-if">IF 3.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  冠脉 ICU 患者 VR 艺术创作干预使谵妄筛查评分降低 1.1 分，谵妄阳性率 55% vs 79%（p=0.037）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43134137/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：前瞻性平行组随机对照试验，68 例冠脉监护病房患者随机分为 VR 艺术创作干预组或常规护理组（每组 34 例），66 例完成主要分析。干预或暴露与主要结局：干预组在标准治疗外完成 3 次沉浸式 VR 艺术创作，主要结局为焦虑/应激、状态愤怒、谵妄及心理与精神康复；与常规护理相比，干预组焦虑/应激校正均数差 -10.6 分（95% CI -14.6 至 -6.5）、状态愤怒 -2.6（95% CI -4.5 至 -0.8）、谵妄筛查评分 -1.1（95% CI -1.8 至 -0.4），心理与精神康复改善 6.9（95% CI 3.4 至 10.5），所有 Holm 校正 p≤0.005；干预组谵妄筛查阳性率 55% vs 79%（p=0.037）。结论与局限：作者认为该非药物护理方法可行，但样本量小、单中心，需更大规模多中心长期研究验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43138808/" target="_blank">Exploratory analysis of biomarker-defined groups and hyperspectral imaging in critical illness using the observational HySpec-ICU dataset.</a>
+                </div>
+                <div class="card-byline">Hölzer HT, Niehaus B, Bender CJ, Jaensch K, von Garrel A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  危重症生物标志物分型中高炎症样组 30 天死亡率 32.4%，显著高于低炎症样组 13.6%（P=0.005）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43138808/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：HySpec-ICU 观察性研究的事后分析，纳入 2022 年 10 月至 2023 年 12 月 508 例成人危重患者中的 428 例（有铁蛋白、中性粒细胞/淋巴细胞计数及高光谱图像）。干预或暴露与主要结局：按铁蛋白和中性粒细胞/淋巴细胞比值分为低炎症样（267 例，62.4%）、中间型（125 例，29.2%）和高炎症样（36 例，8.4%）三组；高炎症样组乳酸中位数 24.9 vs 11.2 vs 11.1 mg/dL、CRP 48.8 vs 109.5 vs 50.1 mg/L、内皮激活与应激指数 25.1 vs 2.0 vs 2.0（均 P&lt;0.001），7 天内肾脏替代治疗 50.0% vs 18.4% vs 15.2%（P&lt;0.001），30 天死亡率 32.4% vs 13.6% vs 9.2%（P=0.005）。高光谱成像组间差异较小（HSIC=0.001，P=0.037）。结论与局限：作者认为生物标志物分型可能与结局及高光谱成像变化相关，有助于识别高危患者；为探索性事后分析，样本量有限。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43138681/" target="_blank">Early Spinal Surgery and Tracheostomy in Cervical Spinal Cord Injury With Traumatic Brain Injury.</a>
+                </div>
+                <div class="card-byline">Vattipally VN, Myneni S, Elshareif M, Hao C, Kramer P</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">The Journal of surgical research</span>
+                  
+                  <span class="badge-if">IF 1.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  颈髓损伤合并颅脑创伤患者早期脊柱手术加早期气管切开使良好出院 odds 提高（OR 1.67），ICU 与机械通气时间缩短
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43138681/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：基于 TQIP 数据库的回顾性研究，纳入 1,218 例接受脊柱手术和气管切开的颈髓损伤合并颅脑创伤成人。干预或暴露与主要结局：按是否早期（脊柱手术≤24 小时、气管切开≤7 天）分为四组，与两者均非早期相比，两者均早期者良好出院 odds 更高（OR 1.67，95% CI 1.11-2.52），ICU 时间更短（相对变化 0.70，95% CI 0.64-0.76），机械通气时间更短（相对变化 0.63，95% CI 0.57-0.71）。敏感性分析大体支持主要结果，尤其对 ICU 和通气时间。结论与局限：作者认为协调的早期手术与气道管理策略可能使这一高危人群获益，需前瞻性评估；为观察性数据库研究，存在选择偏倚可能。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43137881/" target="_blank">Effect of peripheral veno-arterial extracorporeal membrane oxygenation on left ventricular end-diastolic pressure: a systematic review of animal models.</a>
+                </div>
+                <div class="card-byline">Kocx C, Greenberg M, Moyon Q, Sindone J, Pellegrino V</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Intensive care medicine experimental</span>
+                  
+                  <span class="badge-if">IF 3.4</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  动物模型系统综述显示 VA-ECMO 对左室舒张末压影响呈双向：26 个模型中 12 升、12 降、2 不变
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43137881/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/8006704?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：遵循 PRISMA 2020 的系统综述，检索 PubMed、Embase 和 Web of Science 至 2026 年 9 月，纳入 25 项临床前心源性休克模型研究（18 项猪、5 项犬、2 项羊），共 26 个 VA-ECMO 模型比较。干预或暴露与主要结局：评估外周 VA-ECMO 对左室舒张末压（LVEDP）变化方向及决定因素；LVEDP 在 12 个模型中升高、12 个下降、2 个不变；20 个可量化变化中，升降超过 2 mmHg 者各 6 个；从支持前休克或心衰状态到最大 VA-ECMO 支持，13 个动物组中 5 组 LVEDP 升高，有绝对值的 8 组中仅 1 组升高超过 2 mmHg。结论与局限：作者认为 VA-ECMO 对 LVEDP 的影响是双向的、可能依赖休克模型，VA-ECMO 必然升高左室充盈压的假设不被临床前证据支持；多数领域偏倚风险高或不明确，且为动物研究，不能直接外推临床决策。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43135804/" target="_blank">Reconceptualizing Empty Pelvis Syndrome: Defect-Oriented Pelvic Reconstruction After Pelvic Exenteration.</a>
+                </div>
+                <div class="card-byline">Mongkhonsupphawan A, Uehara K, Yamada T, Riansuwan W, Yoshida H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Annals of gastroenterological surgery</span>
+                  
+                  <span class="badge-if">IF 3.2</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  盆腔廓清术后空盆腔综合征应视为解剖功能谱系而非单纯脓毒症并发症，缺损导向重建可改善盆腔稳定
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43135804/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13832752?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：综述，检索 PubMed、Ovid MEDLINE、Scopus 和 Google Scholar 截至 2026 年 4 月的英文文献，聚焦盆腔廓清术（PE）后空盆腔综合征（EPS）与重建。干预或暴露与主要结局：提出 EPS 传统上与盆腔脓毒症和伤口并发症相关，但应从盆腔底完整性丧失和持续死腔的解剖功能角度重新理解；重建有四个功能——皮肤覆盖、恢复盆腔分室、消灭死腔和保护暴露的关键结构；生物补片主要恢复分室，网膜和肌皮瓣提供血管化组织填充死腔，垂直腹直肌肌皮瓣和股前外侧皮瓣为主要选择。结论与局限：作者认为缺损导向重建可改善盆腔稳定性、减少长期并发症；为叙述性综述，摘要未报告效应量，结论基于文献综合而非原始数据。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43138451/" target="_blank">Impact of Obesity on Outcomes in Venovenous Extracorporeal Membrane Oxygenation for COVID-19 Respiratory Failure.</a>
+                </div>
+                <div class="card-byline">Gállego Suárez C, Kohne JG, Sturza JM, Valley TS, Singer K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">ASAIO journal (American Society for Artificial Internal Organs : 1992)</span>
+                  
+                  <span class="badge-if">IF 0.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  COVID-19 呼吸衰竭 VV-ECMO 青少年与年轻成人中，重度肥胖独立增加院内死亡风险（OR 1.14）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43138451/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：基于国际 ELSO 登记库的回顾性分析，纳入 2020 年 1 月至 2023 年 7 月因 COVID-19 急性呼吸衰竭接受 VV-ECMO 的 10-40 岁患者 3,631 例。干预或暴露与主要结局：按体重分层，正常或超重占 29%、轻中度肥胖 43%、重度肥胖 28%，校正死亡风险分别为 33%、36% 和 38%（p=0.03）；重度肥胖与院内死亡风险独立相关（OR 1.14，95% CI 1.03-1.27，p=0.014），在青少年（10-18 岁）中 OR 1.79（95% CI 1.04-3.06，p=0.04），年轻成人中不显著（OR 1.10，95% CI 0.99-1.23）。以死亡为竞争风险的线性回归显示肥胖与更短 ECMO 运行时间相关（重度肥胖 β=-214.4 分钟，p&lt;0.0001）。结论与局限：重度肥胖与死亡风险升高相关；摘要未报告其他局限，属登记库观察性分析。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43139270/" target="_blank">Time-updated Next-day Prediction of Major Bleeding During Early Extracorporeal Membrane Oxygenation: A Multicenter Cohort Study.</a>
+                </div>
+                <div class="card-byline">Fuse Y, Kasugai D, Kazama S, Kato TA, Kawauchi A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Chest</span>
+                  
+                  <span class="badge-if">IF 0.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ECMO 患者次日大出血机器学习预测中，随机森林模型 AUROC 0.744，引流插管口径与置管地点权重最高
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43139270/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：多中心回顾性队列，纳入 8 家机构 516 例成人 ECMO 患者。干预或暴露与主要结局：比较随机森林、XGBoost 与逻辑回归模型利用时间更新临床数据预测第 1-5 天次日大出血，共 255 例（49.4%）发生大出血；随机森林（全局）模型总体 AUROC 0.744（95% CI 0.655-0.825），优于 XGBoost 的 0.701 与逻辑回归的 0.680；阈值 0.136 时敏感度 0.694、特异度 0.632、阴性预测值 0.946。SHAP 分析显示引流插管口径、ECMO 置管地点和降钙素原权重最高。结论与局限：作者认为该概念验证模型具有中等判别力，可用于风险分层监测，但需外部验证与前瞻性评估；摘要未报告单中心偏倚等更多局限。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">high-flow nasal cannula</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43139269/" target="_blank">Post-Extubation Respiratory Support Strategies in Trauma ICU Patients: A Single-Center Pragmatic Randomized Trial.</a>
+                </div>
+                <div class="card-byline">Strandvik GF, Aboushawish B, Bakhsh ZK, Al Serhi MMS, Ibrahim Ali El Frash HM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Chest</span>
+                  
+                  <span class="badge-if">IF 0.6</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  创伤 ICU 拔管后 HFNC 与 CPAP 均未降低 72 小时再插管率（6.5%、9.9% vs 6.7%，P=0.46）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43139269/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心、实用性、三臂随机对照试验，纳入 453 例通过自主呼吸试验、准备拔管的危重创伤成人（常规氧疗 149 例、CPAP 153 例、HFNC 151 例）。干预或暴露与主要结局：拔管后立即给予面罩氧疗、CPAP 或 HFNC，主要终点为 72 小时内再插管；三组再插管分别为 10 例（6.7%）、10 例（6.5%）和 15 例（9.9%），P=0.46；相对常规氧疗，CPAP 绝对风险差 -0.2%（95% CI -5.8% 至 5.4%），HFNC +3.2%（95% CI -3.0% 至 9.5%）。颅脑创伤亚组（n=255）无显著交互作用（P=0.14）。结论与局限：作者结论为 HFNC 与 CPAP 均未显著减少再插管，但样本量和事件数有限导致效应估计不精确，不能排除临床重要获益或危害，需更大样本试验。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
