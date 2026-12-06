@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月06日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月06日 · 星期日</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>7</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-04 至 2026-12-06 检索（关键词限定标题/摘要字段），命中 43 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-05</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43142794/" target="_blank">Association of sweetened beverage consumption with incident sepsis: a prospective cohort study from the UK Biobank.</a>
+                </div>
+                <div class="card-byline">Chen Y, Nan W, Zhang Y, Wang C, He B</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">The journal of nutrition, health &amp; aging</span>
+                  
+                  <span class="badge-if">IF 5.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  UK Biobank 19.9万人队列中，每日&gt;1杯含糖饮料（HR 1.15）和人工甜味饮料（HR 1.20）与脓毒症风险升高相关，天然果汁呈负相关（HR 0.89）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43142794/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：基于UK Biobank的前瞻性队列，纳入199,085例基线无脓毒症的参与者，通过重复24小时膳食回顾评估含糖饮料（SSB）、人工甜味饮料（ASB）和天然果汁摄入，经住院和死亡记录识别脓毒症。干预或暴露与主要结局：随访期间发生5026例脓毒症。完全校正模型中，每日&gt;1杯SSB（HR 1.15，95%CI 1.05-1.26）和ASB（HR 1.20，95%CI 1.08-1.32）与脓毒症风险升高相关；天然果汁摄入呈负相关，每日&gt;0-1杯HR 0.92（95%CI 0.86-0.98），&gt;1杯HR 0.89（95%CI 0.81-0.97）。竞争风险分析中仅ASB每日&gt;1杯仍与脓毒症显著相关。用天然果汁替代SSB或ASB与更低脓毒症风险相关，用ASB替代SSB则无此关联；多基因风险评分较高与脓毒症风险轻度升高相关。结论与局限：作者认为高SSB和ASB摄入与脓毒症发病风险升高相关，天然果汁呈反向关联，遗传易感性可修饰该关系；为观察性研究，不能确立因果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-05</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43142463/" target="_blank">Prognostic performance of pragmatic triage level for patients admitted to an intensive care unit at a comprehensive cancer center.</a>
+                </div>
+                <div class="card-byline">Baldwin S, Crane J, Brown JH, Dill C, Andersen CR</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Supportive care in cancer : official journal of the Multinational Association of Supportive Care in Cancer</span>
+                  
+                  <span class="badge-if">IF 4.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  癌症中心ICU分诊等级越高院内死亡率越高（TL1 13.2%至TL5 71.4%，P&lt;0.0001），校正人口学和EDI后仍独立相关
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43142463/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/3159899?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心回顾性队列，纳入2024年1月1日至12月31日UT MD Anderson癌症中心从内科病房转入ICU的1705例连续成人患者。干预或暴露与主要结局：采用既往机构范围多组分目标导向干预中制定的5级ICU分诊等级（TL），主要结局为院内死亡率、总生存、ICU死亡率、住院和ICU住院时间、临终关怀出院及支持/姑息治疗转诊。结果显示1502例（88%）有TL记录，TL1至TL5分别占39.2%、28.2%、19.6%、9.7%和3.3%；院内死亡率随TL升高而递增，从TL1的13.2%（95%CI 10.7-16.2）升至TL5的71.4%（95%CI 57.4-82.3）（P&lt;0.0001）。TL与总生存、ICU死亡率、ICU住院时间、临终关怀出院和姑息治疗转诊均显著相关（均P&lt;0.001），在校正人口学、癌症诊断和入ICU前EDI评分后仍与院内死亡率和总生存显著相关。结论与局限：作者认为TL独立于其他预后因素与院内死亡相关，经进一步验证后可支持ICU收治决策；为单中心回顾性研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43134137/" target="_blank">VR-Based Art-Making Intervention for Delirium Symptoms and Psychological Recovery in Coronary Intensive Care Patients: A Randomized Controlled Trial.</a>
+                </div>
+                <div class="card-byline">Çevik S, Özden G, Ceviz A, Ceviz R, Müezzinoğlu Kırteke K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Nursing in critical care</span>
+                  
+                  <span class="badge-if">IF 3.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  冠状动脉ICU患者VR艺术创作干预使谵妄筛查评分降低1.1分、谵妄阳性率55% vs 79%（p=0.037），焦虑/应激改善最稳健
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43134137/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：前瞻性、平行组随机对照试验，68例冠状动脉重症监护患者随机分为VR艺术创作干预组（34例）与常规护理组（34例），66例完成测试并纳入主要分析。干预与主要结局：干预组在标准护理外完成3次沉浸式VR艺术创作，主要终点为焦虑/应激、状态愤怒、谵妄及心理与精神康复，采用Holm校正。结果显示干预组焦虑/应激校正均差-10.6分（95%CI -14.6至-6.5）、状态愤怒-2.6分（95%CI -4.5至-0.8）、谵妄筛查评分-1.1分（95%CI -1.8至-0.4），心理与精神康复改善6.9分（95%CI 3.4至10.5），所有Holm校正p≤0.005；测试后谵妄筛查阳性率55% vs 79%（p=0.037）。脉率（-2.5次/分）和收缩压（-1.9 mmHg）轻微下降。结论与局限：作者认为该非药物护理方法可行，可能减少谵妄筛查评分、焦虑和愤怒并促进康复，但需更大规模、更长周期的多中心研究；单中心、样本量小。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-05</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43142894/" target="_blank">Circadian rhythm preservation strategies implemented by critical care nurses: Impact on delirium incidence and cardiac recovery metrics in CCU Populations.</a>
+                </div>
+                <div class="card-byline">Li L, Jiang M, Duan R</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Heart &amp; lung : the journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  CCU护士主导昼夜节律保护策略使谵妄发生率从28.85%降至11.54%（P=0.013），谵妄持续时间缩短1.02天，CCU住院缩短1.38天
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43142894/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心回顾性研究，纳入2022年3月至2025年6月130例心脏监护病房（CCU）患者，比较昼夜节律方案组（n=78）与标准护理组（n=52）。干预与主要结局：干预包括光照调节、降噪、集中护理、睡眠卫生、认知活动和家属参与；主要终点为CAM-ICU诊断的谵妄发生率和持续时间。结果显示干预组谵妄发生率显著低于对照组（11.54% vs 28.85%，χ²=6.127，P=0.013），平均谵妄持续时间缩短1.02天（1.42±0.48 vs 2.44±0.81天，P=0.003）。心率变异性指标SDNN（99.12±17.86 vs 83.24±20.78 ms，P=0.001）和HF功率（452.34±95.67 vs 361.23±108.45 ms²，P&lt;0.001）更高；出院NT-proBNP更低（878.56±238.94 vs 1142.67±305.78 pg/mL，P&lt;0.001）；CCU住院时间缩短1.38天（P&lt;0.001）。结论与局限：作者认为护士主导的昼夜节律干预可减少CCU患者谵妄并改善心脏自主功能，但为单中心回顾性设计，可能存在选择偏倚。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43138451/" target="_blank">Impact of Obesity on Outcomes in Venovenous Extracorporeal Membrane Oxygenation for COVID-19 Respiratory Failure.</a>
+                </div>
+                <div class="card-byline">Gállego Suárez C, Kohne JG, Sturza JM, Valley TS, Singer K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">ASAIO journal (American Society for Artificial Internal Organs : 1992)</span>
+                  
+                  <span class="badge-if">IF 0.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  COVID-19呼吸衰竭青少年和年轻成人VV-ECMO中，重度肥胖独立增加院内死亡风险（OR 1.14），青少年亚组OR达1.79
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43138451/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：基于国际ELSO注册数据库的回顾性分析，纳入2020年1月至2023年7月因COVID-19急性呼吸衰竭接受VV-ECMO、年龄10-40岁的3631例患者。干预或暴露与主要结局：按体重分类为正常/超重（29%）、轻中度肥胖（43%）和重度肥胖（28%），主要结局为院内死亡。校正后死亡风险分别为33%、36%和38%（p=0.03）。重度肥胖与院内死亡风险升高独立相关（OR 1.14，95%CI 1.03-1.27，p=0.014），在青少年（10-18岁）中OR为1.79（95%CI 1.04-3.06，p=0.04），年轻成人（19-40岁）中无统计学意义（OR 1.10，95%CI 0.99-1.23，p=0.07）。以死亡为竞争风险时，肥胖与更短的ECMO运行时间相关（重度肥胖β=-214.4）。结论与局限：作者认为重度肥胖与VV-ECMO患者院内死亡风险增加相关，尤其在青少年中；为注册登记回顾性研究，存在混杂可能。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43139270/" target="_blank">Time-updated Next-day Prediction of Major Bleeding During Early Extracorporeal Membrane Oxygenation: A Multicenter Cohort Study.</a>
+                </div>
+                <div class="card-byline">Fuse Y, Kasugai D, Kazama S, Kato TA, Kawauchi A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Chest</span>
+                  
+                  <span class="badge-if">IF 0.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  多中心ECMO队列中49.4%发生大出血，随机森林模型预测次日大出血AUROC 0.744，阴性预测值0.946，可辅助风险分层监测
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43139270/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：多中心回顾性队列，纳入8家机构516例成人ECMO患者，比较随机森林、XGBoost与逻辑回归模型，采用时间特异性和全局训练策略预测支持第1-5天的次日大出血。干预与主要结局：255例（49.4%）发生大出血。随机森林（全局）模型总体AUROC为0.744（95%CI 0.655-0.825），优于XGBoost的0.701（95%CI 0.605-0.782）和逻辑回归的0.680（95%CI 0.573-0.770）；在阈值0.136时敏感度0.694、特异度0.632、阳性预测值0.182、阴性预测值0.946。200次重复患者水平分割的中位AUROC为0.730。SHAP分析显示引流管尺寸、ECMO启动地点和降钙素原位次最高。结论与局限：作者认为该概念验证模型具有中等区分度，可用于风险分层监测，但需外部验证和前瞻性评估后方可临床使用；为回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">high-flow nasal cannula</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-04</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43139269/" target="_blank">Post-Extubation Respiratory Support Strategies in Trauma ICU Patients: A Single-Center Pragmatic Randomized Trial.</a>
+                </div>
+                <div class="card-byline">Strandvik GF, Aboushawish B, Bakhsh ZK, Al Serhi MMS, Ibrahim Ali El Frash HM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Chest</span>
+                  
+                  <span class="badge-if">IF 0.6</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  创伤ICU患者拔管后HFNC或CPAP均未较常规氧疗降低72小时再插管率（6.5%、9.9% vs 6.7%，P=0.46），但事件数少、效应估计不精确
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43139269/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心、实用性、三臂随机对照试验，纳入453例通过自主呼吸试验、准备拔管的成人危重症创伤患者（常规面罩氧疗149例、CPAP 153例、HFNC 151例）。干预与主要结局：拔管后立即分别给予常规面罩氧疗、CPAP或HFNC，主要终点为72小时内再插管。结果显示再插管分别发生于10例（6.7%）、10例（6.5%）和15例（9.9%）（P=0.46）；与常规氧疗相比，CPAP绝对风险差-0.2%（95%CI -5.8%至5.4%），HFNC为+3.2%（95%CI -3.0%至9.5%），RR分别为0.97（95%CI 0.42-2.27）和1.48（95%CI 0.69-3.19）。颅脑创伤亚组（n=255）再插管率分别为11.0%、9.5%、10.1%，交互作用P=0.14。结论与局限：作者认为HFNC与CPAP均未显著降低再插管，但样本量和事件数有限导致效应估计不精确，不能排除临床重要获益或危害，需更大样本试验验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
