@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月07日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月07日 · 星期一</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-05 至 2026-12-07 检索（关键词限定标题/摘要字段），命中 44 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43144342/" target="_blank">Laxative Use and 28-Day Mortality in Critically Ill Patients with Chronic Obstructive Pulmonary Disease: A Retrospective Cohort Study.</a>
+                </div>
+                <div class="card-byline">Lang L, Li J, Tian G</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">International journal of chronic obstructive pulmonary disease</span>
+                  
+                  <span class="badge-if">IF 5.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  COPD危重患者中任何泻药与28天死亡率降低的关联在时间依赖Cox模型中消失（HR 1.04），但多库酯钠在时变分析中HR 0.36
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43144342/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13840038?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：基于MIMIC-IV数据库的回顾性队列研究，纳入6550例入住ICU的成人COPD患者，比较使用泻药（番泻叶、多库酯钠、聚乙二醇、乳果糖）与未使用者。暴露与主要结局：主要终点为入院后28天全因死亡；常规分析中任何泻药使用与较低死亡率相关（校正HR 0.60，95%CI 0.51-0.69），但时间依赖Cox模型中该关联未持续（HR 1.04，0.90-1.21）。与番泻叶相比，多库酯钠（校正HR 0.44，0.30-0.64）和聚乙二醇（校正HR 0.60，0.39-0.91）死亡率更低且无ICU天数更多；多库酯钠在48小时landmark分析（HR 0.42，0.26-0.67）和时变分析（HR 0.36，0.24-0.55）中仍相关，聚乙二醇时变分析HR 0.63（0.40-0.98）；乳果糖无独立关联，CDI组间无差异。结论与局限：作者认为泻药种类与预后相关、应个体化选择；但为回顾性数据库研究，存在指征混杂与 immortal time 偏倚风险。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43144392/" target="_blank">Non-Surgical Esophageal Injury in Critically Ill Patients: Clinical Characteristics, Complications, and Interdisciplinary Management.</a>
+                </div>
+                <div class="card-byline">Omuro PK, Hart D, Chon SH, Krauss DT, Fuchs HF</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Gastroenterology research</span>
+                  
+                  <span class="badge-if">IF 3.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  危重非手术食管损伤中52.4%存在穿孔，穿孔者脓毒症45.5% vs 0%、脓毒性休克31.8% vs 0%，ICU住院12.0 vs 4.5天
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43144392/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13840221?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心回顾性分析，纳入2017-2023年在外科ICU治疗超过24小时的42例非手术食管损伤成人，按是否确认穿孔分组比较。暴露与主要结局：机械性创伤最常见（83.3%），22例（52.4%）存在穿孔；内镜完成率97.6%、CT 78.6%。穿孔组较无穿孔组脓毒症（45.5% vs 0.0%）、脓毒性休克（31.8% vs 0.0%）、急性肾损伤（27.3% vs 0.0%）、纵隔炎（50.0% vs 5.0%）、脓胸（36.4% vs 0.0%）更多，ICU住院更长（12.0[5.8-22.3] vs 4.5[2.8-8.0]天，P=0.005）；19例接受腔内内镜负压治疗（其中2例加支架），15例手术，8例两者均用，16例仅支持治疗；院内死亡率2.4%（1例）。结论与局限：作者认为确认穿孔与更高并发症和更长ICU治疗相关，早期CT与内镜及多学科再评估是管理核心；但为单中心小样本回顾性研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43144361/" target="_blank">Catecholamine-Sparing Effect and Survival Benefit of Anisodamine Hydrobromide in Septic Shock Patients.</a>
+                </div>
+                <div class="card-byline">Liu G, Fu S, Liu A, Cheng J, Wang J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">International journal of general medicine</span>
+                  
+                  <span class="badge-if">IF 3.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症休克中，山莨菪碱联合去甲肾上腺素使28天死亡率从33.90%降至24.36%，并缩短血管活性药依赖与ICU住院时间
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43144361/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13840180?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：多中心回顾性队列研究，纳入7家三级医院脓毒症休克患者，经倾向性评分匹配后每组472例，分为山莨菪碱+去甲肾上腺素组与单用去甲肾上腺素组。干预与主要结局：在山莨菪碱联合组，每日去甲肾上腺素剂量、24小时最大去甲肾上腺素剂量及去甲肾上腺素使用时长均显著更低（均P&lt;0.001），初始去甲肾上腺素剂量相近；血管活性药依赖时间44.35 vs 62.49小时，ICU住院7.22 vs 9.62天，休克缓解率83.05% vs 68.86%（P&lt;0.001），28天死亡率24.36% vs 33.90%（P=0.001）；不良事件发生率1.69% vs 1.27%。结论与局限：作者认为山莨菪碱联合去甲肾上腺素可减少去甲肾上腺素暴露并改善生存且耐受性良好；但为回顾性设计，尽管使用PSM仍可能存在残余混杂。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-05</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43142229/" target="_blank">Pediatric Oncology Patients on ECMO: The Impact of Remission Status on Survival.</a>
+                </div>
+                <div class="card-byline">Chung N, Custer C, Mowrer MC, MacDonald B, Nair R</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Journal of intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 3.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  儿科肿瘤ECMO患者出院存活率仅35%，缓解期患者存活优于未缓解者，ECPR与死亡率升高相关（OR 9.89）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43142229/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：已发表多中心回顾性队列研究的分支分析，纳入美国与以色列16个PICU中2009-2021年≤19岁、无造血干细胞移植的肿瘤性疾病并需ECMO支持的患者119例。暴露与主要结局：66%为血液系统恶性肿瘤，66%插管时未缓解；ECMO撤机存活率53%（63/119），出院存活率35%（42/119）；缓解期患者存活显著优于未缓解者（P=0.00035）；ECPR与死亡率升高相关（OR 9.89，CI 1.58-195.61）；81%在ECMO前接受化疗，化疗时机与生存无关。结论与局限：作者认为儿科肿瘤患者ECMO撤机存活率与一般儿科人群相近但出院存活仍差，缓解状态影响生存；但为回顾性设计、样本量有限，且为儿科人群，向成人ICU外推受限。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-05</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43142894/" target="_blank">Circadian rhythm preservation strategies implemented by critical care nurses: Impact on delirium incidence and cardiac recovery metrics in CCU Populations.</a>
+                </div>
+                <div class="card-byline">Li L, Jiang M, Duan R</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Heart &amp; lung : the journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  护士主导昼夜节律保护策略使CCU谵妄发生率由28.85%降至11.54%、谵妄缩短1.02天，并缩短CCU住院1.38天
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43142894/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心回顾性研究，纳入130例CCU患者（2022年3月至2025年6月），昼夜节律干预组78例、标准护理组52例。干预与主要结局：干预包括光照调节、降噪、集中护理、睡眠卫生、认知活动与家属参与；以CAM-ICU评估谵妄，谵妄发生率11.54% vs 28.85%（χ²=6.127，P=0.013），谵妄持续时间1.42±0.48 vs 2.44±0.81天（减少1.02天，P=0.003）；SDNN 99.12±17.86 vs 83.24±20.78 ms（P=0.001），HF功率452.34±95.67 vs 361.23±108.45 ms²（P&lt;0.001）；出院NT-proBNP 878.56±238.94 vs 1142.67±305.78 pg/mL（P&lt;0.001）；CCU住院缩短1.38天（P&lt;0.001）。结论与局限：作者认为该策略可降低CCU谵妄并改善心脏自主功能；但为单中心回顾性设计、样本量小，存在选择偏倚可能。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">prone positioning</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43143587/" target="_blank">Assessment of Oxygenation Response to 8-h Prone Ventilation in Mechanically Ventilated Acute Respiratory Distress Syndrome Patients.</a>
+                </div>
+                <div class="card-byline">Shetty A, Shilpashri AM, Musti S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Annals of African medicine</span>
+                  
+                  <span class="badge-if">IF 1.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  中重度ARDS机械通气患者俯卧位8小时后P/F比值由109.14升至116.99、乳酸由3.18降至2.41 mmol/L，血流动力学稳定
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43143587/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：前瞻性观察性ICU研究，纳入95例18-75岁、按柏林标准诊断为中重度ARDS且需有创机械通气的患者。干预与主要结局：先仰卧位记录基线，随后俯卧位通气8小时并持续监测；SpO₂由90.89%升至93.35%，PaO₂由87.32升至93.59 mmHg，P/F比值由109.14±4.58升至116.99±4.84（P&lt;0.001），PaCO₂由38.62降至35.18 mmHg（P&lt;0.001），pH与碳酸氢盐亦改善；乳酸由3.18±0.62降至2.41±0.51 mmol/L（P&lt;0.001）；干预期间血流动力学稳定，无重大并发症或不耐受。结论与局限：作者认为8小时俯卧位可改善氧合、通气与组织灌注且安全可行；但为单中心观察性研究、无对照且缺乏死亡率等硬终点。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-06</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43144535/" target="_blank">Hemodynamic Effects of Sedative Medications in Mechanically Ventilated Patients With Shock in the ICU.</a>
+                </div>
+                <div class="card-byline">Polcare AM, Campbell JL, Lucas RC</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Journal of pharmacy practice</span>
+                  
+                  <span class="badge-if">IF 1.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU机械通气休克患者中丙泊酚、右美托咪定与咪达唑仑低血压发生率分别为41.7%、42.9%、25.0%，组间无统计学差异（P=0.199）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43144535/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：单中心农村学术医院回顾性队列研究，收集2020年7月1日至2025年7月1日电子病历，纳入273例ICU内接受持续输注右美托咪定、丙泊酚或咪达唑仑镇静的机械通气休克患者，排除近期心脏手术、LVAD、围操作期镇静、ECMO及合用神经肌肉阻滞剂者。暴露与主要结局：主要终点为低血压发生率，丙泊酚组41.7%、右美托咪定组42.9%、咪达唑仑组25.0%（P=0.199）；右美托咪定与深镇静几率降低相关（OR 0.28，95%CI 0.11-0.67，P=0.006），咪达唑仑组ICU及总住院时间最短；其他次要结局组间大体相似。结论与局限：作者认为各镇静药低血压发生率无显著差异，需前瞻性研究进一步评估；但为单中心回顾性研究、样本量有限，且未按休克类型分层。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-10-20</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43143715/" target="_blank">Complement Factor B Activation Fragments Predict Mortality and Persistent Organ Failures.</a>
+                </div>
+                <div class="card-byline">Stenson EK, Semler MW, Siew ED, You Z, Thurman JM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Kidney international reports</span>
+                  
+                  <span class="badge-if">IF 1.2</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  危重AKI患者第2天尿补体因子B活化片段/肌酐比值预测MAKE30的AUROC为0.77、ICU死亡0.91，并与器官衰竭天数相关
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43143715/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13838720?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计与人群：SMART试验的事后分析，纳入255例危重成人AKI患者，于ICU入科第2天以ELISA测定尿补体因子B活化片段/尿肌酐比值（uBa/uCr）。暴露与主要结局：uBa/uCr预测MAKE30（30天内死亡、新发RRT或持续性肾功能不全的复合终点）AUROC 0.77，持续性AKI 0.79，ICU死亡0.91；与最大AKI严重度（OR 1.23，95%CI 1.11-1.36，P&lt;0.0001）、MAKE30（OR 1.35，1.14-1.59，P=0.0004）、ICU天数（OR 1.04）、机械通气天数（OR 1.20，1.08-1.34）、血管活性药支持天数（OR 1.29，1.13-1.46）、RRT使用（OR 1.27，1.04-1.55）及持续性AKI（OR 1.56，1.25-1.96）相关。结论与局限：作者认为uBa/uCr可用于未来补体抑制试验的预后富集；但为事后分析、单次测定，尚未外部验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
