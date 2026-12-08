@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月08日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月08日 · 星期二</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-06 至 2026-12-08 检索（关键词限定标题/摘要字段），命中 41 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-07</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43147855/" target="_blank">Early organ perfusion pressure and 7-day incident acute kidney injury in patients with cardiogenic shock: A 6-hour landmark competing-risk study.</a>
+                </div>
+                <div class="card-byline">Zhang Y, Huang RH</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">PloS one</span>
+                  
+                  <span class="badge-if">IF 4.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  心源性休克患者入院6小时内最低 OPP 四分位组7天 AKI 风险为最高组5.07倍，OPP 每降5 mmHg 风险增35%，可补充 MAP 用于早期风险分层
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43147855/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，纳入2014年1月至2025年1月心源性休克成人1290例，采用6小时界标设计，用前6小时时间匹配的MAP与CVP计算时间加权器官灌注压（OPP=MAP−CVP），观察界标后7天新发AKI，以死亡为竞争事件行Fine-Gray模型。结果：450例（34.9%）发生AKI，63例（4.9%）在AKI前死亡；最低OPP四分位组AKI亚分布风险显著高于最高组（sHR 5.07，95%CI 3.43-7.48），OPP每降5 mmHg风险增35%（sHR 1.35，1.27-1.44）；MAP≥65 mmHg者中低OPP仍与更高AKI风险相关。加入OPP使7天IPCW AUC提升0.01953（95%CI 0.01251-0.02932）。作者认为OPP可补充MAP用于早期AKI风险分层，但不构成治疗目标。局限：单中心、回顾性、纳入期长，需多中心前瞻验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">high-flow nasal cannula</span>
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    <span class="tag">prone positioning</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43144860/" target="_blank">[Management of community-acquired pneumonia in adults: 2026 clinical practice guidelines by the Chinese Thoracic Society].</a>
+                </div>
+                <div class="card-byline">Chinese Thoracic Society</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Zhonghua jie he he hu xi za zhi = Zhonghua jiehe he huxi zazhi = Chinese journal of tuberculosis and respiratory diseases</span>
+                  
+                  <span class="badge-missing">IF 未收录</span>
+                  
+                  <span class="badge-evidence">指南</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  中国胸科协会2026成人CAP指南：重症CAP需机械通气或需血管活性药的脓毒性休克即收ICU，HFNC用于PaO2/FiO2 100-300 mmHg（1B），SCAP合并ARDS行小潮气量肺保护通气
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43144860/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>中国胸科协会2026版成人社区获得性肺炎临床实践指南，围绕预防、诊断、治疗与长期健康管理提出41个关键问题并给出推荐及证据等级。与重症直接相关要点：重症CAP诊断标准为主要标准（需有创机械通气；或充分液体复苏后仍需血管活性药的脓毒性休克）或≥3项次要标准；Q23 Ⅰ型呼吸衰竭且PaO2/FiO2 100-300 mmHg推荐HFNC（1B），Ⅱ型呼吸衰竭或急性左心衰推荐NIV（1B），ARDS或PaO2/FiO2≤150 mmHg慎用NIV并每1-2小时评估、达标尽早插管（2B）；Q24 SCAP合并ARDS行肺保护通气：潮气量≤6 ml/kg预测体重、个体化PEEP、平台压&lt;30 cmH2O且驱动压&lt;15 cmH2O（2B）；Q25 PaO2/FiO2&lt;150 mmHg建议每日俯卧位≥12小时（2B），不建议常规肺复张，VV-ECMO用于优化通气后仍无效且符合氧合/酸中毒阈值者（2B）；Q26 脓毒性休克去甲肾上腺素为一线，心功能不全可联合多巴酚丁胺或单用肾上腺素（2B）；Q27 重症CAP合并脓毒性休克或需HFNC/NIV/有创通气者推荐短程糖皮质激素（氢化可的松200 mg/d，一般≤7天，2B）。证据分级采用2011年levels of evidence与推荐强度。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-07</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43147523/" target="_blank">Comparison of diaphragmatic ultrasound indices with rapid shallow breathing index to predict outcomes of extubation in mechanically ventilated patients: a prospective observational study.</a>
+                </div>
+                <div class="card-byline">Shakya R, Garg M, Ghorela K, Aggarwal S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Journal of ultrasound</span>
+                  
+                  <span class="badge-if">IF 2.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气&gt;48h患者中，膈肌收缩速度预测拔管成功 AUC 0.99，优于膈肌移动度（0.97）与 RSBI（0.94）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43147523/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/11369923?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性观察研究，纳入80例机械通气&gt;48小时且通过自主呼吸试验的成人ICU患者，在自主呼吸30分钟后测量快速浅呼吸指数（RSBI）、膈肌移动度（DE）和膈肌收缩速度（DCS）。主要结局为拔管成功（48小时内无再插管或需无创通气），64例（80%）成功。成功组RSBI更低、DE与DCS更高；DCS预测准确性最高（AUC 0.99），其次DE（0.97）、RSBI（0.94）。DCS切点&gt;11.92 mm/s 灵敏度96.8%、特异度93.7%；DE&gt;12.8 mm 亦表现优异。DCS阳性预测值最高（98%），RSBI阴性预测值最高（90%）。局限：单中心、样本量80例，切点需外部验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-07</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43150556/" target="_blank">Effect of micro-axial Impella 5.5® pump support on vasoactive-inotropic score in patients with cardiogenic shock.</a>
+                </div>
+                <div class="card-byline">Weeks P, Barnes J, Gulbis B, Jumean M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">The International journal of artificial organs</span>
+                  
+                  <span class="badge-if">IF 1.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  心源性休克患者置入 Impella 5.5 后7天平均 VIS 由9.6降至2.4（p=0.045），乳酸与肌酐亦下降，胆红素与 ALT 无变化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43150556/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，纳入2年内接受 Impella 5.5 经皮心室辅助装置的心源性休克患者。主要结局为置入后7天内血管活性-正性肌力评分（VIS）变化，次要结局包括乳酸、血肌酐、总胆红素与ALT趋势。结果：平均 VIS 由置入前9.6降至第7天2.4（p=0.045）；乳酸与血肌酐从置入前至第7天均显著下降；总胆红素与ALT在7天内无显著变化。作者结论为 Impella 5.5 支持可减少血管升压药与正性肌力药需求，并与早期乳酸清除改善相关。局限：单中心、回顾性、样本量未在摘要中报告，缺乏对照组，无法排除随时间自然恢复的混杂。摘要未报告VIS以外的效应量与置信区间。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-07</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43149644/" target="_blank">Evaluation and risk of combined SGLT2 inhibitor and steroidal MR antagonist therapy post-dialysis: a target trial emulation in acute kidney disease.</a>
+                </div>
+                <div class="card-byline">Tsai MC, Chou YT, Chen JY, Su CC, Wu VC</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Hypertension research : official journal of the Japanese Society of Hypertension</span>
+                  
+                  <span class="badge-if">IF 3.7</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  透析脱离后急性肾病且已用 SGLT2i 的糖尿病患者加用甾体类 MRA，全因死亡 aHR 1.22、高钾血症1.40、室性心律失常1.41，肾脏终点无获益
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43149644/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/12477464?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>采用 TriNetX 网络数据的目标试验模拟，纳入12,622例透析脱离后急性肾病（AKD）的糖尿病成人，其中3676例（29.1%）在出院90天内启用甾体类盐皮质激素受体拮抗剂（sMRA）。以1:1倾向评分匹配比较 SGLT2i+sMRA 联合与 SGLT2i 单药（匹配后5714例，中位随访3.48年）。结果：联合治疗与更高的全因死亡（aHR 1.22，95%CI 1.03-1.44）、心脏事件（1.49，1.24-1.79）、高钾血症（1.40，1.21-1.62）和室性心律失常（1.41，1.16-1.72）风险相关；主要不良肾脏事件无显著差异（1.09，0.96-1.25）。&lt;65岁患者及合用ACEi/ARB者高钾风险更高，年轻患者死亡超额更明显。作者认为AKD后不应常规使用甾体类MRA。局限：观察性目标试验模拟、存在残余混杂。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43144847/" target="_blank">Risk Factors for Microaspiration in Intubated Critically Ill Patients: A Scoping Review.</a>
+                </div>
+                <div class="card-byline">Wu Y, Zhang H, Wu S, Chen L, Zhang L</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Nursing in critical care</span>
+                  
+                  <span class="badge-if">IF 3.5</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  18项研究归纳出17个气管插管危重患者微量误吸相关因素，涵盖导管、患者、护理、药物与操作五类，但证据异质性大、不能作为验证过的风险评估工具
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43144847/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>范围综述，检索6个数据库至2025年10月（2026年8月更新），最终纳入18项研究，聚焦ICU机械通气患者微量误吸的危险因素。归纳出17个因素/干预条目，分五类：装置相关（套囊特性与管理）、患者相关、护理相关（体位、口腔护理）、药物相关、操作相关（院内转运、支气管镜、导管 reposition），并区分生物标志物/示踪剂测得的微量误吸与VAP等临床结局。作者指出各结局与比较间结果不一致，尤其肠内营养输送方面；院内转运、支气管镜与导管 reposition 的证据基于VAP而非实测微量误吸，故各条目并非同等确立的危险因素。结论：证据直接性与一致性异质，不能构成验证过的风险评估工具或预防集束；临床决策应结合个体需求与既有指南。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-10-20</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43143715/" target="_blank">Complement Factor B Activation Fragments Predict Mortality and Persistent Organ Failures.</a>
+                </div>
+                <div class="card-byline">Stenson EK, Semler MW, Siew ED, You Z, Thurman JM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Kidney international reports</span>
+                  
+                  <span class="badge-if">IF 1.2</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  危重 AKI 患者第2天尿补体因子B活化片段/uCr 预测 ICU 死亡 AUROC 0.91、MAKE30 0.77，与持续肾衰及器官支持天数独立相关
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43143715/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13838720?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计为 SMART 试验的事后分析，纳入255例危重成人AKI患者，第2天检测尿补体因子B活化片段/尿肌酐比值（uBa/uCr）。主要结局为30天主要不良肾脏事件（MAKE30，含死亡、新发RRT或持续肾功能不全）。结果：uBa/uCr 预测 MAKE30 的 AUROC 0.77、持续AKI 0.79、ICU死亡 0.91；与AKI最大严重度（OR 1.23，95%CI 1.11-1.36）、MAKE30（OR 1.35，1.14-1.59）、机械通气天数（OR 1.20，1.08-1.34）、血管活性药支持天数（OR 1.29，1.13-1.46）、RRT使用（OR 1.27，1.04-1.55）及持续AKI（OR 1.56，1.25-1.96）相关。作者认为可用于未来补体抑制试验的预后富集。局限：事后分析、单次检测时点、样本量255例。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43144866/" target="_blank">[Evolution of the concept of mechanical power in mechanical ventilation for ARDS: from a static monitoring metric to dynamic respiratory physiological assessment].</a>
+                </div>
+                <div class="card-byline">Lan JY, Pan P, Su LX</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Zhonghua jie he he hu xi za zhi = Zhonghua jiehe he huxi zazhi = Chinese journal of tuberculosis and respiratory diseases</span>
+                  
+                  <span class="badge-missing">IF 未收录</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械功正从静态通气强度指标演变为整合空间归一化与时间维度的动态多维生理评估工具，用于 ARDS 肺保护性通气个体化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43144866/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>中文综述（含英文摘要），主题为机械功（mechanical power）在 ARDS 机械通气中的概念演变。综述指出机械功整合潮气量、气道压与呼吸频率，量化通气能量负荷，是评估呼吸机相关肺损伤风险与预后的重要指标；但 ARDS 肺病理高度异质，机械功绝对值可能无法准确反映肺组织损伤风险。近年研究提出按预测体重、呼吸系统顺应性或充气肺容积进行空间归一化，以量化单位肺组织的能量密度，并提出机械功比值评估相对负荷；同时整合时间加权平均机械功、累积机械能与动态轨迹分析等时间维度，评估长时间能量暴露及其纵向演变。作者认为机械功正从静态通气强度指标转变为动态、多维的生理评估工具，可用于 ARDS 呼吸生理表型划分与干预反应评估，指导个体化肺保护性通气。摘要未报告效应量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
