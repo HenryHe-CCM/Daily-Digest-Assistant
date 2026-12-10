@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月10日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月10日 · 星期四</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-08 至 2026-12-10 检索（关键词限定标题/摘要字段），命中 43 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43160299/" target="_blank">Pulmonary HSV-1 and CMV reactivation in mechanically ventilated patients with severe COVID-19 or influenza pneumonia: a multicentre retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Heylen J, Boers LS, Feys S, Kramer L, Lauwers HM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases</span>
+                  
+                  <span class="badge-if">IF 6.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气重症 COVID-19/流感肺炎患者中，肺内 HSV-1（51%）和 CMV（38%）再激活与 90 天死亡独立相关，HSV-1 载量上升者预后更差。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43160299/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心回顾性队列（3 个欧洲 ICU），纳入 HSV 或 CMV IgG 阳性、接受支气管镜 BALF 检测的机械通气成人 COVID-19 或流感肺炎患者。HSV-1 队列 492 例中 250 例（51%）、CMV 队列 379 例中 144 例（38%）出现肺内再激活。粗 90 天死亡率 HSV-1 再激活者 44% vs 38%，CMV 49% vs 41%。按再激活时间依赖分析，HSV-1 再激活 aHR 1.52（95% CI 1.12-2.06，p=0.007），CMV 再激活 aHR 1.88（95% CI 1.34-2.62，p&lt;0.001）。非存活者 HSV-1 载量上升更快（每日变化差 0.042 log10 copies/mL/day，p=0.027），CMV 载量轨迹无差异。结论：肺内疱疹病毒再激活常见并与死亡相关，HSV-1 载量上升或反映临床相关复制。局限为回顾性、仅纳入行支气管镜者，可能存在选择偏倚。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43159198/" target="_blank">Multiple organ dysfunction trajectory phenotypes after severe trauma are associated with distinct immune profiles and outcomes.</a>
+                </div>
+                <div class="card-byline">Ding H, Cox M, Qiu Q, Mirabadi N, Bobrovnikov D</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">The journal of trauma and acute care surgery</span>
+                  
+                  <span class="badge-if">IF 3.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  严重创伤后器官功能障碍可分 5 种 mSOFA 轨迹表型，各表型 28 天死亡率与免疫标志物轨迹不同，最凶险表型以 IL-17C、CXCL5、CXCL6 为特征。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43159198/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性纵向观察队列，单家一级创伤中心纳入 69 例高危多器官功能障碍的严重创伤患者，用排除神经亚域的创伤特异改良 SOFA（mSOFA）每日评估 28 天，组基轨迹模型识别表型，混合效应模型比较血浆免疫蛋白轨迹。共识别 5 种 mSOFA 轨迹表型（c1-c5），在复苏需求、休克严重程度及 28 天死亡率上不同，但基线人口学、损伤严重度及早期生理参数无差异；该分型揭示的异质性未被慢性危重病（CCI）/快速恢复二分法完全涵盖。92 种免疫标志物中 40 种呈表型差异化轨迹（FDR&lt;0.1）。最凶险表型 c5 以 IL-17C、CXCL5、CXCL6 区分，提示上皮屏障与中性粒细胞迁移机制；CCI 发生率最高的 c3 以 CXCL9、ARTN、TWEAK 上升为特征；c4 为高龄临床独特表型，差异标志物最多（29 种），涉及肾损伤/修复、内皮激活与适应性淋巴细胞调控。结论：创伤后器官功能障碍生物学异质性高于传统分类，支持表型靶向精准免疫调节。局限为单中心、样本量小（69 例）。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43159450/" target="_blank">Lipid mobilization establishes metabolic tolerance and prevents physiologic collapse in infection.</a>
+                </div>
+                <div class="card-byline">Sarkar A, Xie S, Alipanah-Lechner N, Rizvi SMMA, Gwatiringa T</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Science translational medicine</span>
+                  
+                  <span class="badge-if">IF 17.0</span>
+                  
+                  <span class="badge-evidence">动物/体外</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症患者循环非酯化脂肪酸水平越高死亡率越低；小鼠中脂肪脂解通过 NEFA 维持体温与心率，β3 激动剂可提高生存。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43159450/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究结合脓毒症患者队列、多微生物脓毒症小鼠模型及真实世界电子病历数据。患者中较高循环 NEFA 水平与较低死亡率相关。小鼠感染诱导白色脂肪组织脂解并升高 NEFA；脂肪组织 ATGL 基因敲除阻断脂解后出现低体温、心动过缓及死亡率升高，而免疫细胞与病原负荷不变，提示耐受性缺陷而非清除障碍。补充 NEFA（而非甘油）可挽救 ATGL 缺陷小鼠的生理稳定与生存；β3 肾上腺素能激动剂激活脂解或外源脂肪酸补充均提高小鼠生存。倾向匹配的真实世界数据中，接受 FDA 批准 β3 激动剂的脓毒症患者死亡或临终出院减少。结论：脂肪脂解与循环脂肪酸是感染耐受的关键介质，β3 激动剂再定位值得前瞻性验证。局限为机制主要来自小鼠，人类数据为观察性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43160291/" target="_blank">Pre-intensive care unit location and survival to hospital discharge among patients admitted to the intensive care unit after in-hospital cardiac arrest: a nationwide registry study in Japan.</a>
+                </div>
+                <div class="card-byline">Takano H, Inokuchi R, Maeda A, Doi K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Resuscitation</span>
+                  
+                  <span class="badge-if">IF 2.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  院内心搏骤停后入 ICU 患者，发病地点治疗强度越高生存率越高：手术室 55.8%、HDU 45.3%、普通病房 39.0%，手术室校正 OR 1.60。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43160291/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>日本全国回顾性队列，使用 Japanese Intensive care PAtient Database（2015-04 至 2024-03），纳入院内心搏骤停后紧急入 ICU 的成人，按骤停前所在地点分为普通病房（4,197 例）、高依赖病房 HDU（331 例）和手术室（869 例），共 5,397 例。主要终点为存活出院，采用广义估计方程校正患者与医院特征并考虑院内聚集。粗生存率分别为普通病房 39.0%（95% CI 37.5-40.5）、HDU 45.3%（40.0-50.7）、手术室 55.8%（52.5-59.1）；校正后阶梯趋势仍存于点估计，HDU 校正 OR 1.18（0.89-1.56），手术室 1.60（1.37-1.88），以普通病房为参照。结论：入 ICU 前骤停地点与生存呈阶梯关系，可能反映患者特征、监测与复苏能力差异。局限为回顾性登记数据、HDU 样本量较小且置信区间跨 1。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43161568/" target="_blank">Acid-base disturbances and mortality in nonagenarian and centenarian patients admitted to intensive care units.</a>
+                </div>
+                <div class="card-byline">Ker CJ, Hinton JV, Raykateeraroj N, Suh JM, Moncrieff TW</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Anaesthesia and intensive care</span>
+                  
+                  <span class="badge-if">IF 1.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  90 岁及以上 ICU 患者中，重度酸血症者 ICU 死亡率达 51.0%（校正 OR 13.90），碱血症亦与住院死亡升高相关（校正 OR 1.49-2.11）。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43161568/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>澳大利亚与新西兰双国回顾性队列，基于 ANZICS 成人患者数据库 2009-2024 年≥90 岁且有动脉 pH 记录的 ICU 住院，共 11,414 例次；59.8% pH 正常、28.4% 酸血症、11.8% 碱血症，采用熵平衡控制混杂。主要终点为 ICU、住院及 6 个月死亡。ICU 死亡率随酸血症加重由 3.1%（正常）升至 6.6%、17.0%、51.0%（轻、中、重度），校正 OR 分别为 1.57、3.90、13.90；住院死亡率由 9.8% 升至 16.0%、28.4%、64.4%，校正 OR 1.48、2.34、4.69；中重度酸血症 6 个月死亡校正 OR 1.60 与 4.49，且升压药、机械通气、肾脏替代治疗需求更高。失代偿性酸血症住院死亡校正 OR 1.94（95% CI 1.68-2.25）。碱血症住院死亡校正 OR 1.49-2.11，轻中度碱血症 6 个月死亡仍升高（1.37、1.78）。结论：极高龄 ICU 患者 pH 及代偿充分性与死亡相关。局限为回顾性、仅纳入有血气记录者。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43159597/" target="_blank">Early, empiric 4-factor prothrombin complex concentrate in trauma patients predicted to require a large-volume blood transfusion.</a>
+                </div>
+                <div class="card-byline">Jansen JO, Stephens SW, Goldstein B, Mansfield T, Sloan SR</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">The journal of trauma and acute care surgery</span>
+                  
+                  <span class="badge-if">IF 3.6</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  预测需大量输血的创伤患者中，早期经验性 4 因子 PCC 反而增加 6 小时死亡率（7.2% vs 4.1%）及需 RRT 的 AKI（RR 1.82）。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43159597/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>双盲、随机、安慰剂对照大型简单试验，2023-03 至 2024-09 纳入 868 例预测需大量输血的创伤患者（PCC 432 例、安慰剂 436 例），按体重给予 2000 或 3000 IU PCC 或安慰剂，主要终点为 6 小时死亡率。因总体死亡率低于预期及入组不足提前终止。PCC 组 6 小时死亡 31/432（7.2%）vs 安慰剂 18/436（4.1%），贝叶斯模型估计差值 -2.8%（95% 可信区间 -5.8% 至 0.1%）；24 小时和 30 天死亡差异的后验概率分别为 3.0% 和 1.4%。多器官衰竭、ARDS、血栓栓塞事件无差异，但需 RRT 的 AKI 在 PCC 组更常见（RR 1.82，95% CI 1.17-2.83）。结论：早期经验性 PCC 增加死亡与 AKI，不支持该用法。局限为提前终止、效能不足。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43160628/" target="_blank">Ceftriaxone Exposure Is Associated with Renal Recovery and State-Resolved Proximal-Tubule Redox Remodeling in Acute Kidney Injury.</a>
+                </div>
+                <div class="card-byline">Pan Y, Zhou X, Pan J, Xia Y, Dong Y</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Chemico-biological interactions</span>
+                  
+                  <span class="badge-if">IF 5.7</span>
+                  
+                  <span class="badge-evidence">动物/体外</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  危重 AKI 患者中头孢曲松暴露较头孢吡肟与第 7 天肾脏恢复失败风险更低相关（23.5% vs 37.4%，加权 RR 0.68），并伴近端小管氧化还原重塑。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43160628/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究结合临床队列与人类肾脏转录组、空间及遗传分析和小鼠/细胞实验。临床队列纳入 4,597 例危重 AKI 患者，头孢曲松暴露（AKI 起病 48 小时内）相较头孢吡肟，第 7 天肾脏恢复失败复合终点风险更低（23.5% vs 37.4%；重叠权重 RR 0.68，95% CI 0.62-0.75），敏感性分析方向一致。人肾分析显示 AKI 时近端小管稳态评分下降，氧化还原、铁及铁死亡相关表达程序随小管状态变化；状态特异性网络模拟优先锁定过氧化氢酶（CAT）。顺铂处理的近端小管细胞中头孢曲松减少损伤标志物、ROS、脂质过氧化及不稳定 Fe2+；小鼠顺铂 AKI 中头孢曲松改善肾功能与组织学并减轻氧化应激、谷胱甘肽耗竭及线粒体损伤。结论：头孢曲松暴露与短期肾脏预后改善相关，近端小管氧化还原重塑为可能机制。局限为观察性临床关联，机制证据主要来自动物与细胞。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-09</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43161986/" target="_blank">Heterogeneity of Treatment Effect of High PEEP on Survival in Acute Respiratory Distress Syndrome.</a>
+                </div>
+                <div class="card-byline">Smit JM, Krijthe JH, van Bommel J, Sulemanji DS, Villar J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">American journal of respiratory and critical care medicine</span>
+                  
+                  <span class="badge-if">IF 0.8</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ARDS 中高 PEEP 无总体生存获益，仅基线 PEEP≤8 cmH2O 时 PaO2/FiO2&lt;200 亚组可能获益，预设异质性模型外部验证未复现。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43161986/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计为基于 6 项 RCT 个体患者数据的二次分析（n=3,622），比较 ARDS 患者高 PEEP 与低 PEEP 策略，主要终点为 28 天全因死亡。按 PEEP 滴定技术、肺复张操作类型及基线特征分层，模型在 3 项试验训练、3 项试验外部验证。结果显示不同高 PEEP 方案间无治疗效应异质性；仅在 PaO2/FiO2 于 PEEP≤8 cmH2O 条件下测量时，PaO2/FiO2&lt;200 mmHg 亚组获益更明显。预设异质性模型外部验证未复现，氧合反应及炎症亚表型异质性亦未获证实。结论：高 PEEP 无普遍可推广的异质性获益，作者提示若合并长期肺复张操作损害可比性，基线肺顺应性高（PEEP≥12 cmH2O 测量）者可能获益，需未来试验验证。局限为二次分析、各试验 PEEP 方案异质。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
