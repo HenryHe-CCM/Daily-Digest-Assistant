@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月11日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月11日 · 星期五</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-09 至 2026-12-11 检索（关键词限定标题/摘要字段），命中 40 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43164129/" target="_blank">Technology-Supported Nursing Surveillance for Early Sepsis Recognition and Response in Critically Ill Adults: A Systematic Review.</a>
+                </div>
+                <div class="card-byline">Alnjadat R, Sayed ZA, Al-Jabri MM, Ibrahim FM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Nursing in critical care</span>
+                  
+                  <span class="badge-if">IF 3.5</span>
+                  
+                  <span class="badge-evidence">系统评价/Meta</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  技术辅助的脓毒症护理监测更一致地改善识别与升级流程，但对死亡率、住院时长与 ICU 转入影响不一致
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43164129/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>系统综述与叙述性综合，检索 PubMed/MEDLINE、Scopus、Web of Science 与 Cochrane Library 近十年文献，评估含明确护理成分的技术辅助脓毒症监测对危重成人早期识别、响应流程、预测性能与患者结局的影响；55 篇全文评估后纳入 6 项研究，技术包括电子脓毒症警报、生命体征监测系统、数字化升级路径与机器学习预测系统。结果在识别与响应流程（警报确认、乳酸检测、医生沟通、脓毒症识别与升级）上最为一致，而死亡率、住院时长、ICU 入住或转运的影响不一致；预测研究显示可早期识别风险但未证实临床获益。作者结论为技术监测应支持而非替代护理监测与临床判断；局限为纳入研究仅 6 项、预测性能不等同于临床有效性。摘要未报告合并效应量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43167898/" target="_blank">Thiamine as adjunct therapy in diabetic ketoacidosis (DKAT): a double-blind, randomized, placebo-controlled trial.</a>
+                </div>
+                <div class="card-byline">Lee JH, Vine J, Berg KM, Berlin N, Sorour K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Critical care (London, England)</span>
+                  
+                  <span class="badge-if">IF 10.6</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  DKA 患者静脉硫胺素未改善 24 小时碳酸氢盐变化（p=0.343），但 ICU 住院时长缩短（1.2 vs 1.5 天，p=0.008）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43167898/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/2699725?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心双盲安慰剂对照 RCT 在美国三级医院开展，纳入 100 例因糖尿病酮症酸中毒（DKA）住院的成人，硫胺素组 52 例、安慰剂组 48 例，干预为 200 mg 静脉硫胺素或安慰剂每 12 小时一次共 2 天。主要终点 24 小时碳酸氢盐系列变化无显著差异（p=0.343）。次要终点中，ICU 住院时长硫胺素组中位 1.2 天（IQR 0.9~1.7）vs 1.5 天（IQR 1.0~2.1），校正几何均值差 0.7（95% CI 0.5~0.9），p=0.008；胰岛素治疗时长无显著差异。作者结论为硫胺素未提高碳酸氢盐但缩短 ICU 住院时长；局限为单中心、样本量 100 例、主要终点阴性，ICU 时长获益需更大样本验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43167208/" target="_blank">Head-to-head comparison of ECPELLA versus VA-ECMO in Acute Myocardial Infarction associated cardiogenic shock: a meta-analysis.</a>
+                </div>
+                <div class="card-byline">Chatzis G, Syntila S, Kano F, Markus B, Schuett H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">ESC heart failure</span>
+                  
+                  <span class="badge-if">IF 4.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  心梗合并心源性休克中，ECPELLA 较单纯 VA-ECMO 降低 30 天死亡（RR 0.88），但出血与缺血并发症增加
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43167208/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该 Meta 分析仅纳入急性心肌梗死相关心源性休克（AMI-CS）接受 VA-ECMO 联合或不联合 Impella 的研究，共 13 项研究、8,288 例患者，其中 ECPELLA 组 2,652 例、单纯 VA-ECMO 组 5,636 例。主要终点 30 天死亡率：ECPELLA 组显著降低（RR 0.88，95% CI 0.78~0.99，p=0.04）；次要终点大出血（RR 1.44，95% CI 1.09~1.9，p=0.01）与缺血性血管并发症（RR 1.49，95% CI 1.01~2.19，p=0.04）均显著升高，两组乳酸、年龄、pH 相似。作者结论为 ECPELLA 可能降低短期死亡但代价是并发症增加；局限为纳入研究均为观察性、异质性大、存在适应证混杂与永活时间偏倚，结果属假说生成性质，需 RCT 验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43166336/" target="_blank">Association of mobilisation dosage in critically ill patients with diabetes: A secondary analysis of PREDICT (PREDICT-DIA).</a>
+                </div>
+                <div class="card-byline">Hills A, Hodgson CL, Linke N, Paul E, Liacos J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Australian critical care : official journal of the Confederation of Australian Critical Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  危重糖尿病患者的 ICU 最高活动级别越高，6 个月死亡或严重残疾风险越低（OR 0.58），出院回家几率更高
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43166336/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>PREDICT 研究的回顾性二次分析（PREDICT-DIA），纳入澳大利亚维多利亚州 3 个 ICU、机械通气&gt;24 小时的成人 713 例，其中 215 例（30.2%）合并糖尿病，糖尿病患者中 39%（64/166）在 6 个月时死亡或严重残疾。暴露为常规护理中的活动级别（IMS）、频率与首次活动时间。校正人口学、病情严重度、合并症、衰弱与入院诊断后，较高峰值活动级别与糖尿病患者 6 个月死亡或严重残疾几率降低独立相关（OR 0.58，95% CI 0.47~0.71）；活动级别与频率更高、活动更早均与出院回家几率增加一致相关；与 6 个月残疾严重度的关联较小且多无统计学意义。作者结论为更高活动水平与更好患者中心结局相关；局限为事后二次分析、观察性设计，需前瞻性试验确认。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43166676/" target="_blank">Low versus high blood pressure targets in critically ill and surgical patients: a systematic review and meta-analysis of randomized controlled trials.</a>
+                </div>
+                <div class="card-byline">D&#39;Amico F, Corbo F, Taccone FS, Scandroglio AM, Lee TC</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Anaesthesia, critical care &amp; pain medicine</span>
+                  
+                  <span class="badge-if">IF 3.6</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  38 项 RCT 荟萃分析显示较低血压目标与死亡率下降相关（OR 0.88，10.6% vs 11.6%），获益主要来自危重症患者
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43166676/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该系统综述与 Meta 分析检索 PubMed、Cochrane CENTRAL 与 Google Scholar 至 2026 年 6 月 30 日，纳入 38 项 RCT、23,172 例危重症或围手术期患者，其中 33 项试验、22,882 例进入主要死亡分析。主要终点为最长随访期全因死亡：较低血压目标组 1,213/11,454（10.6%）vs 较高目标组 1,320/11,428（11.6%），OR 0.88（95% CI 0.80~0.97，p=0.01，I²=0%）；获益由危重症患者驱动，围手术期死亡率中性。贝叶斯分析获益概率 98.2%，试验序贯分析提示证据充分稳健。次要终点包括 AKI、心衰、心梗、卒中、房颤、输血与住院时长。作者结论支持基于生理的血液动力学管理、质疑常规使用较高血压目标；局限为各试验血压目标定义与人群异质。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-10</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43166337/" target="_blank">Healthcare professionals&#39; ability to detect patient-ventilator asynchronies in critical care: A systematic review.</a>
+                </div>
+                <div class="card-byline">Gravante F, di Rubbo M, Cecere L, Marino G, Anastasi G</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Australian critical care : official journal of the Confederation of Australian Critical Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  仅 19.1% 医护人员能准确识别全部四类人机不同步，25.3% 一类都识别不出；结构化培训可提升识别率
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43166337/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>系统综述遵循 PRISMA，纳入 2014–2025 年 16 项研究、3,313 名医护人员，评估 ICU 成人机械通气中人机不同步（PVA）的识别能力及培训干预效果。结果显示仅 19.1% 的医护人员能准确识别全部四种主要类型（双触发、自动触发、提前切换、无效触发），25.3% 一种都未能识别；视频培训、波形截图与课堂教学等教育干预显著提高识别能力，受训者对无效触发的识别率 76.7% vs 未受训者 59.2%（p=0.009）。质量评价显示 14/16 项为中等质量、2 项高质量。作者结论为医护人员 PVA 识别能力普遍偏低，需针对性波形判读培训；局限为纳入研究多为中等质量、培训方案异质。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43167983/" target="_blank">Positive end-expiratory pressure titration with electrical impedance tomography versus low PEEP/FiO2 table for patients with acute respiratory distress syndrome: the PET multicenter randomized trial.</a>
+                </div>
+                <div class="card-byline">He H, Zhang R, Chi Y, Wang N, Yin C</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">American journal of respiratory and critical care medicine</span>
+                  
+                  <span class="badge-if">IF 0.8</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  中重度 ARDS 中电阻抗断层成像指导 PEEP 滴定未降低 28 天死亡率（30.4% vs 30.0%，HR 1.01）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43167983/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>PET 多中心随机试验纳入中国 17 个 ICU 的 676 例轻至重度 ARDS 机械通气患者，按病因和 PaO₂/FiO₂ 分层最小化随机，分为电阻抗断层成像（EIT）指导 PEEP 滴定组与低 PEEP/FiO₂ 表对照组。主要终点 28 天死亡率：EIT 组 30.4%（100/329）vs 对照组 30.0%（104/347），未校正绝对风险差 0.00（95% CI -0.07~0.07，P=0.905），校正病因与 PaO₂/FiO₂ 后 HR 1.01（95% CI 0.77~1.33，P=0.92）。ICU 住院时长、28 天无呼吸机天数、48 小时内 SOFA 变化等次要终点均无差异；EIT 组干预后 1 小时平台压与驱动压更高、呼吸系统顺应性更低。结论为该特定 EIT 滴定策略未改善生存，不能推广至 EIT 的其他应用；局限为策略特异性、组间 PEEP 实际相近。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43167986/" target="_blank">Hemodynamic Effects of Ketamine vs Etomidate During Tracheal Intubation of Critically Ill Adults.</a>
+                </div>
+                <div class="card-byline">Zehr EP, Casey JD, Aggarwal NR, Beach LL, Brainard JC</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">American journal of respiratory and critical care medicine</span>
+                  
+                  <span class="badge-if">IF 0.8</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 急诊插管中，氯胺酮较依托咪酯低血压与心血管崩溃更多（24.1% vs 17.5%），各亚组均倾向依托咪酯
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43167986/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计为 RSI 随机试验的二次分析，纳入 2,535 例接受急诊气管插管的危重成人，氯胺酮组 1,268 例、依托咪酯组 1,267 例。主要比较两药诱导期血流动力学：氯胺酮组收缩压&lt;80 mmHg 发生率 14.6% vs 10.1%，收缩压下降&gt;30 mmHg 为 23.9% vs 14.7%，心血管崩溃（低血压、使用升压药或心脏骤停复合终点）为 24.1% vs 17.5%；校正升压药使用后差异仍存在，且在病情更重、心率更快、休克指数更高的患者中数值更大，各诱导剂量间一致。结论为氯胺酮低血压与心血管崩溃更多，所有亚组效应估计均倾向依托咪酯；局限为二次分析、复合终点，摘要未报告各终点置信区间。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
