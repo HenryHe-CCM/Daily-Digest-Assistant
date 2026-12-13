@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月13日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月13日 · 星期日</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-11 至 2026-12-13 检索（关键词限定标题/摘要字段），命中 43 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-11</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43173491/" target="_blank">Airspace miR-146a levels correlate with mortality in mechanically ventilated patients.</a>
+                </div>
+                <div class="card-byline">Bentley ID, Kapoor A, Gulick N, Langenecker M, Gordon JI</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Respiratory research</span>
+                  
+                  <span class="badge-if">IF 6.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气呼吸衰竭患者中仅肺泡腔（BAL与HME滤器液）miR-146a水平与死亡风险相关，血浆水平无此关联，提示需气道取样
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43173491/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13857162?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究信件，在四组机械通气呼吸衰竭患者队列（两个血浆队列、一个BAL队列、一个热湿交换器HME滤器液队列）中用微滴式数字PCR测定miR-146a拷贝数。结果显示miR-146a在所有标本类型中均可检出，但仅肺泡腔miR-146a水平与死亡风险相关；血浆水平未显示与结局相关。作者称这是首次报道HME滤器液中可检测到microRNA生物标志物。结论认为血浆生物标志物可能不反映肺内病理生物学，呼吸衰竭患者需气道采样才能捕捉有临床意义的信号。局限为信件形式、各队列样本量与效应量摘要未报告，缺乏多中心验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43177763/" target="_blank">Acute Kidney Injury and 60-Day Mortality Outcomes in Patients Treated With Vancomycin for Methicillin-Resistant Staphylococcus aureus Bloodstream Infections.</a>
+                </div>
+                <div class="card-byline">Lodise TP, Karimi K, Scheetz M, Carreno JJ, Evans S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Pharmacotherapy</span>
+                  
+                  <span class="badge-if">IF 4.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  万古霉素治疗MRSA血流感染患者中AKI发生率31.7%（KDIGO），KDIGO定义AKI与60天死亡独立相关（绝对风险差+16.1个百分点）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43177763/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13862889?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>基于PROVIDE前瞻性多中心队列的二次分析，纳入230例接受万古霉素治疗的MRSA血流感染住院成人，要求基线肌酐清除率≥30 mL/min且有随访肌酐。AKI分别按KDIGO 1期与RIFLE Risk标准定义，主要结局为60天全因死亡及60天死亡或出院转临终关怀的复合终点。AKI发生率KDIGO标准为31.7%、RIFLE标准为23.9%。多因素校正后，KDIGO定义AKI与60天死亡独立相关，绝对风险差+16.1个百分点（95% CI +6.0至+27.0），相当于每6例AKI对应1例额外60天死亡（95% CI 4-17）；RIFLE定义AKI的绝对风险差为+11.8个百分点（95% CI +2.3至+23.2）。作者认为关联一致且幅度可观，支持AKI的临床相关性；局限为观察性二次分析，无法确立因果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">high-flow nasal cannula</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43180470/" target="_blank">Mechanical ventilation versus high-flow nasal oxygen: an observational multicenter cohort study.</a>
+                </div>
+                <div class="card-byline">Broborg F, Neu A, Nilsson AK, Rolfs M, Enarsson M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">BMC pulmonary medicine</span>
+                  
+                  <span class="badge-if">IF 4.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  COVID-19急性呼吸衰竭中，CACI≥4且CFS≥4者机械通气 predicted 30天生存低于HFNC，提示虚弱与共病负担高时侵入性通气净获益可能下降
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43180470/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13863210?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心队列研究，纳入2019例因COVID-19急性呼吸衰竭住院患者，按临床虚弱量表（CFS 3-6）与Charlson年龄-共病指数（CACI 0-6）分层，比较机械通气（MV）与经鼻高流量氧疗（HFNC）的预测30天生存。逐步多因素logistic回归显示较高CACI、较高CFS、男性、SpO2&lt;90%及呼吸频率&gt;30次/分独立预测30天死亡。在CACI≥4且CFS≥4的患者中，MV组预测生存低于HFNC组；治疗与CACI、CFS的交互作用无统计学意义。作者认为虚弱与共病负担加重可能改变侵入性通气的获益-风险平衡，提示存在临床相关阈值；局限为观察性设计、仅纳入COVID-19人群、摘要未报告具体效应量与置信区间。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43180479/" target="_blank">Comparison of Hydrocortisone Dosing Strategies in the Management of Septic Shock.</a>
+                </div>
+                <div class="card-byline">Villanueva J, Reneau S, Gignac L, Loudy M, Cahill K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">The Annals of pharmacotherapy</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒性休克中氢化可的松300 mg/d较200 mg/d缩短休克缓解时间（42.98 vs 60.3小时）并减少休克复发（3.39% vs 11.02%）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43180479/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心回顾性非劣效研究，纳入236例成人脓毒性休克患者，200 mg/d组与300 mg/d组各118例，比较静脉氢化可的松两种剂量策略。主要终点为休克缓解时间（小时），次要终点包括住院死亡率、无血管活性药天数、休克复发、机械通气时长与住院时长。结果显示200 mg/d未达到非劣效标准，300 mg/d组休克缓解更快（42.98 vs 60.3小时，P=0.964），治疗时长更短（71.42 vs 95.25小时，P&lt;0.001），休克复发更少（3.39% vs 11.02%，P=0.044）；死亡率与不良事件（高血糖、高钠血症）无显著差异。结论为300 mg/d可能进一步减少血管活性药使用；局限为回顾性设计、非劣效界值设定存疑。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43179586/" target="_blank">Time-Dependent Kinetics and Saturation Dynamics of Interleukin-6 Clearance during Combined HA380 Hemoadsorption and Continuous Renal Replacement Therapy in Sepsis-Associated Acute Kidney Injury.</a>
+                </div>
+                <div class="card-byline">Ma X, Zhang H, Cong G, Wang Y, Sun H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Blood purification</span>
+                  
+                  <span class="badge-if">IF 2.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症相关AKI行CRRT联合HA380血液吸附时，IL-6清除率2小时达峰90.0%，约14小时较基线下降13.32%（p=0.004），提示滤器饱和
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43179586/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性观察研究，纳入30例需CRRT的脓毒症相关AKI（SA-AKI）患者，在24小时治疗期间每2小时采集HA380滤器流入/流出端血样，ELISA测定IL-6并计算清除效率，比较治疗前后PCT、CRP及酸碱平衡指标，采用线性混合效应模型分析吸附效率随时间变化。IL-6清除率在2小时达最大值90.0%，14小时较基线下降13.32%（p=0.004）；治疗后PCT与白细胞计数显著下降（p&lt;0.05），CRP无显著变化；pH与碱剩余显著改善，肌酐与尿素氮下降无统计学意义。作者认为约12小时后滤器饱和，建议在该时间窗内更换滤器；局限为单中心、样本量30例、无对照组的观察性研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43179709/" target="_blank">The Updated Sequential Organ Failure Assessment-2 Score for Intensive Care Unit Mortality in Acute Pancreatitis: A Two-Cohort US Validation Study.</a>
+                </div>
+                <div class="card-byline">Lyu Y, Wang B</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">The Journal of surgical research</span>
+                  
+                  <span class="badge-if">IF 1.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  急性胰腺炎ICU患者中SOFA-2预测ICU死亡AUC 0.733，与APACHE II相当（0.756）并优于BISAP与Ranson；SOFA-2≥10阈值外部队列AUC 0.823
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43179709/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性双队列研究，推导队列为MIMIC-IV（N=616，ICU死亡率19.2%），外部验证队列为eICU-CRD（N=1014，ICU死亡率5.5%），纳入急性胰腺炎合并器官衰竭的ICU患者。评估SOFA-2对ICU死亡的判别与校准，并与BISAP、APACHE II/IVa、Ranson比较。SOFA-2的AUC为0.733（95% CI 0.683-0.783），与APACHE II（0.756，P=0.282）相当，优于BISAP（0.643，P=0.007）与Ranson（0.621，P=0.004）。MaxStat确定SOFA-2≥10为最佳截断值（敏感度59.3%、特异度79.3%、阴性预测值89.2%），在eICU中固定阈值敏感度48.2%、特异度94.2%、阴性预测值96.9%，AUC 0.823（95% CI 0.759-0.880）。局限为回顾性设计、截断值对病例构成敏感，需前瞻性多中心验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43179818/" target="_blank">Effectiveness of implementing formal enteral nutrition protocols on clinical outcomes in critically ill patients: systematic review.</a>
+                </div>
+                <div class="card-byline">Marques T, Silva L, Santos D, Santos E</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Nutrition (Burbank, Los Angeles County, Calif.)</span>
+                  
+                  <span class="badge-if">IF 4.5</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU实施规范化肠内营养方案可更早启动EN、提高营养达标率并减少肠外营养与胃肠道并发症，但死亡率、住院时长与机械通气天数影响不一致
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43179818/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>系统综述，按JBI方法学与PRISMA推荐执行，检索PubMed、Embase、CINAHL及葡萄牙开放获取库，无时间与语言限制，最终纳入24项研究、共6101例ICU危重症成人患者，多数研究方法学质量高。主要结局为实施结构化EN方案对临床结局的影响。结果显示方案实施与更早启动EN、改善营养充足性、减少肠外营养使用及减少胃肠道并发症一致相关；但对死亡率、住院时长与机械通气天数等主要临床结局的影响异质且不显著。作者结论为EN方案改善营养达标与临床安全性，但对硬结局的直接作用有限，需进一步高质量研究；局限为各研究方案与结局定义不一，未行定量合并。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43179569/" target="_blank">Persistent Fluid Accumulation Despite Continuous Renal Replacement Therapy: Day-3 Fluid Balance as a Marker of Failed Deresuscitation in Severe ARDS-AKI.</a>
+                </div>
+                <div class="card-byline">He X, Fan H, Zhang X</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">The American surgeon</span>
+                  
+                  <span class="badge-if">IF 1.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  重症ARDS-AKI接受VV-ECMO+CRRT者，ECMO后第3天正性液体平衡独立预测28天死亡（HR 1.327），联合SOFA的AUC 0.840
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43179569/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性研究，纳入110例接受ECMO联合CRRT的重症ARDS-AKI患者，按28天死亡分为存活组（n=62）与非存活组（n=48）。暴露为每日累积液体平衡（CFB），主要终点为28天死亡率。多因素Cox回归显示ECMO后第3天正性液体平衡（CFB3）为28天死亡的独立预测因子，HR 1.327（95% CI 1.167~1.509），P&lt;0.001；亚组分析在各KDIGO分期中一致（P=0.374）。KM曲线显示CFB3升高者累积生存最低（P&lt;0.001），SOFA联合CFB3预测28天死亡的AUC为0.840（95% CI 0.758~0.903）。作者结论为第3天液体正平衡提示脱水复苏失败的高危表型；局限为单中心回顾性设计，样本量110例。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
