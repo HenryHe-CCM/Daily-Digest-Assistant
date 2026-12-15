@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月15日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月15日 · 星期二</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-13 至 2026-12-15 检索（关键词限定标题/摘要字段），命中 45 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43187040/" target="_blank">Early Caloric Achievement and 90-Day Mortality in Critically Ill Patients With Sepsis: A Retrospective Cohort Study.</a>
+                </div>
+                <div class="card-byline">Liu Z, Fan Z, Shi J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Journal of clinical nursing</span>
+                  
+                  <span class="badge-if">IF 4.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症患者 ICU 第 5 天仍存活者中，早期肠内热量达标越高者 90 天死亡率越高（高组 54.6%）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43187040/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项回顾性队列研究，纳入 4515 名脓毒症成人，要求入院第 5 天仍存活且在 ICU，前 5 天仅接受记录在案的肠内营养、未用肠外营养。按早期肠内热量达标分组，采用广义重叠加权和多重插补分析 90 天死亡率。观察到的死亡率低组为 31.76%、中组为 38.81%、高组为 54.60%；加权比较显示高热量达标与更高死亡率相关，低组与中组无明确差异。高组的估计值随加权方案和热量定义而变化。作者认为结果支持对该人群营养进展进行前瞻性评估，并指出研究基于记录在案的肠内营养实施情况，属于二次分析，无法排除混杂。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43186984/" target="_blank">Early lactate trajectories reveal prognostic heterogeneity in sepsis-induced myocardial injury: a retrospective cohort study and exploratory multi-omics reanalysis.</a>
+                </div>
+                <div class="card-byline">Zhou Y, Xu D, Li Y, Ye J, Zong G</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Respiratory medicine</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症心肌损伤患者的 24 小时乳酸轨迹可分为 3 种表型，持续高乳酸型 28 天死亡率 75.3%，校正 HR 1.86
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43186984/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项基于 MIMIC-IV 数据库的回顾性队列研究，纳入 1182 名脓毒症诱导心肌损伤（SIMI）患者，用潜类别增长混合模型识别 24 小时乳酸轨迹。共识别出三种表型：低值稳定型（82.1%）、快速清除型（11.8%）和持续高乳酸型（6.2%）。持续高乳酸型患者初始乳酸较低（中位 4.4 对 8.4 mmol/L），但随后升至 6.2–10.7 mmol/L，28 天死亡率达 75.3%。多变量校正后，持续高乳酸型独立预测 28 天死亡（校正 HR 1.86，95% CI 1.32–2.62，p&lt;0.001），快速清除型无统计学意义（校正 HR 1.22，p=0.168）。将轨迹加入 SOFA 与初始乳酸基础模型后，AUC 从 0.709 提升至 0.720（p=0.010）。局限为回顾性数据库分析，多组学仅为探索性再分析。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43187207/" target="_blank">Mortality determinants and the prognostic value of the neutrophil-to-lymphocyte ratio in critically ill patients with acute kidney injury: a retrospective cohort study at a tertiary-care hospital in Jordan.</a>
+                </div>
+                <div class="card-byline">Alshogran OY, Aljabrah N, Altawalbeh SM, Karasneh R, Al-Azzam SI</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">BMJ open</span>
+                  
+                  <span class="badge-if">IF 3.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 急性肾损伤患者 30 天死亡率 54.1%，中性粒细胞/淋巴细胞比值（NLR）OR 1.013、脓毒症 OR 5.2 均为独立死亡预测因子
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43187207/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项在约旦三级医院开展的单中心回顾性队列研究，纳入 2012–2022 年间符合 KDIGO 标准的 3688 名 ICU 成人 AKI 患者。主要终点为 30 天死亡率，队列总体 30 天死亡率为 54.1%。多因素回归显示 NLR 为独立死亡预测因子（OR 1.013，95% CI 1.006–1.020，p&lt;0.001）；其他正相关因素包括鼻胃管置入（OR 4.73）、脓毒症（OR 5.2，95% CI 3.86–7.01）、COVID-19（OR 9.83）、SOFA 评分（OR 1.1）、红细胞分布宽度（OR 1.15）和 AKI 2 期（OR 1.49）。NLR 截断值 9.6 预测死亡的敏感度 56.7%、特异度 57%。作者指出 NLR 效应量较小，需进一步验证，且为单中心回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43186551/" target="_blank">Graded kidney status at 48 h after early creatinine-defined acute kidney injury and subsequent mortality: A multicohort study.</a>
+                </div>
+                <div class="card-byline">Zhu Y, Zhou M, Sun G</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 早期 AKI 后 48 小时血肌酐明显升高或需肾脏替代治疗者 90 天死亡风险接近翻倍（aRR 1.88）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43186551/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项多队列研究，使用 MIMIC-IV、SICdb 和 eICU 三个数据库，分别纳入 10057、2577、17794 名在 ICU 第一天发生肌酐定义的 AKI 成人。在检测后 48 小时（36–60 小时窗口）按血肌酐水平分为接近基线（&lt;1.2 倍）、轻度升高（1.2 至 &lt;1.5 倍）和明显升高（≥1.5 倍）三组，期间接受肾脏替代治疗者归入明显升高组。与接近基线相比，轻度升高的校正风险比分别为 1.19（95% CI 1.06–1.33）、1.36（1.05–1.77）、1.38（1.20–1.58）；明显升高/KRT 组分别为 1.88（1.73–2.05）、1.59（1.27–2.00）、2.10（1.85–2.40）。轻度升高的关联在校正同期治疗后减弱（MIMIC-IV 亚组 1.07）。作者指出早期肾功能状态需结合初始 AKI 严重度和合并疾病解读，且为回顾性数据库研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43186101/" target="_blank">Urine output-creatinine discordance identifies dynamic renal risk phenotypes in critically ill patients with cirrhosis.</a>
+                </div>
+                <div class="card-byline">Li X</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Acta clinica Belgica</span>
+                  
+                  <span class="badge-if">IF 1.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  肝硬化 ICU 患者中尿量-only AKI 表型后续血肌酐转阳风险增加 2.09 倍，持续少尿者转换风险再增 3.25 倍
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43186101/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项使用 MIMIC-IV 的纵向队列研究，并在 eICU-CRD 做定性复制，纳入 ICU 停留≥24 小时的 1616 名肝硬化成人。入院 24 小时按是否满足少尿和血肌酐标准分为无、仅少尿、仅肌酐、双阳性四种表型，分别为 637、114、523、342 例。仅少尿表型患者在 24–48 小时内血肌酐转阳的比例为 18.2%，无表型者为 8.3%（aRR 2.09，95% CI 1.40–3.12）；在研究仅少尿组中，持续少尿者血肌酐转阳率为 24.6%，少于缓解者 7.2%（aRR 3.25，95% CI 1.47–7.18）。7 天肾脏替代治疗率在四组分别为 3.0%、3.7%、2.8%、13.3%，院内死亡率分别为 13.2%、22.9%、12.3%、33.5%。eICU-CRD 中仅少尿组血肌酐转阳率为 15.7%，无表型组为 0%。局限为观察性数据库分析，未报告前瞻性验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43182372/" target="_blank">Association of intraoperative veno-arterial extracorporeal membrane oxygenation with post-transplant outcomes in lung transplant recipients: A single-center experience.</a>
+                </div>
+                <div class="card-byline">De Castro AM, Penmetsa R, Jin Y, Keshavamurthy S, Murala J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">JHLT open</span>
+                  
+                  <span class="badge-if">IF 1.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  肺移植术中 VA-ECMO 与主要术后结局（原发性移植物功能障碍 OR 0.90、死亡 HR 0.62）无显著差异，但 ICU 住院时间更长
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43182372/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13863780?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项单中心回顾性队列研究，纳入 2023 年 1 月至 2024 年 12 月接受双肺序贯移植的 105 名成人，按术中使用 VA-ECMO 与非 ECMO 分组，采用倾向评分重叠加权校正基线差异。加权分析显示，术中使用 VA-ECMO 与原发性移植物功能障碍（OR 0.90，95% CI 0.21–3.88，p=0.89）、血胸（OR 4.59，95% CI 0.51–41.35，p=0.17）、血栓栓塞事件（OR 1.38，95% CI 0.52–3.66，p=0.51）和死亡（HR 0.62，95% CI 0.20–1.87，p=0.39）均无统计学显著关联；Kaplan-Meier 总生存曲线相似（log-rank p=0.19）。ECMO 组 ICU 住院时间更长（95% CI 1.09–2.77，p=0.02）。作者指出 ECMO 选择存在个体化差异且可能有残余混杂，不能据此确立因果效应。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43182681/" target="_blank">Continuity of Delirium Care at ICU-to-Ward Transfer: A Rapid Review.</a>
+                </div>
+                <div class="card-byline">Johnson GU, Hamilton-Rhys B, Pearson S, Sprigings K, Towair E</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Nursing in critical care</span>
+                  
+                  <span class="badge-if">IF 3.6</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 转普通病房时谵妄抗精神病药延续率 44%–57%，其中 64%–90% 的延续处方与末次谵妄评估不一致
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43182681/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13865853?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项快速综述，检索 MEDLINE、EMBASE、CINAHL 和 Scopus 2015–2025 年文献，评估成人 ICU 幸存者从 ICU 转至普通病房期间谵妄评估、管理和沟通的连续性。结果显示，因 ICU 谵妄启动的抗精神病药在转科时常被继续使用，ICU 出院时延续率为 44%–57%，出院时仍为 26%–57%；在评估处方适宜性的研究中，64%–90% 的延续处方与患者末次有记录的谵妄或镇静评估不一致。研究很少报告谵妄状态、治疗理由、安全监测或非药物治疗的结构化沟通，也无研究评估跨越 ICU-病房界面的完整谵妄连续性路径。作者指出证据多为观察性、异质性大，存在信息传递和管理连续性双重缺口。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-14</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43187372/" target="_blank">Biomarker trajectories according to immune status in severe community-acquired pneumonia: integrating clinical and machine learning analyses.</a>
+                </div>
+                <div class="card-byline">Rodríguez A, Seminario Ruiz MA, Ruiz H, Claverias L, Marotta M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Medicina intensiva</span>
+                  
+                  <span class="badge-if">IF 0.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  重症社区获得性肺炎患者中，免疫抑制者首周 PCT 更高（几何均值比 1.69），但 CRP/PCT 轨迹与免疫状态无关
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43187372/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项单中心回顾性研究，纳入 2013–2025 年 ICU 收治的 802 名重症社区获得性肺炎（sCAP）成人，其中免疫抑制（ID）患者 61 例（7.6%）。分析入住 ICU 首周每日 CRP 与 PCT 浓度，采用重复测量检验和校正混合效应模型。入院时 ID 患者 PCT 高于非 ID 患者（中位 4.3 对 1.37 ng/mL，p=0.009），CRP 相似。两类生物标志物均随时间下降，免疫状态未修饰其轨迹（交互项 CRP p=0.97，PCT p=0.39）。校正后 ID 与 CRP 无关（几何均值比 1.10，95% CI 0.87–1.38），但与 PCT 整体更高相关（1.69，95% CI 1.13–2.52），校正 SOFA 后减弱至 1.39（0.94–2.05）。作者认为系列检测在 ID 与非 ID 患者中可类似解读，但指导抗菌药物决策的价值需前瞻性验证；研究为单中心回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
