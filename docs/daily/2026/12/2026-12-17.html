@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月17日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月17日 · 星期四</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-15 至 2026-12-17 检索（关键词限定标题/摘要字段），命中 42 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-16</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43198780/" target="_blank">Potassium disorders after extracorporeal cardiopulmonary resuscitation for out-of-hospital cardiac Arrest.</a>
+                </div>
+                <div class="card-byline">Taira T, Inoue A, Nishimura T, Ijuin S, Karakawa K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Journal of cardiology</span>
+                  
+                  <span class="badge-if">IF 3.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ECPR 后 ICU 入院高钾血症与院内死亡独立相关（OR 2.31），血钾维持在 3.5-4.5 mmol/L 者死亡风险更低
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43198780/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为 SAVE-J II 多中心回顾性研究的二次分析，纳入 1215 例因院外心脏骤停接受 ECPR 的成人 ICU 患者。46.0% 患者出现钾紊乱，30.4% 低钾、15.6% 高钾。多因素分析显示 ICU 入院高钾血症与院内死亡（OR 2.31，95% CI 1.66-3.23，p&lt;0.001）及不良神经结局（OR 2.08，95% CI 1.21-3.55，p=0.008）独立相关。热图分析提示院后平均血钾在 3.5-4.5 mmol/L 范围时死亡风险更低。结论为 ECPR 后钾紊乱常见，应维持血钾于 3.5-4.5 mmol/L 并警惕心律失常。局限为回顾性设计、单国多中心。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43196161/" target="_blank">Positive Psychology Support for Families During Delirium in Critical Care: A Non-Randomised Historical-Control Study.</a>
+                </div>
+                <div class="card-byline">Yin Y, Gu Y, Kong Y, Ge L, Su H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Nursing in critical care</span>
+                  
+                  <span class="badge-if">IF 3.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 谵妄患者家属接受 PERMA 护士主导支持后 1 个月创伤后成长高 9.32 分，焦虑、抑郁、PTSD 症状均更低
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43196161/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为中国单中心非随机历史对照研究，纳入 120 例危重症谵妄患者的家属（常规护理期与干预期各 60 例），干预为基于 PERMA 的护士主导支持方案。主要终点为转出 ICU 后 1 个月创伤后成长，校正后干预组高 9.32 分（95% CI 5.40-13.24）。次要终点亦优：心理韧性差 10.80（95% CI 7.01-14.59），焦虑 -2.13（95% CI -3.20 至 -1.07），抑郁 -1.80（95% CI -2.85 至 -0.76），创伤后应激症状 -10.54（95% CI -13.60 至 -7.48）。作者结论干预期与更佳心理结局相关。局限为非同期设计限制因果推断，需前瞻性随机对照研究确认。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-16</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43196846/" target="_blank">Prehospital Airway Control Trial (PACT): Design and Methods.</a>
+                </div>
+                <div class="card-byline">Guyette FX, Wisniewski A, Rosario-Rivera B, Molinaro R, Silfies L</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Prehospital emergency care</span>
+                  
+                  <span class="badge-if">IF 2.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  院前创伤气道管理阶梯楔形试验（PACT）比较 SGA 优先与标准有创气道策略，主要终点为 24 小时生存率，设计已发表
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43196846/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该文报道 Prehospital Airway Control Trial（PACT）的设计与方法，为前瞻性、开放标签、阶梯楔形试验，纳入 ≥15 岁成人创伤患者，覆盖 12 个站点、24 家 EMS 机构，分 6 个步骤、7 个研究期。各 EMS 机构从标准有创气道管理策略过渡至 SGA 优先策略。主要终点为需有创气道的创伤患者 24 小时生存率；次要终点包括出院生存率、住院时长、气道管理表现、需补救气道及不良事件（肺炎、ARDS、低血压、低氧、过度氧疗、低/高碳酸血症）。本文未报告效应量（为设计论文）。结论为试验结果可指导民用与军用创伤气道管理政策。局限为设计阶段报道，尚无结局数据。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-16</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43196298/" target="_blank">Anti-GQ1b and anti-GT1a antibody spectrum disorder in children: A multicentre retrospective study.</a>
+                </div>
+                <div class="card-byline">Antin C, Cheuret E, Thuries C, Gitiaux C, Jentzer A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Developmental medicine and child neurology</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  抗 GQ1b/GT1a 抗体相关儿童神经系统综合征中 40% 需入 ICU、23% 需机械通气，随访时 51% 仍有持续症状
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43196298/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为法国三中心回顾性研究，纳入 2010-2024 年 35 例血清抗 GQ1b 和/或抗 GT1a 抗体阳性伴急性神经系统症状的儿童（中位年龄 10 岁）。常见体征为眼肌麻痹 74%、腱反射消失 71%、肌无力 49%、延髓功能障碍 43%、共济失调 43%。诊断以 GBS/MFS 重叠综合征最常见（31%）。94% 患者检出抗 GT1a 抗体。40% 需入 ICU，23% 需机械通气。最后随访时 49% 完全恢复、51% 有持续症状。轴性肌张力低下、延髓受累、肌无力及 GBS/MFS 重叠与更严重疾病及持续症状相关。结论为预后总体良好但半数患者症状持续。局限为回顾性设计、样本量小。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-16</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43196776/" target="_blank">End-Tidal Alveolar Dead Space Fraction Calculated With Central Venous Pco2 Is Associated With Mortality Risk.</a>
+                </div>
+                <div class="card-byline">Rosenbaum DJ, Hotz JC, Khemani RG, Newth CJL, Bhalla AK</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Pediatric critical care medicine : a journal of the Society of Critical Care Medicine and the World Federation of Pediatric Intensive and Critical Care Societies</span>
+                  
+                  <span class="badge-if">IF 1.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  儿童机械通气中以中心静脉 PCO2 估算的肺泡死腔分数（AVDSfv）与死亡独立相关（OR 1.42/sd），与更少无呼吸机天数相关
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43196776/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为单中心回顾性观察研究，纳入 2013-2021 年 687 例接受有创机械通气并在插管 96 小时内取得中心静脉血气（cVBG）的 PICU 儿童，中位年龄 4.1 岁，21.1% 死亡。以 cVBG 估算 Paco2（校正因子 4 mmHg）计算 AVDSfv。多因素校正 PRISM III 及免疫抑制后，AVDSfv 每升高 1 sd 死亡 OR 1.42（95% CI 1.16-1.74，p=0.001），无呼吸机天数 SHR 0.82（95% CI 0.73-0.91，p&lt;0.001）。eOI 与更长机械通气时间关联更强（HR 0.85，95% CI 0.75-0.96，p=0.008），而 AVDSfv 该关联未达显著（HR 0.92，p=0.115）。结论为 AVDSfv 与死亡风险相关。局限为单中心回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-16</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43196754/" target="_blank">Circulating Dipeptidyl Peptidase 3 Is Associated With Mortality and Time to Extubation in a Multicenter Acute Hypoxemic Respiratory Failure Cohort.</a>
+                </div>
+                <div class="card-byline">Yang N, Files DC, Russell DW, Chapple AG, Barragan AB</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Critical care medicine</span>
+                  
+                  <span class="badge-if">IF 1.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  重症 AHRF/ARDS 患者基线 cDPP3 最高四分位死亡 OR 3.5、成功拔管率降低（SHR 0.4），高炎症亚型 cDPP3 更高
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43196754/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为 SPARC 多中心前瞻性观察队列的二次分析，纳入 15 家美国医院 277 例接受高级呼吸支持的严重急性低氧性呼吸衰竭或 ARDS 成人患者，基线及第 5 天测 cDPP3。基线 cDPP3 最高四分位者死亡 OR 3.5（95% CI 1.6-7.8），成功拔管 SHR 0.4（95% CI 0.2-0.8）。基线至第 5 天 cDPP3 变化速率与 28 天死亡无显著关联（p=0.73）。高炎症亚型基线 cDPP3 高于低炎症亚型（中位 30.1 vs 19.5 ng/mL，p&lt;0.001），该关联不受血管活性药使用影响（校正 OR 1.7，95% CI 1.3-2.3）。结论为 cDPP3 可能是预后标志物及治疗靶点。局限为观察性二次分析。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">ventilator weaning</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-16</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43196252/" target="_blank">Ventilator Weaning Strategies in Acute and Acute-on-Chronic Respiratory Failure: A Systematic Review.</a>
+                </div>
+                <div class="card-byline">Ingle T, Close E, Desai K, Puthawala C, Simms B</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Journal of intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 3.2</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  呼吸衰竭撤机策略研究高度异质（15 项研究、17 种策略），无任何策略降低死亡率、VAP 或气管切开率
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43196252/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为系统综述（PRISMA，PROSPERO 注册），检索 6 个数据库至 2025 年 8 月，从 7670 条记录中纳入 15 项研究、1594 例 ICU 急性或慢性急性加重的呼吸衰竭成人与儿童患者。共识别 17 种撤机策略，异质性大无法合并分析。个别研究报告比例辅助通气、自适应支持通气、神经调节辅助通气及更大 CPAP/压力支持递减幅度策略可缩短机械通气时长和/或 ICU 住院时长，但多为单一研究。9 项研究报告撤机策略与结局无显著关联。无任何策略显示降低死亡率、呼吸机相关肺炎或气管切开率。结论为撤机证据有限且高度异质，需大样本多中心比较研究及统一策略定义与结局报告。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-16</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43198284/" target="_blank">Sugar vs. salt in the ICU: A systematic review and meta-analysis of equiosmolar mannitol versus hypertonic saline for severe traumatic brain injury.</a>
+                </div>
+                <div class="card-byline">Naude S, Choonara L, Boukrout M, Ramlugaan N, Magan K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Journal of clinical neuroscience : official journal of the Neurosurgical Society of Australasia</span>
+                  
+                  <span class="badge-if">IF 2.1</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  重型 TBI 中等渗摩尔高渗盐水较甘露醇降低颅内压更多（MD 0.80 mmHg），脑灌注压改善 4.48 mmHg，但 ICU 住院时长无差异
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43198284/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为系统综述与 Meta 分析，检索 5 个数据库及临床试验注册库至 2026 年 7 月，纳入 7 项比较等渗摩尔高渗盐水（或半摩尔乳酸钠）与甘露醇治疗重型 TBI 的随机对照研究。未校正分析显示高渗盐水降低颅内压幅度更大（MD 0.80 mmHg，95% CI 0.34-1.26，p=0.0006，I2=0%），脑灌注压改善更大（MD 4.48 mmHg，95% CI 0.26-8.69，p=0.0373，I2=79.2%）。ICU 住院时长无显著差异（MD -0.56 天，95% CI -2.92 至 1.79，p=0.6378）。但颅内压结果对重复观察及小样本校正的统计学假设敏感，证据确定性低。结论为高渗盐水可能有轻度急性生理学优势，需更大样本多中心试验验证以患者为中心的结局。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
