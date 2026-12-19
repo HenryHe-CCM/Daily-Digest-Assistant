@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月19日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月19日 · 星期六</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-17 至 2026-12-19 检索（关键词限定标题/摘要字段），命中 43 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43210766/" target="_blank">Sepsis in hospitalized patients with chronic kidney disease: Clinical characteristics, risk factors, and mortality predictors-A single-center retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Salimian MH, Ahmadi A, Momen-Heravi M, Firouzi YM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">PloS one</span>
+                  
+                  <span class="badge-if">IF 4.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  住院CKD患者脓毒症发生率26.8%，与院内死亡约五倍升高相关（RR 5.29）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43210766/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是伊朗一家单中心回顾性队列研究，纳入2024年全年住院≥24小时的280例成人CKD患者，按Sepsis-3标准定义脓毒症，主要终点为全因院内死亡。75例（26.8%，95%CI 21.7%-32.5%）在入院24小时内诊断脓毒症；感染源以尿路（33.3%）、肺部（22.7%）和导管相关血流感染（18.7%）为主。脓毒症患者院内死亡率41.3% vs 7.8%，未校正RR 5.29（95%CI 3.08-9.09，p&lt;0.001），住院中位时长9天 vs 5天（p&lt;0.001）；乳酸中位数2.9 vs 1.7 mmol/L（p=0.004），降钙素原3.8 vs 0.7 ng/mL（p&lt;0.001）。探索性多因素分析（67例完整病例，31例死亡）中，年龄&gt;70岁（OR 2.14）、糖尿病（OR 2.62）、乳酸&gt;2.5 mmol/L（OR 3.79）、降钙素原&gt;2.0 ng/mL（OR 4.11）与死亡相关。作者指出需外部队列验证；局限为单中心、回顾性、探索性建模。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43211883/" target="_blank">FRAILTY AND HOSPITAL MORTALITY IN CRITICALLY ILL OLDER ADULTS: INCREMENTAL PROGNOSTIC VALUE BEYOND ILLNESS SEVERITY.</a>
+                </div>
+                <div class="card-byline">Lima Lourenço EP, Martins Teixeira-da-Costa EI, Sampaio M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Respiratory medicine</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU老年患者衰弱与院内死亡独立相关（OR 4.33），但超出病情严重度的判别增益不显著
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43211883/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项单中心回顾性队列研究，纳入葡萄牙南部一家综合ICU中≥65岁成人共153次ICU入住，采用临床衰弱量表（CFS）分为衰弱（CFS≥5）与非衰弱（CFS&lt;5）。多因素logistic回归校正年龄、性别、SAPS II和Charlson共病指数后，衰弱仍与院内死亡独立相关（OR 4.33，95%CI 1.62-11.58，p=0.004），SAPS II每分OR 1.08（95%CI 1.05-1.11，p&lt;0.001）。加入衰弱后模型拟合改善（似然比检验p=0.003），但AUC从0.870升至0.888，ΔAUC 0.018（95%CI -0.012至0.048，p=0.232），分类净重分类改善NRI 0.088（95%CI -0.046至0.220）。作者结论为衰弱独立预测死亡但增量判别价值有限；局限为单中心、样本量小、回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43211886/" target="_blank">Microbiological detection and mortality risk among ICU patients with metastatic lung cancer and presumed pneumonia-associated sepsis: a retrospective cohort study using MIMIC-IV.</a>
+                </div>
+                <div class="card-byline">Shi R, Jin L, Lei L, Hao J, Zhang J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Respiratory medicine</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU转移性肺癌合并肺炎相关脓毒症患者28天死亡率63.3%，较对照高41.7个百分点
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43211886/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>本研究为基于MIMIC-IV v3.1的回顾性队列研究，纳入首次ICU住院的成人患者，要求符合Sepsis-3标准、同次住院有肺炎编码且无其他感染部位编码，共128例转移性肺癌与3712例非癌症对照。采用患者聚类稳健推断的logistic回归和边际标准化估计校正风险差（RD）。28天死亡率分别为63.3%与23.3%，校正RD +41.7个百分点（95%CI +34.2至+49.1）。任一部位病原体检出率为25.8%与40.6%，临床校正后RD -16.3个百分点（95%CI -23.8至-8.9），再加入采样与抗生素处方记录校正后为-6.9个百分点（95%CI -14.7至+0.8）。基于对照建立的参考模型预测肺癌组死亡率为20.8%，明显低估实际63.3%。作者强调需评估模型在该人群的可迁移性；局限为回顾性、单数据库。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43208630/" target="_blank">Effect of combined vasopressin and angiotensin-II therapy in catecholamine-refractory vasodilatory shock.</a>
+                </div>
+                <div class="card-byline">Leisman DE, Khanna AK, Busse LW, Chawla LS, Handisides DR</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Annals of intensive care</span>
+                  
+                  <span class="badge-if">IF 7.9</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  血管加压素背景下，血管紧张素II使难治性休克患者28天死亡率显著降低，校正HR为0.60
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43208630/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13879670?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>本研究是对ATHOS-3随机试验的事后二次分析，纳入321例儿茶酚胺难治性血管扩张性休克患者，其中215例（67%）基线使用血管加压素。采用逆概率加权双稳健模型比较血管紧张素II与安慰剂，并按基线血管加压素使用分层。在血管加压素组，血管紧张素II组28天死亡率为48.6%（54/111），安慰剂组为63.5%（66/104），校正HR 0.60（95%CI 0.40-0.90，p=0.0133）；非血管加压素组无差异（校正HR 1.40，95%CI 0.75-2.62），交互效应p=0.0290。在同时使用RRT和血管加压素的111例患者中，第7天脱RRT率分别为38.2%（13/34）与7.7%（4/52），差值30.5%（95%CI 12.7-48.4，p=0.0008）。作者结论为血管紧张素II在联用血管加压素者中与28天死亡率降低相关；局限为事后分析、非随机分层，需前瞻验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43210632/" target="_blank">A combined biomarker model using C3, C4, IL-6, and hsCRP for mortality risk stratification in ARDS A retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Xu Q, Lao Y, Huang Q, Peng L, Zhan H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Medicine</span>
+                  
+                  <span class="badge-if">IF 3.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  C3、C4、IL-6与hsCRP联合模型预测ARDS死亡AUC 0.844，加入年龄和LDH后升至0.864
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43210632/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项回顾性研究，纳入133例ARDS患者，按28天生存状态和疾病严重度分组，比较补体C3、C4与炎症标志物IL-6、hsCRP。非存活者C3和C4显著更低、IL-6和hsCRP更高（均p&lt;0.001），C3与IL-6呈负相关（r=-0.458，p&lt;0.001）；存活者中C3随严重度进展而耗竭（轻度0.99 vs 重度0.58 g/L，p&lt;0.001）。四标志物联合模型预测死亡AUC 0.844（95%CI 0.777-0.912），优于任一单一标志物；再加入年龄和LDH后综合模型AUC最高，为0.864（95%CI 0.802-0.926）。1000次bootstrap重抽样乐观校正AUC 0.856，校准检验le Cessie-van Houwelingen χ2=17.836，df=17.814，p=0.461，截距-0.035，斜率0.843。作者认为该模型有风险分层潜力，但需前瞻多中心验证；局限为单中心回顾性设计、样本量小。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43211613/" target="_blank">Mechanical ventilation with positive pressures contributes to pulmonary thrombosis in COVID-19 patients with hypoxemic respiratory failure: A modified treatment policy study.</a>
+                </div>
+                <div class="card-byline">Aynekulu Mersha DG, Post RAJ, Daenen K, Khyali J, Stoof SCM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  22个ICU的1985例COVID-19机械通气患者中11.2%发生肺血栓，降低PEEP与Pmax可使发生率下降1.8%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43211613/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是多中心队列研究，纳入22个ICU中接受有创机械通气的成人COVID-19低氧性呼吸衰竭患者，共1985例，采用改良治疗策略方法分析插管后7天内PEEP和最大吸气压力（Pmax）与肺血栓（PT，经CT肺动脉造影诊断）的关系。223例（11.2%）发生PT，中位时间为插管后5天（IQR 1-11）。两组起始PEEP和Pmax相似，但发生PT者随时间持续更高。对高PEEP（&gt;12 cmH2O）且高Pmax（&gt;25 H2O）患者模拟降低PEEP和Pmax各2 cmH2O的改良策略，PT发生率下降1.8%（95%CI 0.3%-3.4%），死亡率无影响（增加0.3%，95%CI -4.7%至5.4%）。作者认为正压通气可能促成PT；局限为PT基于临床怀疑后诊断、观察性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43211616/" target="_blank">Early tricuspid regurgitation gradient and subsequent kidney injury and mortality in critically ill patients: A retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Dai Z, Jiang Y, Han Z, Yao S, Shi F</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU早期三尖瓣反流压差每升高10 mmHg，90天死亡HR 1.155，AKI关联在校正后减弱
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43211616/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>本研究为回顾性队列研究，链接MIMIC-IV v3.1与MIMIC-IV-ECHO，纳入ICU入住24小时内行超声心动图的患者，16555例中11491例（69.8%）可获得三尖瓣反流（TR）压差。核心校正模型中，TR压差每升高10 mmHg，新发肌酐定义AKI的HR为1.07（95%CI 1.03-1.11），KDIGO≥2期AKI为1.10（95%CI 1.05-1.16），3期AKI为1.10（95%CI 1.04-1.16），超声后RRT为1.08（95%CI 1.02-1.15）。最高与最低四分位比较，≥2期AKI HR 1.42（95%CI 1.18-1.70），3期AKI 1.57（95%CI 1.27-1.95），90天死亡1.71（95%CI 1.54-1.90）。进一步校正参考肾功能等协变量后，肾脏结局HR接近1，而死亡HR为1.155（95%CI 1.122-1.189）。作者认为TR压差与后续肾结局相关但校正后减弱，与90天死亡的关联持续存在；局限为观察性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-13</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43202146/" target="_blank">Incidence of thrombotic events and blood pressure response in patients treated with angiotensin-II requiring ECMO.</a>
+                </div>
+                <div class="card-byline">Montealegre R, Lingle K, Schwartz G, Becherano G, Kataria V</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">JHLT open</span>
+                  
+                  <span class="badge-if">IF 1.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ECMO患者使用血管紧张素II后去甲肾上腺素当量6小时下降0.13 mcg/kg/min，血栓并发症未见明显增加
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43202146/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13876380?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>这是一项回顾性描述性队列研究，纳入2019年12月31日至2024年11月1日间接受ECMO的64例成人患者（28例VV、31例VA、5例混合），评估血管紧张素II的安全性与血流动力学效果，其中脓毒性休克为最常见适应证（40.6%），中位用药时长25.8小时（IQR 13.99-42.73）。安全性方面，5例（7.8%）需更换氧合器或插管，低于ELSO基准12.1%；其他血栓事件包括1例肺栓塞和5例缺血性卒中。疗效方面，基线去甲肾上腺素当量中位数0.42 mcg/kg/min，1小时、3小时、6小时分别下降0.02、0.08、0.13 mcg/kg/min，p值均&lt;0.05。作者认为血管紧张素II可减少血管加压药需求且未见血栓增加信号，局限为单中心回顾性设计、样本量小，需前瞻研究验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
