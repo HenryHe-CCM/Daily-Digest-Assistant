@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月22日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月22日 · 星期二</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-20 至 2026-12-22 检索（关键词限定标题/摘要字段），命中 43 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43219434/" target="_blank">Associations of the recruitment-to-inflation ratio with EIT-derived physiological responses during a mid-pressure recruitment maneuver in ARDS: An exploratory study.</a>
+                </div>
+                <div class="card-byline">Gulapa K, Sutherasan Y, Junhasavasdikul D, Theerawit P</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Annals of intensive care</span>
+                  
+                  <span class="badge-if">IF 8.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  中重度 ARDS 患者中 R/I 比值仅与复张操作当下像素顺应性变化相关（ρ=0.552），未预测依赖区通气重分布或呼气末肺阻抗变化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43219434/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13888913?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性探索性研究，纳入 26 例中重度 ARDS 机械通气成人，行压力控制肺复张操作并连续电阻抗断层（EIT）监测；因临床恶化退出 4 例、EIT 数据差退出 1 例，最终分析 21 例。经单次呼吸 PEEP 降低操作计算 R/I 比值和复张容积（Vrec），评估其与三项 EIT 生理反应指标的关联。R/I 比值与像素顺应性变化中度相关（Spearman ρ=0.552，95% CI 0.15-0.80，P=0.009），但与依赖区通气重分布（ρ=0.10，P=0.658）和呼气末肺阻抗变化（ρ=0.13，P=0.586）无关；Vrec 则与三项指标均相关（ρ=0.47、0.55、0.62，P 分别 0.030、0.010、0.003）。作者结论为 R/I 比值不能全面预测复张操作生理反应。局限为样本量仅 21 例、探索性阈值未验证，需更大规模研究确认。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-20</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43219454/" target="_blank">Correspondence between tidal volume and tidal impedance variation in intubated patients.</a>
+                </div>
+                <div class="card-byline">Joussellin V, Labedade P, Arrive F, Taillantou-Candau M, Beloncle F</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Annals of intensive care</span>
+                  
+                  <span class="badge-if">IF 8.0</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气患者潮气阻抗/潮气量比值个体间差异大（两台设备中位数差异逾百倍），仅靠外部校准无法估计潮气量，需个体化校准
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43219454/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13888916?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心研究，纳入法国 4 家中心 120 例经口气管插管机械通气且 PaO₂/FiO₂&lt;300 mmHg 的成人，用 PulmoVista 500 和 Enlight 1800 两种 EIT 设备同步监测，呼气潮气量由呼吸机或流量计测定，计算每个呼吸周期潮气阻抗变化（TIV）与潮气量（VT）之比。TIV/VT 个体差异显著：PulmoVista 中位 0.17（IQR 0.14-0.26）mL/AU，Enlight 中位 22.8（IQR 17.7-26.7）mL/AU；个体内变异中位变异系数 10%（IQR 5-23%）。逐步多元线性回归显示 PulmoVista 模型保留体重指数、血浆蛋白和红细胞压积（校正 R²=0.36，P&lt;0.001），Enlight 模型保留体重指数、气道阻力、体温、红细胞压积和心率（校正 R²=0.63，P&lt;0.001）。结论为阻抗-潮气量关系变异大，个体校准不可或缺，且随时间的内在变异构成该方法局限。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43214515/" target="_blank">Hemodynamics during veno-arterial ECMO: from physiology to clinical practice.</a>
+                </div>
+                <div class="card-byline">Amiot M, Franchineau G, Lavillegrand JR, Bréchot N</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Annals of intensive care</span>
+                  
+                  <span class="badge-if">IF 8.0</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  VA-ECMO 虽恢复体循环血流却显著改变心血管生理：左室射血和脉压降低增加血栓风险，双循环可致差异性低氧，微循环灌注未必恢复
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43214515/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13883256?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>此为综述，系统阐述 VA-ECMO 从生理到临床的血流动力学问题。静脉引流降低右室前负荷和肺血流，动脉回输增加左室后负荷，共同导致左室射血和动脉搏动性降低，可能增加心内或主动脉根部血栓风险；对左室充盈压的净效应因患者差异大；肺水肿常见，有时需额外左室减负荷。外周 VA-ECMO 时逆行体外血流与顺行自体心输出竞争形成双主动脉循环，肺气体交换受损可致差异性低氧。微循环层面，即使体循环血流恢复，炎症、血管麻痹和血管渗漏下组织灌注仍未必正常，ECMO 回路本身的贡献尚不明确。作者强调理解这些相互作用对个体化调整流量、血流动力学监测、左室减负荷及撤机策略至关重要。摘要未报告效应量，无原始数据。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-12</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43219658/" target="_blank">QLINK-ICU: A multicentre linked dataset of clinical information system data, administrative health records, and long-term outcomes for critically ill patients in Queensland, Australia.</a>
+                </div>
+                <div class="card-byline">White KC, Meyer J, Whebell S, Blank S, Garrett P</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Critical care and resuscitation : journal of the Australasian Academy of Critical Care Medicine</span>
+                  
+                  <span class="badge-if">IF 3.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  QLINK-ICU 链接昆士兰 18 家 ICU 与 8 个数据集，覆盖 139,225 次 ICU 住院，患者 30 天、1 年、2 年死亡率分别为 10.5%、16.8%、20.5%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43219658/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13889337?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心回顾性数据链接研究，纳入澳大利亚昆士兰 20 家公立成人 ICU 中 18 家（5 家三级、6 家外都会区、7 家区域医院），时间 2017 年 4 月 1 日至 2024 年 12 月 31 日，将 ICU 临床信息系统数据与 8 个行政管理、费用、影像、手术和死亡登记数据源链接。APD 记录链接成功率 96.8%，MetaVision 记录 99.7%，共获得 113,717 名患者的 139,225 次 ICU 住院。中位年龄 62.0 岁（IQR 48.3-72.3），男性占 59.2%，急诊入院 70.2%，有创机械通气占 46.6%。首次 ICU 住院患者 ICU 死亡率 7.0%、院内 9.3%、30 天 10.5%、1 年 16.8%、2 年 20.5%（n=99,849）；中位住院费用 40,821 澳元（IQR 24,519-68,652）。该数据集支持长期结局、卫生经济学与重症流行病学研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43217918/" target="_blank">A Machine Learning Model for Predicting Early Hemodynamic Intolerance After Intravenous Amiodarone in Critically Ill Adults: Development and External Validation.</a>
+                </div>
+                <div class="card-byline">Xiong W, Huang C, Yin R, Li W, Li Q</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Pharmacoepidemiology and drug safety</span>
+                  
+                  <span class="badge-if">IF 2.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 成人静脉胺碘酮后早期血流动力学不耐受的六变量随机森林模型外部验证 AUROC 0.675，高位组事件率 32.6% vs 13.1%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43217918/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性研究开发并外部验证模型。MIMIC-IV 中 1220 例（216 事件）行 5 次重复分层五折嵌套交叉验证，eICU 3108 例（765 事件）外部验证。纳入 MAP≥65 mmHg 且前 60 分钟无血管活性药物支持的成人；主要复合终点为给药起 2 小时内至少两次 MAP&lt;65 mmHg、任一次 MAP&lt;55 mmHg 或新启用血管升压药。六变量随机森林（乳酸、有创通气、MAP、尿量、最低心率、总胆红素）内部 AUROC 0.740（95% CI 0.699-0.776），外部 AUROC 0.675（95% CI 0.654-0.695），AUPRC 0.407（0.375-0.443），Brier 评分 0.174。按 MIMIC-IV 折外 16.0% 阈值，eICU 高危组事件率 32.6%、低危组 13.1%。外部校准斜率 0.729，通气患者 AUROC 仅 0.598、非通气者 0.716。局限为缺失预测因子、通气患者区分度差，需前瞻验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-21</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43223454/" target="_blank">Heterogeneity of Clinical Syndromes: The case of Sepsis.</a>
+                </div>
+                <div class="card-byline">Povoa P, Cidade JP, Morris AC, De Pascale G, Saeed K</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases</span>
+                  
+                  <span class="badge-if">IF 6.1</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症异质性横跨临床表现、病原体、宿主和治疗四轴，导致辅助治疗 RCT 反复失败；作者呼吁按生物亚型而非单一诊断给药
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43223454/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>叙述性综述，基于 PubMed 检索原始研究、综述、指南及专家共识，围绕四个交叉轴分析脓毒症异质性：临床表现（感染来源、器官功能障碍模式和病程轨迹）对亚表型划分仅部分可解，结果难以跨队列泛化；病原体多样；宿主特征尤其是免疫反应从低炎到高炎兼有；治疗干预本身也是异质性来源，抗菌药物选择、时机和剂量与宿主、病原体和免疫因素相互作用，获益与风险随病情严重程度不同而异。作者指出，随机试验中生物学上合理的辅助治疗反复未能显示生存获益，这一现象被越来越多地归因于单一诊断标签内的巨大异质性；分析这四轴重塑了对脓毒症的认识，使其不再视为等待统一方案的单一实体，而是多条生物学途径到达的共同终点。摘要为叙述性内容，未报告效应量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-21</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43222840/" target="_blank">Treatment timing and immune phenotype in septic shock treated with IgM- and IgA-enriched intravenous immunoglobulin.</a>
+                </div>
+                <div class="card-byline">Aydoğan MS, Sarıcicek V</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症休克中 IgM/IgA 免疫球蛋白用药时机与器官恢复和死亡率无独立关联，基线淋巴细胞计数提示时机效应存在异质性
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43222840/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该研究为对已发表队列的事后分析，纳入 355 名接受 IgM/IgA 富集静脉免疫球蛋白治疗的脓毒症休克成人，从休克发生到用药中位时间为 6.5 小时；采用倾向加权和限制性立方样条分析用药时机。主要终点为第 5 天 SOFA 评分变化，校正后每小时 β = -0.012（95% CI -0.054 至 0.030，P=0.570）；28 天死亡率校正 OR 0.982（95% CI 0.940-1.026，P=0.408），时机与器官恢复或生存均无独立关联。但与淋巴细胞计数的交互作用对死亡率有统计学意义（OR=1.493，P=0.0049，FDR q=0.029），提示时机效应可能受基线免疫状态修饰。局限包括为事后分析、非随机、治疗时机偏晚样本少，需前瞻验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-03-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43219946/" target="_blank">Early piperacillin/tazobactam administration and sepsis-induced cardiomyopathy in emergency department patients: An observational study and exploratory prediction model.</a>
+                </div>
+                <div class="card-byline">Liu L, Huang J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Pakistan journal of pharmaceutical sciences</span>
+                  
+                  <span class="badge-if">IF 1.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  急诊脓毒症患者 1 小时内给予哌拉西林/他唑巴坦者脓毒症心肌病发生率更低（22.06% vs 40.74%），28 天死亡率更低，预测模型 AUC 0.842
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43219946/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性观察研究，纳入 149 例急诊脓毒症成人，按哌拉西林/他唑巴坦给药时间分为早期组（≤1 小时，n=68）和延迟组（&gt;1 小时，n=81），超声心动图评估脓毒症诱导心肌病（SICM）。早期组 SICM 发生率 15/68（22.06%），延迟组 33/81（40.74%），P=0.014；28 天死亡率 14.71% vs 29.63%（P=0.029），ICU 及总住院时间均更短（均 P&lt;0.001）。多因素分析显示延迟治疗（OR=2.354，95% CI 1.044-5.310）、SOFA≥8（OR=2.762，95% CI 1.215-6.279）、NT-proBNP≥1500 pg/mL（OR=3.019，95% CI 1.320-6.906）及 cTnI 每升高 0.1 ng/mL（OR=1.208，95% CI 1.037-1.408）独立相关；预测模型 AUC 0.842（95% CI 0.776-0.908）。局限为回顾性设计无法确立因果、单中心、模型需外部验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
