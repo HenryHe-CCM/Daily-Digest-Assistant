@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月23日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月23日 · 星期三</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-21 至 2026-12-23 检索（关键词限定标题/摘要字段），命中 41 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-22</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43226727/" target="_blank">Total superoxide dismutase and Intensive Care Unit length of stay in patients undergoing Coronary Artery Bypass surgery.</a>
+                </div>
+                <div class="card-byline">Iswanti FC, Ratih US, Horhoruw ZF, Hardiany NS, Ardiyan A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Redox report : communications in free radical research</span>
+                  
+                  <span class="badge-if">IF 8.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  冠脉搭桥老年患者术前总超氧化物歧化酶较低与ICU住院时间更长相关（r=-0.417，p=0.031）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43226727/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性观察研究，纳入27例60岁以上在National Cardiovascular Center Harapan Kita行冠状动脉旁路移植术的患者，于术前及术后24、96小时采血检测丙二醛、总超氧化物歧化酶、总抗氧化能力、谷胱甘肽、过氧化氢酶与蛋白羰基。过氧化氢酶、谷胱甘肽、总抗氧化能力、丙二醛与蛋白羰基围术期变化显著（p&lt;0.05），且各时间点存在标志物特异性差异。术前总超氧化物歧化酶较低者ICU住院更长，较高者更短（r=-0.417，p=0.031）。作者结论为术前总SOD可能与术后恢复相关，但样本量有限且属探索性分析，不能据此确立其为ICU住院时长的预测标志物，需更大前瞻性研究验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-23</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43226007/" target="_blank">Integration of PA-100 into an AI-supported diagnostic pathway for urinary tract infection in the emergency department.</a>
+                </div>
+                <div class="card-byline">Torreblanca R, Martínez-Fernandez B, Puig-Chacon L, Barrilado Jackson AT, Díaz E</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Clinical chemistry and laboratory medicine</span>
+                  
+                  <span class="badge-if">IF 3.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  急诊UTI路径中快速表型药敏使进展为脓毒症或脓毒性休克比例由14.8%降至6.5%（RR 0.44）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43226007/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心多组分研究，含诊断准确性分析、前瞻性临床队列（139例干预、142例年龄性别匹配对照，随访30天）及急诊医师调查。139份可评估样本中117份培养阳性，PA-100检测菌尿灵敏度93.2%、特异度90.9%、准确度92.8%，目标菌种亚组灵敏度升至94.8%，阴性预测值由71.4升至80.0。临床队列中，PA-100实时结果使进展为脓毒症或脓毒性休克比例降低（6.5% vs 14.8%；RR 0.44，95%CI 0.21-0.92；p=0.024），住院与急诊再入院数值上更低。19名医师完成调查，认为实用性强、诊断不确定性降低。作者结论为整合AI筛选、快速表型药敏与实时沟通可行且有潜在临床价值，但需更大前瞻性研究确认。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-22</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43226844/" target="_blank">Cellular therapies for ARDS: promising strategies to address translational challenges.</a>
+                </div>
+                <div class="card-byline">Salve P, Warren AJM, Rezoagli E, Camprubri-Rimblas M, Li Bassi G</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 7.1</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  综述指出间充质基质细胞在ARDS临床研究中疗效不一致，提出无细胞疗法与精准医学筛选以跨越转化鸿沟
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43226844/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/12481956?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>发表于Intensive Care Medicine的叙述性综述，系统梳理同种异体间充质基质细胞（MSC）在ARDS中的转化障碍。临床前研究显示MSC具广谱免疫调节作用，可减轻过度炎症、减少肺水肿、发挥抗菌作用并促进肺损伤修复，但迄今临床试验未能在ARDS患者中验证一致获益（摘要未报告具体效应量）。作者提出细胞外囊泡、工程化纳米载体与可编程“活体”疗法等无细胞策略，以规避全细胞疗法的局限，并讨论通过精准医学框架优化患者选择以最大化治疗反应。局限：为综述性文献，不含原始数据；作者认为需在确定性试验前解决具体转化挑战。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-22</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43227454/" target="_blank">Rapid Functional Assessments Augment Sepsis Mortality Prediction in Sub-Saharan Africa: A Prospective, Multicenter Study from Uganda.</a>
+                </div>
+                <div class="card-byline">Soane CM, Lutwama JJ, Owor N, Lu X, Tomoiaga AS</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">The American journal of tropical medicine and hygiene</span>
+                  
+                  <span class="badge-if">IF 2.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  乌干达脓毒症患者中，qSOFA联合KPS将60天死亡预测AUROC提升至0.76（农村）与0.85（城市），优于单独qSOFA的0.72与0.80
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43227454/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性多中心观察研究，纳入乌干达疑似脓毒症成人两个队列：农村发现队列（Tororo，n=296）与城市验证队列（Entebbe，n=141），入院时评估行走能力、Karnofsky功能状态（KPS）及qSOFA。60天死亡率分别为28.4%与14.9%，超过60%患者入院时无法独立行走。基线风险校正qSOFA的AUROC为0.72（Tororo）与0.80（Entebbe）；加入行走能力或KPS后死亡预测显著改善（似然比χ² P≤0.01），qSOFA+KPS组合表现最佳，AUROC达0.76与0.85且校准良好。作者认为这些可扩展的床旁功能评估有助于资源有限地区的脓毒症分诊；摘要未报告效应量以外的置信区间。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-22</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43228247/" target="_blank">Cardiogenic Shock Classification and Critical Care Therapies Pre-Implant Predict Mortality in Intermacs Profile 1 Patients Undergoing LVAD Implantation.</a>
+                </div>
+                <div class="card-byline">Wang J, Molina EJ, Tang P, Bermudez CA, Crespo-Diaz R</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Journal of cardiac failure</span>
+                  
+                  <span class="badge-if">IF 1.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  Intermacs 1级患者LVAD植入前ECMO（aOR 1.9）、肾替代治疗（aOR 2.4）、机械通气（aOR 1.7）与院内死亡升高相关，SCAI E期死亡率19%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43228247/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>基于STS Intermacs全国注册（2005-2017）的队列分析，纳入19,486例LVAD植入成人，其中3,171例（16%）为Intermacs 1级，院内死亡率11%（349/3171）。死亡率随SCAI休克分期递增：B/C期7.9%（28/368）、D期11%（262/2385）、E期19%（30/156）；每增加一项植入前重症治疗校正OR为1.3（95%CI 1.2-1.6）。植入前有创机械通气aOR 1.7（95%CI 1.01-1.89）、肾替代治疗aOR 2.4（95%CI 1.6-3.6）、ECMO aOR 1.9（95%CI 1.4-2.7）均与院内死亡升高相关。一年死亡率随SCAI分期升高（OR 1.4，95%CI 1.1-1.8），植入前机械通气与肾替代治疗者一年死亡aOR 2.41（95%CI 1.4-4.3）。作者结论为该人群异质性大，风险由术前血流动力学及非心脏器官衰竭支持程度驱动；局限为注册研究观察性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-22</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43228443/" target="_blank">Perioperative serum interleukin-17A levels and their association with acute respiratory distress syndrome in severely injured transfused patients.</a>
+                </div>
+                <div class="card-byline">Huang Z, Zhang M, Yuan F, Huan X, He L</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Vox sanguinis</span>
+                  
+                  <span class="badge-if">IF 1.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  严重创伤输血患者围术期IL-17A升高与ARDS相关，24小时AUC 0.755，T0校正OR 4.332
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43228443/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性观察研究纳入192例接受围术期输血的严重钝性创伤患者，于术前/输血前（T0）及术后/输血后6、24、72小时（T1-T3）检测IL-17A、IL-6、IL-8、TNF-α。T0时均无ARDS，T1前6例、T2前20例、T2后47例发生ARDS（Berlin定义）。ARDS组各时间点IL-17A均更高，24小时最明显。多变量模型中，T0 IL-17A（校正OR 4.332，95%CI 2.185-8.588）与仍无ARDS者的T2 IL-17A（校正OR 3.343，95%CI 1.730-6.459）与后续ARDS相关；ROC AUC为T0 0.688、T1 0.701、T2 0.755。作者结论为围术期IL-17A升高与严重创伤患者ARDS发生相关，临床预测价值需前瞻验证；局限为单中心观察性研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-03-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43219946/" target="_blank">Early piperacillin/tazobactam administration and sepsis-induced cardiomyopathy in emergency department patients: An observational study and exploratory prediction model.</a>
+                </div>
+                <div class="card-byline">Liu L, Huang J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Pakistan journal of pharmaceutical sciences</span>
+                  
+                  <span class="badge-if">IF 1.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  急诊脓毒症患者1小时内早期使用哌拉西林/他唑巴坦可使脓毒症心肌病发生率由40.74%降至22.06%，28天死亡率亦更低
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43219946/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性观察研究纳入149例急诊脓毒症成人，按哌拉西林/他唑巴坦给药时间分为早期（≤1 h，n=68）与延迟（&gt;1 h，n=81）两组。脓毒症心肌病（SICM）发生于早期组15/68（22.06%）与延迟组33/81（40.74%，P=0.014）；28天死亡率14.71% vs 29.63%（P=0.029），ICU及总住院时间均更短（P均&lt;0.001）。延迟给药（OR=2.354，95%CI 1.044-5.310）、SOFA≥8（OR=2.762）、NT-proBNP≥1500 pg/mL（OR=3.019）及cTnI每升高0.1 ng/mL（OR=1.208）独立相关于SICM，预测模型AUC 0.842（95%CI 0.776-0.908）。作者结论为早期给药与较低SICM发生率及更好短期结局相关，但回顾性设计无法确立因果，模型需外部验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-22</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43228564/" target="_blank">Recurrent Severe Thrombocytopenia During Continuous Venovenous Hemodialysis With Concurrent Coagulopathy.</a>
+                </div>
+                <div class="card-byline">Nishimura H, Chugh SS</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Hemodialysis international. International Symposium on Home Hemodialysis</span>
+                  
+                  <span class="badge-if">IF 1.8</span>
+                  
+                  <span class="badge-evidence">病例报告</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒性休克合并AKI患者CVVHD期间血小板由56降至22×10⁹/L，停用后回升&gt;200，复用后再次降至22，系统性消耗使因果归因难以确定
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43228564/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>病例报告：61岁女性，肝硬化、脓毒性休克、呼吸衰竭与急性肾损伤，转院前即有血小板减少，行连续静脉-静脉血液透析（CVVHD）。首次疗程中血小板48小时内由56×10⁹/L降至22×10⁹/L，至住院第13天维持18-31×10⁹/L；停用CVVHD后（含间歇血透与单纯超滤）回升至&gt;200×10⁹/L；第23天恢复CVVHD后，第22天204×10⁹/L至第25天再降至22×10⁹/L。再启动前凝血已恶化：纤维蛋白原由第21天177 mg/dL降至第23天84 mg/dL，凝血时间延长、升压药需求增加。回路未用肝素或枸橼酸抗凝，肝素诱导血小板减少血清素释放试验阴性。作者指出时间顺序提示回路可能参与，但系统性消耗与危重症进展使因果关系无法确定。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
