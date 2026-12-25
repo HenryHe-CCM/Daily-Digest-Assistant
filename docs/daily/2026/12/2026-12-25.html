@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月25日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月25日 · 星期五</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-23 至 2026-12-25 检索（关键词限定标题/摘要字段），命中 43 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-24</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43240375/" target="_blank">SARS-CoV-2 community-acquired pneumonia and hospital outcomes: A multicenter study.</a>
+                </div>
+                <div class="card-byline">Morales-Suarez-Varela M, Toledo D, Prados C, Forcadell-Díez L, Navarro G</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Public health</span>
+                  
+                  <span class="badge-if">IF 4.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  住院成人社区获得性肺炎中，SARS-CoV-2肺炎与重症复合结局独立相关（aOR 2.18），ICU入住和机械通气更频繁，但院内死亡率无显著差异。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43240375/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>西班牙16家医院多中心观察研究（2020年9月至2024年6月）纳入794例18-64岁住院CAP成人，169例（21.3%）为SARS-CoV-2肺炎，625例为非SARS-CoV-2肺炎。重症复合结局（ICU入住、有创机械通气、院内死亡）发生率分别为21.3%和10.6%，SARS-CoV-2肺炎校正OR 2.18（95%CI 1.33-3.56，p=0.002）。ICU入住OR 2.46（95%CI 1.55-3.91，p&lt;0.001），有创机械通气OR 2.54（95%CI 1.37-4.72，p=0.003），院内死亡OR 2.14（95%CI 0.62-7.40，p=0.229）无显著差异。结论为SARS-CoV-2肺炎与重症结局独立相关；局限为观察性设计、仅限18-64岁人群。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-24</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43240459/" target="_blank">Characteristics and outcomes of patients admitted to intensive care units in Papua New Guinea: A retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Macey A, O&#39;Reilly G, Bucknall T, Nagivalena D, Kamblijambi N</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Australian critical care : official journal of the Confederation of Australian Critical Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  巴布亚新几内亚四家ICU收治的145例患者总死亡率30%（各中心21%-55%），机械通气占77%，入院低血压、高热和严重低氧与死亡风险升高相关。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43240459/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性多中心队列研究覆盖巴布亚新几内亚4家ICU（2023年8-10月），纳入145例患者，中位年龄31岁（IQR 17-51），63%为男性。主要入院诊断为蛇咬伤（17%）、创伤（16%）、神经系统疾病（14%）和感染性疾病（14%）；77%需要机械通气。总死亡率30%，各中心介于21%至55%。单变量回归显示入院病情严重度和生理异常——尤其低血压、高热、严重低氧血症——与死亡几率升高相关；创伤和中毒与ICU住院延长四倍几率相关。结论提供该国首个多中心ICU基线数据；局限为回顾性设计、无正式严重度评分、样本量小。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-24</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43240461/" target="_blank">A comparison of text- and image-based behavioural pain assessment scales in intubated intensive care unit patients: A repeated observational study.</a>
+                </div>
+                <div class="card-byline">Albulaytih B, Ballard E, Alrasheadi B, McCarthy AL, Lee N</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Australian critical care : official journal of the Confederation of Australian Critical Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  机械通气ICU患者中，图像版疼痛评估工具BPAT与文本版BPS心理测量学表现相近，总体评分者间Kappa 0.827，但疼痛操作期间一致性下降至0.427。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43240461/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>在沙特阿拉伯一家大型医疗机构ICU开展观察性研究，纳入43例无意识成人插管患者；两名护士使用图像版Behavior Pain Assessment Tool（BPAT），一名研究者同时使用文本版Behavioral Pain Scale（BPS），在静息、疼痛操作中和操作后各评估一次，共258次BPAT评估。BPAT总体评分者间信度Kappa 0.827（95%CI 0.695-0.960），但疼痛操作期间降至0.427；区分效度良好（操作中与操作后均差4.0，95%CI 3.0-5.0），Cronbach α 0.691；相对BPS敏感性96%（95%CI 77-99）、特异性78%（95%CI 51-92）。结论为两工具表现相近；局限为单中心、样本量小，操作前后未见疼痛限制了观察变异性。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-24</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43240308/" target="_blank">Lung-Protective Ventilation in Traumatic Brain Injury: A Systematic Review.</a>
+                </div>
+                <div class="card-byline">Shaikh SRA, Linton SC, Bokhari Keck MG, Srinivasan SS, Bokhari F</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">The Journal of surgical research</span>
+                  
+                  <span class="badge-if">IF 1.9</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  颅脑创伤患者中，小潮气量肺保护性通气未确立生存获益，死亡率证据矛盾，仅有限随机数据提示肺部并发症减少（RR 0.68）。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43240308/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>系统综述纳入5项研究共1239例颅脑创伤患者（2项RCT、2项观察性研究、1项固定序列生理研究），比较小潮气量/肺保护性通气与常规或高潮气量通气。死亡率估计不一致：PROLABI显示保护性策略28天死亡风险比2.57（95%CI 0.89-7.45，无统计学意义），ENIO显示潮气量≤8 mL/kg预测体重时ICU死亡校正HR 0.51（95%CI 0.23-1.13）。Jiang等研究中8 mL/kg联合PEEP 5 cmH2O较10 mL/kg降低术后肺部并发症（RR 0.68，95%CI 0.47-0.98），但随机后失访导致高偏倚风险。短期生理数据在监测二氧化碳时未见一致脑损伤信号。结论为现有证据不足以确立生存获益；局限为研究少、异质性大、偏倚风险高。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-23</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43239944/" target="_blank">Size-dependent diagnostic performance of portable chest radiography and lung ultrasound for pulmonary consolidation in critically ill patients: A computed tomography-referenced study.</a>
+                </div>
+                <div class="card-byline">Gandham AK, Priyanka KJS, Palakodety V, Ramakrishnan GDA</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Lung India : official organ of Indian Chest Society</span>
+                  
+                  <span class="badge-if">IF 1.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU危重患者中，床旁肺超声对肺实变的敏感性92.9%高于床旁胸片75.8%，且对小于1cm的小病灶仍保持83.7%的检出率。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43239944/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性观察研究纳入218例连续ICU患者（436个半胸），在24小时内完成床旁胸片、肺超声和胸部CT，以CT为参考标准。按病灶大小分层，胸片敏感性从小于1cm的51.2%升至大于2cm的88.5%，而肺超声分别为83.7%、94.1%和96.6%。总体肺超声敏感性92.9%对75.8%、特异性95.0%对89.1%，假阴性更少（P&lt;0.001）、假阳性更少（P=0.003）。结论支持将肺超声整合进危重患者床旁诊断路径；局限为单中心回顾性设计、以半胸为单位分析。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-23</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43239948/" target="_blank">Non-invasive ventilation in post-tuberculosis lung disease with acute hypercapnic respiratory failure: Outcomes and predictors - A prospective observational study.</a>
+                </div>
+                <div class="card-byline">Abbas AP, Mohan A, Sheela C, Bairy S, Jacob E</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Lung India : official organ of Indian Chest Society</span>
+                  
+                  <span class="badge-if">IF 1.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  肺结核后肺病合并急性高碳酸性呼吸衰竭患者接受无创通气成功率达85%，24小时PaCO2是预测失败最强指标（AUC 0.992）。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43239948/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性观察研究在印度三级中心纳入60例肺结核后肺病合并急性高碳酸性呼吸衰竭成人（PaCO2&gt;45 mmHg，pH 7.25-7.35），均接受无创双水平正压通气，于入院、4小时和24小时记录临床与血气参数。51例（85%）治疗成功；呼吸频率和PaCO2在两组均随时间下降。24小时PaCO2预测失败最强（AUC 0.992，敏感性100%，特异性94.12%），优于4小时（AUC 0.943）和入院时（AUC 0.895）。抗结核治疗状态、既往机械通气、呼吸频率、血钾和通气压力需求亦与结局相关。结论支持基于生理的动态监测；局限为单中心、样本量小。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-24</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43240464/" target="_blank">From patient to person: Developing a patient-driven research agenda after critical illness.</a>
+                </div>
+                <div class="card-byline">van Mol MMC, Vloet LCM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Australian critical care : official journal of the Confederation of Australian Critical Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU幸存者与家属参与的患者驱动研究议程确立三大优先主题：PICS与PICS-F的识别、家庭支持、结构化心理社会随访。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43240464/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>该文描述一项采用James Lind Alliance优先级设定方法学的患者驱动研究议程倡议，与荷兰家庭与患者中心重症监护基金会及患者组织IC Connect合作，通过线上和线下共同设计活动，纳入ICU幸存者、家属、医护人员和研究者。以幸存者和家属的患者旅程叙事为基础识别知识空白，利益相关者讨论强调及时个体化支持、心理社会康复和全程家庭参与的重要性。最终研究议程包含三大主题：PICS与PICS-F的识别、家庭支持、结构化心理社会随访；优先事项包括可靠的PICS筛查、PICS-F流行病学以及数字化和跨学科心理社会随访模式评估。摘要未报告效应量；局限为参与式定性过程，代表性有限。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-24</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43240825/" target="_blank">Adjunctive Clindamycin With Ceftriaxone in Older Adults With Community-Acquired Pneumonia and Sepsis: A Nationwide Cohort Study.</a>
+                </div>
+                <div class="card-byline">Oami T, Yokoyama T, Shimazui T, Imaeda T, Takahashi N</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Chest</span>
+                  
+                  <span class="badge-if">IF 0.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  老年社区获得性肺炎合并脓毒症患者中，头孢曲松加用克林霉素与院内死亡率升高相关（22.5%对18.7%，OR 1.26），指南不应无指征地联用。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43240825/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>日本全国行政数据库回顾性队列（2010-2020年）纳入156,945例65岁以上CAP合并脓毒症成人，151,796例用头孢曲松，5,149例联用克林霉素，采用倾向评分重叠加权。联合组院内死亡率更高（22.5%对18.7%，OR 1.26，95%CI 1.18-1.35；亚分布HR 1.24，95%CI 1.17-1.32），28天无抗生素天数更少、住院更长、费用更高，医院获得性艰难梭菌感染无差异。8项敏感性分析一致（OR 1.25-1.63），非误吸性肺炎中关联更强（OR 1.60）。结论反对无指征联用克林霉素；局限为观察性行政数据、可能存在残余混杂。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
