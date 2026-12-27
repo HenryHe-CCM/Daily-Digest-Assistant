@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月27日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月27日 · 星期日</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-25 至 2026-12-27 检索（关键词限定标题/摘要字段），命中 42 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">prone positioning</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43243304/" target="_blank">Guideline concordance of large language models in critical care: a multirater evaluation of retrieval-augmented generation versus standard generative artificial intelligence.</a>
+                </div>
+                <div class="card-byline">Derector E, Metheny J, Watanabe H, Patel AK, Ben-Jacob T</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">BMJ open</span>
+                  
+                  <span class="badge-if">IF 3.8</span>
+                  
+                  <span class="badge-evidence">对照研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  危重症决策中检索增强生成模型的指南符合率更高（OpenEvidence 95.0%），引用幻觉仅限于非RAG模型，但困难场景下性能随时间不稳定。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43243304/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>横断面评估，构建80个基于指南（ATS、ESICM、ELSO、SCCM脓毒症指南等）与标志性试验（ARDSNet、FACTT、俯卧位试验）的小案例，涉及ARDS肺保护通气（16）、ARDS方案与辅助治疗（41）、VV-ECMO（17）、营养（6），每个模型3次零样本查询共960次评估，由盲法双评估者按量表评分。指南符合率：OpenEvidence 95.0%（95% CI 93.3%-96.6%）高于Perplexity 88.1%、ChatGPT 81.9%、Gemini 72.5%（p&lt;0.01）；ARDS通气领域OpenEvidence 89.5% vs Gemini 63.7%。引用缺失/幻觉占错误的23%，几乎全部见于非RAG模型；评估者间ICC=0.70。2个月后最差案例符合率提高至65.7-76.6%（p&lt;0.01），但OpenEvidence下降22.0分（p=0.32），Gemini提高12.1分（p&lt;0.01）。结论：RAG模型指南符合率更优且几乎消除引用编造，但困难场景性能不稳定限制部署。局限：无真实患者结局，仅模拟案例评估。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242904/" target="_blank">Association between right ventricular function and delirium in critically ill patients: a retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Zhang Y, Zhang L, Cao S, Zhu L, Cheng Y</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Heart &amp; lung : the journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU患者右心室功能障碍与谵妄风险升高相关（OR 1.37），且随严重度递增（P趋势=0.001），LVEF仅呈弱线性关联。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242904/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列，基于MIMIC-IV与MIMIC-IV-ECHO数据库，纳入首次入ICU、有有效谵妄评估且入ICU前后（-24h至+72h）有经胸超声的成人。共5931例，2138例（36.0%）发生ICU谵妄（CAM-ICU阳性）。多因素校正模型中，右心室功能障碍（RVD）与谵妄风险升高相关（OR 1.37，95% CI 1.13-1.66，P=0.002），RVD严重度与谵妄风险呈递增趋势（P for trend=0.001）；LVEF呈弱线性及非线性关联（P for nonlinear=0.038）；LVOT-VTI与肺动脉高压严重度校正后无显著关联。敏感性分析结果稳健。结论：RVD与ICU谵妄的关联较LVEF更强更一致，床旁右心功能评估可为谵妄风险分层提供补充信息。局限：单数据库回顾性设计，超声时间窗有限，不能推断因果。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43243209/" target="_blank">Antimicrobial resistance patterns and associated mortality in nosocomial pneumonia: a multicentre cohort study from Moroccan intensive care units.</a>
+                </div>
+                <div class="card-byline">Aissaoui Y, Hachimi A, Boudlal R, Bouchama A, Dendane T</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Journal of global antimicrobial resistance</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  摩洛哥ICU院内肺炎中48.3%由MDR/XDR病原体引起，MDR感染与ICU死亡风险升高相关（aOR 3.06）。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43243209/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性多中心观察研究的post hoc分析，覆盖摩洛哥12个学术ICU，纳入147例成人VAP（122例）或通气相关HAP（25例），中位年龄46岁，中位SOFA 5分，35%合并脓毒性休克。微生物学诊断基于定量培养与药敏试验。48.3%患者由至少一种MDR/XDR病原体致病，以碳青霉烯耐药鲍曼不动杆菌和肠杆菌目为主。混合效应logistic回归校正后，MDR/XDR感染与ICU死亡率升高相关（aOR 3.06，95% CI 1.17-8.00，p=0.022）。结论：该地区院内肺炎耐药负担高，MDR感染与ICU死亡增加相关，强调感染预防与抗菌药物管理的重要性。局限：样本量小（147例）、单一国家多中心、事后分析设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43243024/" target="_blank">SOFA-2 reclassification in ICU patients with acute kidney injury: clinical validity and prognostic impact.</a>
+                </div>
+                <div class="card-byline">Meng X, Sun M, Meng D, Xiang C</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU合并AKI患者中SOFA-2使36.1%和20.8%患者重新分类（多为上调），ICU死亡率AUC仅提高约0.015-0.017，上调级别者死亡OR 1.94和1.42。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43243024/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列，基于MIMIC-IV（37,472例）与eICU（47,761例）中入ICU 48小时内发生AKI的成人，比较SOFA-2与SOFA-1的严重度重分类、死亡率判别及重分类后的死亡关联。MIMIC-IV与eICU分别有36.1%和20.8%患者被重分类，上调者占30.2%和14.2%；ICU死亡率ΔAUC分别为0.0170（95% CI 0.0102-0.0238）和0.0151（0.0105-0.0197）；严重度类别NRI分别为0.0384和0.0577。校正SOFA-1评分及基线协变量后，级别上调者ICU死亡OR分别为1.94（95% CI 1.74-2.17）和1.42（1.27-1.58）。神经系统与肾脏分项贡献最大。结论：SOFA-2以向上重分类为主，判别力提升有限，增量价值随队列、AKI分期和RRT状态而异。局限：回顾性数据库设计，院内死亡率判别增益更小，eICU中3期AKI及RRT亚组判别力下降。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-25</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43241964/" target="_blank">Comparison of bedside screening and organ dysfunction scores in children with community acquired sepsis.</a>
+                </div>
+                <div class="card-byline">Long E, Hearps S, Shaw L, Borland ML, George S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Archives of disease in childhood</span>
+                  
+                  <span class="badge-if">IF 2.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  儿童疑似脓毒症中器官功能障碍评分预测院内死亡判别力更好（Phoenix AUROC 0.73、pSOFA 0.75），床旁筛查评分识别人群更广但事件率更低。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43241964/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>观察性研究，使用澳新11个急诊科2021-2023年SENTINEL多中心数据，纳入6232例0-&lt;18岁疑似脓毒症住院儿童，比较各风险分层评分预测院内死亡的AUROC、敏感度与阳性预测值。死亡率从符合SIRS标准者的1.3%到符合Phoenix标准（初始值）者的12.2%不等；器官功能障碍评分识别的人群更小但ICU入住、器官支持和死亡比例更高，判别力更优（pSOFA AUROC 0.75，Phoenix初始值AUROC 0.73）。无单一工具能同时优化所有预测特性，敏感度、PPV与死亡预测间存在权衡。结论：器官功能障碍标准适用于死亡预测，床旁筛查工具用于早期识别，二者互补。局限：观察性设计，未报告各评分的具体敏感度与PPV数值，人群为儿科急诊疑似脓毒症。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242446/" target="_blank">Pump-controlled retrograde trial-off versus conventional trial-off during venoarterial extracorporeal membrane oxygenation weaning: A single-center retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Wang T, Cai W, Lu A, Pan C, Zhao M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Perfusion</span>
+                  
+                  <span class="badge-if">IF 1.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  VA-ECMO撤机试验中泵控逆行试验（PCRTO）与传统减流试验成功率相当（95.5% vs 95.3%），未改善生存。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242446/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，纳入2019年8月至2022年11月符合正式VA-ECMO撤机试验标准的成人130例，按年代策略分为传统减流试验组64例与PCRTO组66例，最常见适应证为急性心肌梗死相关心源性休克，两组ECMO前SOFA评分与支持时长相近。主要终点24小时内无再上机生存的撤机成功率为61/64（95.3%）vs 63/66（95.5%）（p=0.548）；院内生存82.8% vs 77.3%（p=0.430），30天、90天、180天生存无显著差异。1例PCRTO患者发生ECMO动脉导管血栓导致试验被迫终止并拔管。结论：在已符合撤机前标准的患者中PCRTO未见优势，右心室储备不确定者的作用需前瞻研究。局限：单中心、回顾性、年代分组可能引入时间混杂。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242537/" target="_blank">Effect of Adjunctive Acetylcholinesterase Inhibitor Therapy on Mortality in Sepsis and Septic Shock: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.</a>
+                </div>
+                <div class="card-byline">Hirao Y, Tsujimoto Y, Matsuda B, Kondo S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Journal of intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 3.2</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  辅助胆碱酯酶抑制剂可使脓毒症28-30天死亡率降低40%（RR 0.60），SOFA与ICU住院时间也下降，但证据确定性低。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242537/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>系统评价与Meta分析，纳入4项RCT共335例成人脓毒症或脓毒性休克（含重症COVID-19）患者，比较辅助胆碱酯酶抑制剂与标准治疗。28-30天死亡率RR 0.60（95% CI 0.43-0.84，I2=0%，低确定性）；随访SOFA评分MD -3.05（95% CI -4.19至-1.92），ICU住院时间MD -11.18天（95% CI -16.40至-5.95）；降钙素原第5天结果极不确定。作者结论为可能降低死亡率并改善器官功能障碍，但因安全性数据无法定量合并、样本量小，尚不支持常规临床使用。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-25</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43241751/" target="_blank">High dose protein supplementation is associated with increased mortality in critically ill patients: A meta-analysis of randomized trials.</a>
+                </div>
+                <div class="card-byline">Catena D, Marzaroli M, Corbo F, Alfaroli L, Belhassen L</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  高剂量蛋白补充使危重患者死亡率升高（29.4% vs 27.5%，RR 1.07），应极为谨慎使用。
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43241751/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>Meta分析纳入4项RCT共6133例成人危重患者（高剂量蛋白组3040例 vs 对照组3093例），比较高剂量蛋白补充与常规治疗。最长随访死亡率高剂量组895/3040（29.4%）vs 851/3093（27.5%），RR 1.07（95% CI 1.04-1.10，I2=0%，p=0.007）；排除唯一单中心RCT后的敏感性分析结果一致（RR 1.07，95% CI 1.02-1.12）；仅纳入&gt;200例患者的RCT时方向不变。作者结论为高剂量蛋白与死亡率升高相关，应极为谨慎。局限：仅纳入样本量≥500的RCT，可能存在选择偏倚，各试验蛋白剂量与时机异质性未在摘要中详述。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
