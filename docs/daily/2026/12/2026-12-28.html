@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月28日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月28日 · 星期一</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-26 至 2026-12-28 检索（关键词限定标题/摘要字段），命中 45 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242904/" target="_blank">Association between right ventricular function and delirium in critically ill patients: a retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Zhang Y, Zhang L, Cao S, Zhu L, Cheng Y</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Heart &amp; lung : the journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU患者右心室功能障碍与谵妄独立相关（OR 1.37，95%CI 1.13-1.66），且呈严重度递增趋势
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242904/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>基于MIMIC-IV与MIMIC-IV-ECHO数据库的回顾性队列，纳入5,931例首次入ICU、有有效谵妄评估且入ICU前后24小时至72小时内完成经胸超声心动图的成人患者。以CAM-ICU阳性定义ICU谵妄，共2,138例（36.0%）发生。多因素校正模型中右心室功能障碍与谵妄风险增加相关（OR 1.37，95%CI 1.13-1.66，P=0.002），严重度呈递增趋势（P for trend=0.001）；LVEF仅呈弱线性及非线性关联（P for nonlinear=0.038），LVOT-VTI与肺动脉高压严重度校正后无显著关联。结论提示床旁右心功能评估或可补充谵妄风险分层；局限为回顾性设计、单数据库来源。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-22</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242687/" target="_blank">Characteristics and Frequencies of End-Organ Injury in Maternal Sepsis.</a>
+                </div>
+                <div class="card-byline">Main EK, Fuller M, Allen T, Azar KMJ, Banayan JM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Obstetrics and gynecology</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  2,949例产科脓毒症中仅43.1%符合Sepsis-3器官损伤标准，心血管系统受累最多（27.1%）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242687/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列研究，采集美国12个州71家医院2016-2021年妊娠期及产后6周内ICD-10编码为脓毒症的产科患者电子病历数据。2,949例中仅1,271例（43.1%）符合Sepsis-3器官损伤标准，另770例（26.1%）仅有乳酸&gt;2 mmol/L。有非乳酸临床或ICD-10器官损伤标准者ICU入住率13.7%，显著高于仅乳酸升高者（770例中不足5例，P&lt;.001），住院时间亦更长（P&lt;.001）。器官损伤以心血管系统占比最高（27.1%），其次肾脏（15.6%）和血液系统（11.4%）；989例（33.5%）存在孕期异常但未达CMS或SOFA阈值的化验。结论提示脓毒症编码与标准教育需求，孕期实验室标准或需修订；局限为编码依赖、回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43243209/" target="_blank">Antimicrobial resistance patterns and associated mortality in nosocomial pneumonia: a multicentre cohort study from Moroccan intensive care units.</a>
+                </div>
+                <div class="card-byline">Aissaoui Y, Hachimi A, Boudlal R, Bouchama A, Dendane T</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Journal of global antimicrobial resistance</span>
+                  
+                  <span class="badge-if">IF 2.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  摩洛哥ICU医院获得性肺炎MDR/XDR感染占48.3%，与ICU死亡升高独立相关（aOR 3.06）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43243209/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性多中心观察性研究的post hoc分析，覆盖摩洛哥12家学术型ICU，纳入147例成人呼吸机相关肺炎（122例）与通气相关医院获得性肺炎（25例）。中位年龄46岁（IQR 30-64），中位SOFA 5（IQR 3-8），35%合并脓毒性休克。48.3%由至少一种MDR/XDR病原体所致，以耐碳青霉烯鲍曼不动杆菌和肠杆菌目为主。混合效应logistic回归校正后，MDR/XDR感染与ICU死亡升高相关（aOR 3.06，95%CI 1.17-8.00，p=0.022）。结论强调资源有限环境中感染预防与抗菌药物管理的重要性；局限为post hoc分析、样本量较小、单区域数据。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43243024/" target="_blank">SOFA-2 reclassification in ICU patients with acute kidney injury: clinical validity and prognostic impact.</a>
+                </div>
+                <div class="card-byline">Meng X, Sun M, Meng D, Xiang C</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Journal of critical care</span>
+                  
+                  <span class="badge-if">IF 2.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU合并AKI患者中SOFA-2使36.1%和20.8%的病例上调，ICU死亡率AUC仅提升0.0170和0.0151
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43243024/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列分析MIMIC-IV（37,472例）与eICU（47,761例）ICU入科48小时内发生AKI的成人患者，比较SOFA-2与SOFA-1的严重度重分类与死亡判别能力。SOFA-2分别重分类36.1%和20.8%，其中上调30.2%和14.2%；ICU死亡率ΔAUC为0.0170（95%CI 0.0102-0.0238）和0.0151（0.0105-0.0197），严重度分级NRI为0.0384和0.0577。升级与未变等级相比，ICU死亡校正OR为1.94（1.74-2.17）和1.42（1.27-1.58）。结论示SOFA-2以向上重分类为主、判别提升有限，且增量价值随队列、AKI分期和RRT状态而异。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242446/" target="_blank">Pump-controlled retrograde trial-off versus conventional trial-off during venoarterial extracorporeal membrane oxygenation weaning: A single-center retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Wang T, Cai W, Lu A, Pan C, Zhao M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Perfusion</span>
+                  
+                  <span class="badge-if">IF 1.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  VA-ECMO撤机中泵控逆行试停与传统减流试停成功率相当（95.3% vs 95.5%），生存无差异
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242446/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，纳入2019年8月至2022年11月符合正式VA-ECMO试停标准的成人患者130例，按时代策略分为传统减流试停64例与泵控逆行试停（PCRTO）66例，最常见适应证为急性心肌梗死相关心源性休克。两组ECMO前SOFA评分与支持时长相近。主要终点成功撤机（拔管后24小时内未重启ECMO且存活）分别为61例（95.3%）与63例（95.5%，p=0.548）；院内生存82.8% vs 77.3%（p=0.430），30/90/180天生存无显著差异。1例PCRTO患者试停中出现ECMO动脉导管血栓导致被迫终止。结论示在已满足撤机前标准的患者中PCRTO未带来额外获益；局限为单中心、回顾性、按时代分组。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43243545/" target="_blank">Nutritional challenges in patients with post-intensive care delirium: A narrative review.</a>
+                </div>
+                <div class="card-byline">Mahmud M, Landsgesell JI, Stollings JL</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Nutrition in clinical practice : official publication of the American Society for Parenteral and Enteral Nutrition</span>
+                  
+                  <span class="badge-if">IF 3.5</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  尚无研究直接评估ICU后谵妄对营养的影响，二者共享基线认知障碍、长时间插管等多项危险因素
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43243545/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>叙述性综述，聚焦ICU后谵妄（post-intensive care delirium）患者的营养挑战。文章指出ICU谵妄与死亡、长期认知障碍、焦虑、抑郁及创伤后应激障碍相关，而ICU后营养不良与谵妄共享基线认知障碍、ICU长时间插管、ICU获得性衰弱和基线营养不良等危险因素。作者明确说明迄今无研究直接评估ICU后谵妄对ICU后营养的影响。潜在机制包括抗谵妄药物过度使用、ICU获得性吞咽困难、胃动力障碍、食欲失调、口渴、胃肠道菌群失调及心理障碍。建议措施包括频繁吞咽评估、躯体与认知治疗及个体化营养方案。局限为叙述性综述，未报告效应量。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242537/" target="_blank">Effect of Adjunctive Acetylcholinesterase Inhibitor Therapy on Mortality in Sepsis and Septic Shock: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.</a>
+                </div>
+                <div class="card-byline">Hirao Y, Tsujimoto Y, Matsuda B, Kondo S</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Journal of intensive care medicine</span>
+                  
+                  <span class="badge-if">IF 3.2</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症/脓毒性休克加用乙酰胆碱酯酶抑制剂，28-30天死亡率RR 0.60（95%CI 0.43-0.84），证据确定性低
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242537/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>研究设计为系统评价与Meta分析，纳入4项RCT共335例成人脓毒症或脓毒性休克（含重症COVID-19）患者，比较辅助乙酰胆碱酯酶抑制剂与标准治疗。主要结局28-30天死亡率RR 0.60（95%CI 0.43-0.84，I²=0%，低确定性）；次要结局SOFA评分MD -3.05（95%CI -4.19至-1.92），ICU住院时间MD -11.18天（95%CI -16.40至-5.95）。结论认为可能降低死亡率并改善器官功能障碍，但研究数量少、样本量小、不良事件无法定量合并、安全性证据不确定，尚不足以支持常规临床使用。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">delirium</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-26</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43242807/" target="_blank">Clinical translation and implementation of artificial intelligence-based decision support in adult intensive care units: A scoping review of workflow integration, clinician response, and patient outcomes.</a>
+                </div>
+                <div class="card-byline">Tumanggor RD, Hikmat R, Sukardin S, Mailani F, Novera M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Australian critical care : official journal of the Confederation of Australian Critical Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.8</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  成人ICU的AI决策支持仅8项倡议、10篇文献，部分流程指标改善但死亡率等患者结局证据仍有限
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43242807/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>范围综述，检索PubMed、Scopus、Web of Science、Embase、CINAHL至2026年6月30日，纳入评价成人ICU中AI临床决策支持系统实施、可用性、临床互动、诊疗流程或临床结局的原始研究。最终纳入10篇文献、代表8项AI决策支持倡议，应用涵盖脓毒症预测、个体化抗生素给药、谵妄管理、拔管、机械通气优化、CRRT撤机和ICU出院。支持采纳的因素包括工作流整合、数据及时可得、可解释性、角色适配界面、培训与保留临床自主权。部分流程结局改善（如抗生素靶浓度达标、护士对谵妄干预的依从性），但临床医生对警报的反应不一致，死亡率、住院时间等患者中心结局改善证据仍有限。结论示临床转化仍处早期且不均衡；未注册。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
