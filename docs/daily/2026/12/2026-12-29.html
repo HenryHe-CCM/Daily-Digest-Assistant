@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月29日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月29日 · 星期二</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-27 至 2026-12-29 检索（关键词限定标题/摘要字段），命中 45 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-28</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43250020/" target="_blank">Causal effect of prolonged continuous renal replacement therapy on mortality of patients in the ICU: A retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Li T, Yang R, Shi T, Ma J, Zhao H</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">PLOS digital health</span>
+                  
+                  <span class="badge-if">IF 13.6</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU接受CRRT患者中，延长CRRT对死亡率的影响方向不定，全部90个bootstrap置信区间均含零
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43250020/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列，基于大型真实世界ICU数据库，以尿量阈值定义的常规停药标准为参照，用校准欠采样双机器学习（CU-DML）估计延长CRRT对ICU死亡率的平均处理效应，并以E值和稳健值做敏感性分析、X-learner探索条件平均处理效应。结果：在不同尿量阈值、死亡时间窗和估计器设定下，ATE点估计方向与幅度不一，所有90个bootstrap置信区间均包含零。亚组分析（无利尿剂尿量500 mL/d、利尿剂尿量2000 mL/d阈值下按尿量、升压药、MAP、氧合、累计液体平衡分层）为探索性、假设生成性质。结论：现有数据无法判断延长CRRT增加还是降低死亡率，需独立验证后才能指导停药决策。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-28</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43245330/" target="_blank">EvoAgent-CDT: An Evolutionary Multi-Agent Clinical Digital Twin for Evidence-Verified Sepsis Early Warning.</a>
+                </div>
+                <div class="card-byline">Xue X, Kumari S, Almogren A, Zhang T</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">IEEE journal of biomedical and health informatics</span>
+                  
+                  <span class="badge-if">IF 9.1</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  EvoAgent-CDT在多中心ICU数据上脓毒症早期预警的区分度、校准与早期预警效用均优于临床评分及现有模型
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43245330/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>方法学研究，基于MIMIC-IV与eICU数据库的纵向ICU电子病历（人口学、生命体征、检验、干预、缺失模式和时间间隔）构建患者级临床数字孪生，通过进化式神经架构搜索在区分度、校准、早期预警效用（EWU）和计算成本目标下自动发现疾病进展模型，再由多智能体推理层将输出转化为可审计的预警报告（状态总结、风险轨迹解读、证据检索、解释生成、不合规声明识别）。结果：与临床评分、表格模型、深度EHR模型、时序基线及架构搜索基线相比，EvoAgent-CDT在区分度、校准、外部泛化和EWU方面均更优。局限：摘要未报告具体AUROC数值与置信区间，属于模型开发研究，需前瞻性验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-28</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43245151/" target="_blank">Clinical outcomes of high-dose daptomycin therapy in patients with renal impairment: A retrospective cohort study.</a>
+                </div>
+                <div class="card-byline">Hsueh YW, Lin CJ, Wu CJ, Pan CF, Chuang SM</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Medicine</span>
+                  
+                  <span class="badge-if">IF 3.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  肾功能不全者高剂量达托霉素使30天死亡风险降低（HR 0.254），脓毒性休克则使死亡风险升高（HR 2.538）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43245151/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>台湾回顾性观察队列，纳入因严重革兰阳性菌感染接受达托霉素治疗的肾功能不全住院成人。Kaplan-Meier与Cox回归显示，高剂量（≥9 mg/kg）组30天死亡概率低于低剂量组（log-rank P=0.02），校正后HR 0.254（95%CI 0.074–0.876，P=0.030）。VRE菌血症为院内死亡独立预测因子（OR 5.316，95%CI 1.376–20.534，P=0.015）；脓毒性休克与30天死亡升高相关（HR 2.538，95%CI 1.010–6.377，P=0.048）；AKI呈升高趋势但未达统计学意义（HR 2.361，95%CI 0.769–7.248，P=0.133）。局限：单中心回顾性设计，存在选择偏倚可能。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">critical illness</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-28</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43244919/" target="_blank">Children With Immigrant Background in Denmark Have Higher Rates of Intensive Care and Mortality From Severe Infection: A National Cohort Study.</a>
+                </div>
+                <div class="card-byline">Jensen A, Hauerslev M, Kruse A, Stensballe LG</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Acta paediatrica (Oslo, Norway : 1992)</span>
+                  
+                  <span class="badge-if">IF 2.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  丹麦移民儿童严重感染住院率较低（aHR 0.93），但住院后ICU入住率近2倍、30天死亡近3倍
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43244919/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>全国队列，纳入丹麦0–17岁儿童2,152,710例，比较丹麦裔、移民及移民后代。主要终点为出生或移民至首次因严重感染住院（≥24小时）的时间；次要终点为住院至入住ICU的时间及30天死亡率。移民儿童严重感染住院率较低（aHR 0.93，95%CI 0.90–0.96），移民后代较高（aHR 1.08，95%CI 1.07–1.09）。住院后移民儿童ICU入住率近2倍（aHR 1.90，95%CI 1.57–2.30），30天死亡率约3倍（aHR 3.07，95%CI 1.71–5.53）；移民后代死亡亦升高（aHR 1.79，95%CI 1.32–2.43）。来自非洲和东地中海地区儿童差异更明显。作者认为差异提示管理次优而非疾病负担更低，且不能由社会经济因素解释。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-28</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43250086/" target="_blank">Quality improvement interventions to improve blood culture service for sepsis management in low- and middle-income countries: A scoping review.</a>
+                </div>
+                <div class="card-byline">Mwaturura T, Hettle D, Gray K, Cross JH, Shamu T</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">PLOS global public health</span>
+                  
+                  <span class="badge-if">IF 4.5</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  中低收入国家18项血培养质量改进研究中，前分析干预降低污染率、RDT缩短周转时间但未改善临床结局
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43250086/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>范围综述，按JBI指南检索6个数据库（2000年至2025年12月），纳入13个中低收入国家的18项研究，按血培养诊断路径的前分析（n=7）、分析（n=4）、分析与后分析结合（n=6）及全阶段（n=1）分类，用ICROMS工具评估质量。前分析干预（标准化流程、专职采血员）降低污染率（p&lt;0.001至p≤0.05）；快速诊断试验缩短周转时间但未改善临床结局（p=0.12至p=0.94）；RDT与抗菌药物管理或改进沟通结合可缩短至靶向抗菌治疗时间（p&lt;0.0001至p=0.03）；多阶段干预改善服务利用率与诊断流程，但对住院时间和死亡率影响有限。结论：需将诊断改进与抗菌药物管理及结果沟通结合，并在高负担地区开展高质量研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-28</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43244883/" target="_blank">Nadroparin anticoagulation during paediatric venovenous extracorporeal membrane oxygenation: A single-centre experience.</a>
+                </div>
+                <div class="card-byline">Jonas J, Micica S, Hubalek O, Vajter J, Poruban R</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Perfusion</span>
+                  
+                  <span class="badge-if">IF 1.5</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  儿童V-V ECMO持续静脉那屈肝素抗凝，90.1%测量达到预定义抗Xa目标，无致命出血或栓塞事件
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43244883/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性分析，新设儿童ECMO项目前2年内接受至少48小时那屈肝素作为主要抗凝剂的1月龄至18岁V-V ECMO患者11例，抗凝以抗Xa活性联合常规凝血及黏弹性检测监测。结果：90.1%的测量达到预定义抗Xa目标，凝血参数大体正常，出血与血栓并发症发生率低，以轻微或无出血为主，ECMO期间无致命性出血或栓塞事件；1例因血栓需紧急更换回路；未检出肝素诱导的血小板减少症。结论：抗Xa导向监测下的连续静脉那屈肝素在儿童V-V ECMO中主要并发症发生率低，或可成为选定患者的替代抗凝策略。局限：单中心、样本量小（11例）、回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-11-24</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43249161/" target="_blank">Competing-Risk Prediction of End-Stage Kidney Disease Among Intensive Care Unit Survivors of AKI.</a>
+                </div>
+                <div class="card-byline">Ekrikpo UE, Acharya D, Babroudi S, Ghazi L, Takeuchi T</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Kidney international reports</span>
+                  
+                  <span class="badge-if">IF 1.2</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU AKI存活者2年ESKD累计风险1.1%、竞争死亡8.5%，Fine-Gray模型AUC 0.82–0.89且DCA显示净获益
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43249161/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13914951?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列，纳入2012–2022年三级医疗系统34,209例AKI后存活出院的成人ICU患者，链接USRDS判定ESKD，死亡为竞争事件。2年内362例（1.1%）发生ESKD，2908例（8.5%）无ESKD死亡。多变量Fine-Gray模型（BIC筛选、500次bootstrap内部验证）显示既往CKD和出院时AKD分期为最强预测因子，乐观校正AUC从30天0.89降至730天0.82，365天校准斜率1.00、截距0.02，DCA在1年和2年优于全治/不治策略。局限：单健康系统回顾性数据，需外部验证和前瞻性评估后方可临床实施。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-28</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43245191/" target="_blank">Correlation between stress hyperglycemia ratio and the severity of multiple trauma and in-hospital death.</a>
+                </div>
+                <div class="card-byline">Jin R, Du C, Lu Y, Wu Y, Geng J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Medicine</span>
+                  
+                  <span class="badge-if">IF 3.1</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  多发伤患者应激性高血糖比值是院内死亡独立危险因素（OR 4.642），预测脓毒症AUC 0.804、MODS AUC 0.807
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43245191/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>纳入342例多发伤患者，入院时测急性血糖与HbA1c计算应激性高血糖比值（SHR），评估其与创伤严重度、脓毒症、MODS及院内死亡的关系。重度创伤者急性血糖与SHR高于轻中度（P&lt;0.05）；脓毒症、MODS及死亡者亦更高（P&lt;0.05）。ROC显示急性血糖与SHR预测脓毒症AUC分别为0.805、0.804（95%CI 0.759–0.846、0.758–0.844），预测MODS为0.790、0.807（95%CI 0.743–0.832、0.761–0.847）。多因素logistic回归中SHR为院内死亡独立因素（OR 4.642，95%CI 1.213–17.761，P=0.025），另有伤后至入院时间（OR 2.552）、APACHE II（OR 1.142）、血钾（OR 3.450）、IL-6（OR 1.042）、严重度与脓毒症（OR 5.324）；DCA显示合理阈值范围内净获益。局限：单中心、需外部验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
