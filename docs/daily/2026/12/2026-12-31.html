@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2026年12月31日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2026年12月31日 · 星期四</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-29 至 2026-12-31 检索（关键词限定标题/摘要字段），命中 46 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute respiratory distress syndrome</span>
+                    
+                    <span class="tag">ARDS</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43251762/" target="_blank">Sivelestat Sodium in the Treatment of Patients With Mild to Moderate Pulmonary Acute Respiratory Distress Syndrome: A Double-Blind, Multicenter, Randomized Controlled Trial.</a>
+                </div>
+                <div class="card-byline">Huang X, Tian Y, Lu H, Wang S, Li D</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Clinical and experimental pharmacology &amp; physiology</span>
+                  
+                  <span class="badge-if">IF 2.3</span>
+                  
+                  <span class="badge-evidence">RCT</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  西维来司他钠使轻中度肺源性 ARDS 患者第8天 PaO2/FiO2 相对改善53% vs 30%，8天内新需有创通气率10.0% vs 25.4%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43251762/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13918058?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心双盲安慰剂对照 RCT，19家中国中心纳入146例发病72h内的轻中度肺源性ARDS患者，1:1分配至西维来司他钠0.2mg/kg/h持续静滴（最长7天）或安慰剂；因期中分析跨越预设疗效界值而提前终止。主要终点第8天PaO2/FiO2相对基线变化：西维来司他组53% vs 安慰剂组30%（未校正均值差0.23，95%CI 0.01-0.45，p=0.037；校正年龄与基线后0.24，95%CI 0.04-0.44，p=0.019）。8天内新需有创机械通气比例10.0% vs 25.4%（风险差-15.4，95%CI -29.3至-1.5，p=0.038）。局限为提前终止致样本量偏小、仅限肺源性轻度ARDS，长期生存未报告。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43257644/" target="_blank">Risk of advanced respiratory support or death in hospitalized subjects with acute viral respiratory illness using multistate models.</a>
+                </div>
+                <div class="card-byline">Carmezim J, Tebé C, Pallarès N, Gómez-Melis G, Besalú M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">The Journal of infectious diseases</span>
+                  
+                  <span class="badge-if">IF 4.7</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  急性呼吸道感染住院患者中38%需 NIV/HFNC、5.6%进展至 MV/ECMO、5.5%死亡，高龄与 COPD 驱动向 NIV/HFNC 进展
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43257644/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>基于全球 INSIGHT FLU003 队列的4968例住院成人急性呼吸道感染患者，采用六状态多状态模型（入院、NIV/HFNC、MV/ECMO、撤除高级呼吸支持后住院、出院、死亡）并拟合转移分层 Cox 模型。NIV/HFNC 需求1906例（38%），MV/ECMO 277例（5.6%），出院死亡275例（5.5%）。高龄与 COPD 与从入院向 NIV/HFNC 转移相关，效应随转移不同而变化；性别与国家收入水平同样相关。高风险画像显示更早升级至 NIV/HFNC，且处于 NIV/HFNC 状态下预测死亡概率更高，COVID-19 尤为明显。局限为观察性队列、模型未外部验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43258781/" target="_blank">Complication Burden and Mortality in Pediatric Hematologic Malignancy Patients Requiring Extracorporeal Membrane Oxygenation.</a>
+                </div>
+                <div class="card-byline">Grubbs H, Pardue K, Luschen C, McGaha P, Wilson N</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">Journal of pediatric surgery</span>
+                  
+                  <span class="badge-if">IF 2.3</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  儿童血液肿瘤 ECMO 中白血病死亡率64.7% vs 淋巴瘤50.0%，神经系统并发症（OR 5.54）与代谢并发症（OR 2.17）独立关联院内死亡
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43258781/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>基于 ELSO 登记 2008-2023 年回顾性研究，纳入376例1-18岁血液肿瘤需 ECMO 患者（312例白血病、64例淋巴瘤）。整体 ECMO 运行死亡率47.6%，高于同期儿童 ECMO 总体33.5%。白血病死亡率更高（64.7% vs 50.0%，P=0.020）且并发症更多（87.2% vs 71.9%，P=0.003），肾脏并发症更多（OR 2.51，95%CI 1.39-4.55）。CNS 并发症（OR 5.54，95%CI 2.59-13.3）与代谢并发症（OR 2.17，95%CI 1.24-3.88）独立关联院内死亡，并发症负担每增1分死亡 OR 1.43（95%CI 1.25-1.67）。局限为登记库回顾性、儿科人群。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">acute kidney injury</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43258278/" target="_blank">Perioperative inhaled nitric oxide for prevention of acute kidney injury after emergency surgery for acute type A aortic dissection: A randomized controlled trial.</a>
+                </div>
+                <div class="card-byline">Chen Z, Li L, Qin H, Yu L, Liu M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">Journal of clinical anesthesia</span>
+                  
+                  <span class="badge-if">IF 4.6</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  围术期吸入 NO 60ppm 使急性 A 型主动脉夹层术后48h AKI 从55.1%降至33.3%（RR 0.61，绝对风险差21.77%）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43258278/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心随机平行优效性试验，筛查130例、随机106例急性 A 型主动脉夹层行急诊手术成人，97例进入全分析集（对照组49例、NO 组48例），干预为体外循环开始至术后12h吸入 NO 60ppm。主要终点48h内 AKI：对照组55.1% vs NO 组33.3%（RR 0.61，95%CI 0.38-0.97，P=0.031），绝对风险差21.77%（95%CI 2.49%-41.06%）。系统监测的预设短期安全性指标未见信号。局限为单中心、样本量中等（97例），长期肾功能及临床结局未报告。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">noninvasive ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43255136/" target="_blank">Noninvasive Adaptive Pressure Support Versus Fixed Pressure in Critical Bronchiolitis.</a>
+                </div>
+                <div class="card-byline">Stanco N, Miller AG, Kumar KR, Afzal SZ, Breuer R</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">Respiratory care</span>
+                  
+                  <span class="badge-if">IF 1.4</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  重症毛细支气管炎中自适应压力支持 NIV 较固定压力 NIV 降低插管风险（匹配后 OR 0.15，插管2/301 vs 13/301）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43255136/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性研究，基于 Virtual Pediatric Systems 数据纳入1530例 PICU 重症毛细支气管炎接受 NIV-APS 或固定压力（bi-level）NIV 的患儿。主要分析采用倾向评分匹配：NIV-APS 组插管2/301 vs 固定压力组13/301（OR 0.15，95%CI 0.03-0.68，P=0.01）；回归分析结果一致（校正 OR 0.18，95%CI 0.03-0.61，P=0.004）；排除先使用 CPAP 者的敏感性分析仍显著（OR 0.18，95%CI 0.04-0.82，P=0.03）。PICU 及住院时长无差异。局限为单中心回顾性设计、儿科人群，作者呼吁进一步研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43254433/" target="_blank">An Educational Intervention to Enhance Operational Performance in Helicopter-Facilitated ECPR: The FLIGHT-to-ECPR Training Program (FLIGHT EDU).</a>
+                </div>
+                <div class="card-byline">Wilcox A, Gottula AL, Sipprell K, Rixmann K, Weiner J</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">Air medical journal</span>
+                  
+                  <span class="badge-if">IF 1.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  FLIGHT EDU 教育干预使 HEMS 现场时间从24.8降至9.6分钟、低流量时间从90.8降至72.0分钟，出院存活28.6% vs 25.0%
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43254433/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列研究，比较接受 FLIGHT EDU 系统级教育干预的7例难治性 VF/VT 院外心脏骤停患者与未接受干预的20例 MMRC 患者（均经 HEMS 转运并接受 ECPR）。FLIGHT EDU 组 HEMS 现场时间9.6 vs 24.8分钟（P&lt;0.001）、穿刺至 ECMO 时间3.8 vs 6.6分钟（P=0.019）、低流量时间72.0 vs 90.8分钟（P=0.04）均显著缩短。出院存活率28.6% vs 25.0%（P=1.00），研究未把握检验生存差异。局限为样本量极小、非随机、单系统研究。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-30</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43255151/" target="_blank">Implementation of Electronic Ventilator Surveillance in Adult ICUs: A Before-and-After Quality Improvement Study.</a>
+                </div>
+                <div class="card-byline">Patel S, Cooper Z, Aguilar A, Bolding J, Teegarden B</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">Respiratory care</span>
+                  
+                  <span class="badge-if">IF 1.4</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  近实时电子 ventilator 监测使高/低分钟通气量报警依从性从27.8%、24.6%升至94.2%、47.0%，VAE发生率无统计学下降
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43255151/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心前后对照质量改进研究，纳入成人ICU机械通气432例对照期与440例干预期（分别416与429名患者），干预为将 Respiratory Knowledge Portal Messenger 电子提醒嵌入呼吸治疗师工作流。高低分钟通气量报警依从性分别从27.8%升至94.2%、从24.6%升至47.0%（均P&lt;0.001）；肺保护性通气依从性两期均维持&gt;98%，改善有限；WIND Prolonged 亚组从拔管候选到拔管资格间隔延长。VAE发生率数值下降（10.85 vs 9.95/1000通气日，IRR 0.92，95%CI 0.49-1.72）但无统计学差异。局限为无对照、单中心观察性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43254434/" target="_blank">Bleeding and Transfusion During Interfacility ECMO Transport: A Retrospective Cohort Study.</a>
+                </div>
+                <div class="card-byline">Hall NJ, Hough R, Kane-Foempe K, Fielding-Singh V, Sun LY</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">Air medical journal</span>
+                  
+                  <span class="badge-if">IF 1.0</span>
+                  
+                  <span class="badge-evidence">综述</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  院间 ECMO 转运中59.4%接受输血、30.4%输注浓缩红细胞&gt;2单位，后者与 ECMO 脱机存活率下降独立相关（P=0.01）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43254434/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，2019年4月至2023年8月共69例成人 ECMO 院间转运患者。主要终点为转运期间接受任何血制品输注：41例（59.4%）接受输血，21例（30.4%）输注&gt;2单位浓缩红细胞。输血者更多为体外循环后休克、开胸、转运前血红蛋白低、INR升高、使用血管活性药及近期输血。转运中无死亡或重大设备故障。任何输血与院内死亡率无关，但输注&gt;2单位红细胞与更低 ECMO 脱机存活率相关（P=0.01）。局限为单中心、样本量小、回顾性设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
