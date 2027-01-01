@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日推送 · 2027年01月01日</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eef0f5; font-family: -apple-system, 'PingFang SC', 'Segoe UI', sans-serif; padding: 30px 16px; }
+
+.email-wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 32px rgba(0,0,0,0.10); }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 28px 28px 20px; color: #fff; }
+.header .eyebrow { font-size: 11px; letter-spacing: 3px; color: #7ecfff; text-transform: uppercase; margin-bottom: 8px; }
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header .meta { font-size: 12px; color: #a0b8cc; margin-bottom: 14px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 13px; font-size: 11px; color: #d0e8ff; }
+.pill b { color: #7ecfff; }
+
+/* ── 两栏布局 ── */
+.content-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.col-header-row th { width: 50%; text-align: left; padding: 14px 14px 10px; background: #fff; border-bottom: 1px solid #e8eaef; }
+.col-header-arxiv { color: #3b5bdb; font-size: 13px; font-weight: 700; border-bottom: 2px solid #3b5bdb; display: inline-block; padding-bottom: 2px; }
+.col-header-xhs { color: #FF2442; font-size: 13px; font-weight: 700; border-bottom: 2px solid #FF2442; display: inline-block; padding-bottom: 2px; }
+
+/* 卡片行 */
+.card-row td { width: 50%; vertical-align: top; padding: 12px 14px; border-top: 1px solid #e8eaef; }
+.content-table.single-col .col-header-row th,
+.content-table.single-col .card-row td { width: 100%; }
+.card-row td:first-child { border-right: 1px solid #e8eaef; }
+.rest-cell { padding: 40px 14px; text-align: center; color: #bbb; font-size: 13px; font-style: italic; }
+
+/* ── Cards ── */
+.card { border: 1px solid #e8eaef; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.card-inner { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #555; }
+.card-date { font-size: 10px; color: #aaa; white-space: nowrap; }
+.card-title { font-size: 13px; font-weight: 700; color: #1a1a2e; line-height: 1.45; }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-byline { font-size: 11px; color: #999; }
+
+/* 期刊 / 影响因子 / 证据等级 / 排序位次 */
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: #555; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1f3a8a; color: #fff; font-weight: 700; font-size: 10px; }
+.card-journal { font-style: italic; color: #444; }
+.badge-if { background: #eef2ff; color: #1f3a8a; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.badge-evidence { background: #f1f5f9; color: #334155; border-radius: 4px; padding: 1px 6px; }
+.badge-missing { background: #fff7ed; color: #b45309; border-radius: 4px; padding: 1px 6px; }
+
+.summary { background: #f4f6ff; border-left: 2px solid #3b5bdb; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary-xhs { background: #fff5f6; border-left: 2px solid #FF2442; border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px; color: #333; line-height: 1.6; margin-top: auto; }
+.summary .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b5bdb; display: block; margin-bottom: 2px; }
+.summary-xhs .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #FF2442; display: block; margin-bottom: 2px; }
+
+.card-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.btn { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px; text-decoration: none; }
+.btn-arxiv { background: #b31b1b; color: #fff; }
+.btn-pdf { background: #1a73e8; color: #fff; }
+.btn-xhs { background: #FF2442; color: #fff; }
+
+/* ── details/summary 展开收起 ── */
+details { border-top: 1px solid #eef0f8; background: #fafbff; }
+details summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 600; color: #3b5bdb; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶"; font-size: 9px; }
+details[open] summary::before { content: "▼"; }
+details summary:hover { background: #eef2ff; }
+.detail-body { padding: 8px 12px 12px; font-size: 11px; color: #444; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #eef0f8; }
+.detail-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #3b5bdb; display: block; margin-bottom: 4px; }
+
+/* ── Footer ── */
+.footer { background: #f8f9ff; border-top: 1px solid #eaecf0; padding: 16px 24px; text-align: center; font-size: 11px; color: #aaa; }
+.footer a { color: #3b5bdb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">📬 Daily Digest</div>
+    <h1>今日推送</h1>
+    <div class="meta">2027年01月01日 · 星期五</div>
+    <div class="pills">
+      
+      <div class="pill">📄 PubMed <b>8</b> 篇</div>
+      
+      
+      <div class="pill">关键词：sepsis · septic shock · acute respiratory distress syndrome · ARDS · mechanical ventilation · noninvasive ventilation · 等 16 个</div>
+    </div>
+  </div>
+
+  
+  <p style="margin:16px 20px;color:#666;font-size:13px;line-height:1.6;">按 PubMed 收录日期 2026-12-30 至 2027-01-01 检索（关键词限定标题/摘要字段），命中 44 篇候选，由模型按重症医学相关性评分筛选，最终按证据等级与影响因子排序。</p>
+  
+
+  <!-- 两栏并排 -->
+  <table class="content-table single-col">
+    <!-- 表头 -->
+    <tr class="col-header-row">
+      <th>
+        &nbsp;&nbsp;<span class="col-header-arxiv">📄 PubMed 论文</span>
+        
+      </th>
+      
+    </tr>
+
+    
+      
+    
+
+    
+    
+
+    
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-17</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43260629/" target="_blank">Nutritional practices after out-of-hospital cardiac arrest: a multicenter study based on the AfterROSC registry.</a>
+                </div>
+                <div class="card-byline">Renaudier M, Jungers L, Chelly J, Daubin C, Lascarrou JB</div>
+                <div class="card-meta">
+                  <span class="rank-badge">1</span>
+                  <span class="card-journal">Annals of intensive care</span>
+                  
+                  <span class="badge-if">IF 10.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  OHCA 后机械通气 &gt;48h 的昏迷患者中，73% 接受人工营养，营养支持与 90 天死亡率降低相关（HR 0.6），但热量摄入与死亡无剂量-反应关系
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43260629/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13921156?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心观察性研究，法国 21 个 ICU，2020 年 8 月至 2024 年 12 月，纳入 1712 例 OHCA 后昏迷入住 ICU 的成人。1313 例（78%）机械通气 &gt;48h，其中 953 例（73%）在通气期间至少接受一次人工营养，644 例（68%）在 ≤48h 内启动，92% 使用肠内营养，第 1 天中位能量供给 11.1 [5.9-17.9] kcal/kg/day。倾向评分分析显示营养支持与 90 天死亡率降低相关（HR 0.6，95%CI 0.5-0.7，p&lt;0.001），但热量摄入与死亡率无剂量-反应关系（p=0.5）。营养支持组消化道缺血（p=0.04）和呼吸机相关性肺炎（p&lt;0.001）更频繁。局限为观察性设计，营养支持与预后的因果关联不能确定。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-18</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43261349/" target="_blank">SEPSIS-AML: sepsis and long-term relapse in acute myeloid leukemia patients with inaugural life-threatening complications.</a>
+                </div>
+                <div class="card-byline">Grosset M, Mulier G, Pasquer H, Biard L, Darmon M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">2</span>
+                  <span class="card-journal">Annals of intensive care</span>
+                  
+                  <span class="badge-if">IF 10.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  新诊断 AML 合并脓毒症的 ICU 存活者复发风险无显著增加（p=0.265），早期死亡由 SOFA 评分驱动（HR 1.25），远期预后主要取决于白血病危险分层
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43261349/" target="_blank">PubMed</a>
+                  
+                  <a class="btn btn-pdf" href="https://europepmc.org/articles/PMC13926073?pdf=render" target="_blank">PDF</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>单中心回顾性队列，纳入 2013-2023 年 310 例新诊断 AML 入住 ICU 患者，其中 132 例（43%）发生脓毒症。主要分析 ICU 存活者（n=239，77.1%）的复发情况。脓毒症组 SOFA 评分更高、中性粒细胞减少更严重，机械通气、肾脏替代治疗和血管活性药物需求更多。多因素分析显示脓毒症与复发无显著关联（p=0.265）。SOFA 评分升高与过早死亡风险增加相关（HR 1.25，95%CI 1.15-1.35，p&lt;0.001），2022 ELN 不良风险 AML 与长期死亡风险相关（HR 1.79，95%CI 1.09-2.95，p=0.022）。作者结论为早期死亡由器官功能障碍严重程度驱动，长期预后主要取决于白血病因素；局限为单中心回顾性设计，脓毒症对长期生存的独立影响尚不明确。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    <span class="tag">vasopressor</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-31</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43263535/" target="_blank">Effects of HemoADSORPtion on Vascular Integrity in SePtic Shock (ADSORP-VIP Trial): protocol of a prospective, randomised, controlled, single-centre trial in a tertiary care intensive care unit in Budapest, Hungary.</a>
+                </div>
+                <div class="card-byline">Tóth T, Hollosi J, Laczkó D, Kiss M, Osuchowski MF</div>
+                <div class="card-meta">
+                  <span class="rank-badge">3</span>
+                  <span class="card-journal">BMJ open</span>
+                  
+                  <span class="badge-if">IF 4.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ADSORP-VIP 试验方案：110 例难治性脓毒症休克患者随机接受 CytoSorb 血液吸附或标准治疗，主要终点为 24h 血清 Syndecan-1 对数变化
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43263535/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性随机对照开放标签单中心概念验证试验方案，布达佩斯三级医院 ICU。目标纳入 110 例（每组 55 例）Sepsis-3 定义的脓毒症休克成人，要求高血管活性药物需求且确认免疫失调（降钙素原、IL-6 或铁蛋白升高），1:1 随机接受标准治疗或标准治疗联合 24 小时连续 CytoSorb 血液吸附，随后 5 天观察。主要终点为基线至 24 小时血清 Syndecan-1 水平的对数变化。次要终点包括内皮标志物、炎症参数、miRNA、SOFA-2 评分、液体平衡和 28 天生存。采用成组序贯设计，30 例可评估患者后行非盲期中分析，样本量可重估至最多 200 例。摘要未报告结果（方案阶段）。局限为单中心、开放标签设计。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2026-12-31</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43263527/" target="_blank">Reliability and validity of the Chinese version of the Mobilisation Quantification Score in critically ill patients: a prospective observational study.</a>
+                </div>
+                <div class="card-byline">Zhou H, Shang Z, Li S, Tu T, Yang X</div>
+                <div class="card-meta">
+                  <span class="rank-badge">4</span>
+                  <span class="card-journal">BMJ open</span>
+                  
+                  <span class="badge-if">IF 4.0</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  中文版 Mobilisation Quantification Score 在 200 例 ICU 患者中组内相关系数 0.991，与 MRC-SS 相关（r=0.632），ICU 获得性无力 ROC AUC 0.929
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43263527/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>前瞻性观察性研究，中国西部一家三级教学医院 2 个综合 ICU，纳入 200 例 ICU 住院 ≥48 小时且入院前功能独立的成人。评估中文版 Mobilisation Quantification Score（MQS-CV）的测量性能。条目水平内容效度指数 0.91-1.00，量表水平平均内容效度指数 0.992；日均 MQS-CV 评定者间信度 ICC 0.991（95%CI 0.988-0.993），测量标准误 0.33，最小可检测变化 0.92 分。与 ICU 出院时 MRC-SS 正相关（Spearman r=0.632，p&lt;0.001）。探索性 ROC 分析 AUC 0.929（95%CI 0.895-0.962），约登最优切点 ≤7。局限为单中心、ROC 阈值需独立验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">sepsis</span>
+                    
+                    <span class="tag">septic shock</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43263658/" target="_blank">Norepinephrine Dosing When Starting Vasopressin in Patients With Septic Shock: Weight-Based vs Non-Weight-Based.</a>
+                </div>
+                <div class="card-byline">Presnell EN, Jamison AL, Rydz AC, Randall BI</div>
+                <div class="card-meta">
+                  <span class="rank-badge">5</span>
+                  <span class="card-journal">American journal of critical care : an official publication, American Association of Critical-Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  脓毒症休克中体重基础与非体重基础去甲肾上腺素方案在加用血管加压素时的等效剂量无显著差异，死亡率、ICU 住院时间等次要结局亦无差异
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43263658/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>回顾性队列研究，纳入 2017 年 1 月至 2023 年 9 月以脓毒症或脓毒症休克为主要入院诊断的成人患者，比较体重基础与非体重基础去甲肾上腺素给药方案。主要终点为加用血管加压素时的去甲肾上腺素等效剂量（μg/min），两组间无显著差异；次要终点包括住院死亡率、28 天死亡率、ICU 及住院时间、达标 MAP 时间和休克缓解时间，均无显著差异。作者结论为采用修订的体重基础方案未显著改变加用血管加压素时的去甲肾上腺素等效剂量。摘要未报告具体效应量与置信区间；局限为单中心回顾性设计，需更大样本研究验证。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43263661/" target="_blank">Improving the Time Within Range for Patients Receiving Vasoactive Infusions: A Simulation Experiment.</a>
+                </div>
+                <div class="card-byline">Kanter G, Johnson TA, Riskey LM, Bashir M, Denbow M</div>
+                <div class="card-meta">
+                  <span class="rank-badge">6</span>
+                  <span class="card-journal">American journal of critical care : an official publication, American Association of Critical-Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  神经 ICU 护士使用趋势数据与实时数据的血管活性药物滴定决策不同：情景模拟干预时间 5.9 分钟 vs 真实世界 13.2 分钟（P&lt;.001），护士间一致性 κ 0.46
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43263661/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>观察性双盲前瞻性研究，大学医院神经科学 ICU，采集 10 例卒中患者的动脉血压和药物速率变化数据构建 19 个情景，30 名护士对情景判断滴定时机。真实世界滴定平均干预时间 13.2（SD 8.2）分钟，情景模拟为 5.9（SD 5.5）分钟（P&lt;.001）；情景估计干预时机较真实决策早 13.8 分钟至晚 15.8 分钟。30 名护士间一致性 0.46（z=54.9，P&lt;.001），Kendall 和谐系数 0.45（F=22.8，P&lt;.001）。作者结论为信息呈现方式影响护理决策与判断。局限为单中心、情景模拟与真实临床存在差异。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">mechanical ventilation</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43263664/" target="_blank">Intensive Care Interprofessional Teams&#39; Perspectives of Sedation of Patients Receiving Mechanical Ventilation.</a>
+                </div>
+                <div class="card-byline">Koo J, Leach CT, Elliott JT, Poole K, Hill A</div>
+                <div class="card-meta">
+                  <span class="rank-badge">7</span>
+                  <span class="card-journal">American journal of critical care : an official publication, American Association of Critical-Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.1</span>
+                  
+                  <span class="badge-evidence">队列/观察</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  ICU 跨专业团队对机械通气患者镇静态度存在学科差异：83.5% 护士担心清醒通气患者安全，而 90% 物理治疗师不担心（P&lt;.001）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43263664/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>横断面调查研究，美国东南部城市同一医疗系统 2 家医院的 ICU 跨专业团队成员 174 人参与，问卷包括人口学信息和 25 项镇静相关问题。所有参与者均报告熟悉至少一项镇静最佳实践。多个条目在不同学科间差异显著，例如 83.5% 临床护士担心患者在呼吸机上清醒警觉时的安全，而 90% 物理治疗师不担心（P&lt;.001）。作者结论为学科间镇静认知差异暴露了知识与技能差距，强调 ICU 跨专业协作的必要性。局限为单医疗系统便利样本，自报数据可能存在社会期许偏倚。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+      <tr class="card-row">
+        <!-- 左栏：arXiv -->
+        <td>
+          
+            
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-top">
+                  <div class="card-tags">
+                    
+                    <span class="tag">extracorporeal membrane oxygenation</span>
+                    
+                    <span class="tag">ECMO</span>
+                    
+                    <span class="tag">intensive care unit</span>
+                    
+                    
+                  </div>
+                  <span class="card-date">2027-01-01</span>
+                </div>
+                <div class="card-title">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/43263650/" target="_blank">How Goals-of-Care Conversations Are Documented for Patients Receiving Extracorporeal Membrane Oxygenation.</a>
+                </div>
+                <div class="card-byline">Piscitello GM, Calkins CL, Durant DC, Schell JO, Ramanan R</div>
+                <div class="card-meta">
+                  <span class="rank-badge">8</span>
+                  <span class="card-journal">American journal of critical care : an official publication, American Association of Critical-Care Nurses</span>
+                  
+                  <span class="badge-if">IF 2.1</span>
+                  
+                  <span class="badge-evidence">其他研究</span>
+                </div>
+                
+                <div class="summary">
+                  <span class="label">💡 一句话总结</span>
+                  接受 ECMO 的 184 例患者中仅 38% 有记录的诊疗目标沟通，姑息专科会诊与记录相关（AOR 10.29），VV-ECMO 患者记录更少（AOR 0.41）
+                </div>
+                
+                <div class="card-links">
+                  <a class="btn btn-arxiv" href="https://pubmed.ncbi.nlm.nih.gov/43263650/" target="_blank">PubMed</a>
+                  
+                </div>
+              </div>
+              
+              <details>
+                <summary>📋 详细解读</summary>
+                <div class="detail-body"><span class="detail-label">论文解读</span>多中心混合方法研究，纳入某大型医疗系统四级医院 2022-2024 年 14234 例 ICU 患者中的 184 例 ECMO 患者。69 例（38%）住院期间有记录的诊疗目标沟通（GOCC）。Charlson 合并症指数 ≥5（AOR 4.61，95%CI 1.00-23.34）或姑息专科会诊（AOR 10.29，95%CI 4.74-23.95）与 GOCC 记录可能性增加相关；VV-ECMO（AOR 0.41，95%CI 0.17-0.95）和肺移植患者（AOR 0.32，95%CI 0.08-0.95）记录可能性更低。85% 的记录包含预后信息，仅 62% 包含患者价值观。局限为单医疗系统、回顾性文档分析。</div>
+              </details>
+              
+            </div>
+          
+        </td>
+
+        
+      </tr>
+      
+    
+  </table>
+
+  
+  <p style="margin:0 20px 18px;color:#8a8a99;font-size:11px;line-height:1.6;">影响因子取自 OpenAlex 的期刊近两年平均被引（2yr mean citedness），是 JCR 官方影响因子的公开替代指标，数值与 JCR 不完全一致；证据等级按 PubMed 文献类型与摘要设计特征归类。</p>
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    由 <strong>arxiv-daily</strong> 自动生成 · 每天 12:00 推送<br>
+    
+    <a href="https://HenryHe-CCM.github.io/Daily-Digest-Assistant/archive.html" target="_blank">📚 查看历史归档</a> ·
+    
+    <a href="https://github.com/yzbcs/Daily-Digest-Assistant">GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
